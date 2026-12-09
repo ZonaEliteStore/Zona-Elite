@@ -8,7 +8,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <style>
     :root {
       --bg-void: #02040a;
@@ -17,9 +16,11 @@
       --card-bot: #070c1a;
       --cyan: #00f0ff;
       --blue: #2563eb;
+      --blue-dark: #1d4ed8;
       --gold: #fbbf24;
       --gold-dark: #b45309;
       --green: #22c55e;
+      --green-dark: #15803d;
       --cashea: #ffe600;
       --cashea-dark: #ca8a04;
       --text: #f8fafc;
@@ -34,20 +35,24 @@
       color: var(--text);
       min-height: 100vh;
       overflow-x: hidden;
-      padding-bottom: 130px;
+      padding-bottom: 120px;
       position: relative;
     }
 
     @keyframes screenShake {
       0%, 100% { transform: translate(0, 0); }
-      20% { transform: translate(-7px, 5px); }
-      40% { transform: translate(7px, -5px); }
-      60% { transform: translate(-5px, -4px); }
-      80% { transform: translate(5px, 4px); }
+      15% { transform: translate(-8px, 6px); }
+      30% { transform: translate(8px, -6px); }
+      45% { transform: translate(-6px, -5px); }
+      60% { transform: translate(6px, 5px); }
+      75% { transform: translate(-4px, 3px); }
     }
-    body.shake-hit { animation: screenShake 0.32s ease-out; }
 
-    /* FONDO 3D CYBERPUNK */
+    body.shake-hit {
+      animation: screenShake 0.35s ease-out;
+    }
+
+    /* ================= FONDO 3D CYBERPUNK ANIMADO ================= */
     .cyber-bg-3d {
       position: fixed;
       inset: 0;
@@ -74,10 +79,14 @@
       mask-image: linear-gradient(to top, rgba(0,0,0,0.85) 10%, transparent 75%);
       -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,0.85) 10%, transparent 75%);
     }
-    @keyframes gridMove { 0% { background-position: 0 0; } 100% { background-position: 0 55px; } }
 
-    /* CAPAS 3D WEBGL + NIEVE */
-    #three-canvas {
+    @keyframes gridMove {
+      0% { background-position: 0 0; }
+      100% { background-position: 0 55px; }
+    }
+
+    /* ================= CAPAS DE EFECTOS Y CAOS NAVIDEÑO ================= */
+    #fx-canvas {
       position: fixed;
       inset: 0;
       width: 100%;
@@ -103,216 +112,604 @@
       border-bottom: 1px solid rgba(0, 240, 255, 0.12);
     }
 
-    .bulb { width: 8px; height: 11px; border-radius: 50%; animation: twinkle 1.6s infinite alternate; }
+    .bulb {
+      width: 8px;
+      height: 11px;
+      border-radius: 50%;
+      animation: twinkle 1.6s infinite alternate;
+    }
     .bulb:nth-child(4n+1) { background: #ff2a5f; box-shadow: 0 0 10px #ff2a5f; animation-delay: 0s; }
     .bulb:nth-child(4n+2) { background: #00f0ff; box-shadow: 0 0 10px #00f0ff; animation-delay: 0.4s; }
     .bulb:nth-child(4n+3) { background: #fbbf24; box-shadow: 0 0 10px #fbbf24; animation-delay: 0.8s; }
     .bulb:nth-child(4n+4) { background: #22c55e; box-shadow: 0 0 10px #22c55e; animation-delay: 1.2s; }
-    @keyframes twinkle { 0% { opacity: 0.3; transform: scale(0.85); } 100% { opacity: 1; transform: scale(1.1); } }
 
-    /* HEADER 3D */
+    @keyframes twinkle {
+      0% { opacity: 0.3; transform: scale(0.85); }
+      100% { opacity: 1; transform: scale(1.1); }
+    }
+
+    /* ================= HEADER 3D GLASS CON LOGO OFICIAL ================= */
     header {
       background: rgba(5, 10, 24, 0.82);
       backdrop-filter: blur(18px);
       border-bottom: 1px solid rgba(0, 240, 255, 0.28);
-      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
       position: sticky;
       top: 0;
       z-index: 60;
       padding: 12px 16px;
     }
 
-    .header-inner { max-width: 1220px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .header-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
     .brand { display: flex; align-items: center; gap: 14px; }
 
     .brand-logo-wrap {
-      width: 56px; height: 56px; border-radius: 14px; position: relative;
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      position: relative;
       transform: perspective(220px) rotateY(-8deg);
       animation: cubeFloat 3.5s ease-in-out infinite;
-      box-shadow: 0 5px 0 #0f296e, 0 10px 22px rgba(0, 240, 255, 0.45), 0 0 18px rgba(251, 191, 36, 0.35);
+      box-shadow:
+        0 5px 0 #0f296e,
+        0 10px 22px rgba(0, 240, 255, 0.45),
+        0 0 18px rgba(251, 191, 36, 0.35);
       border: 2px solid rgba(251, 191, 36, 0.75);
-      background: #030712; flex-shrink: 0;
+      background: #030712;
+      flex-shrink: 0;
     }
-    .brand-logo-wrap img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; display: block; }
-    @keyframes cubeFloat { 0%, 100% { transform: perspective(220px) rotateY(-8deg) translateY(0); } 50% { transform: perspective(220px) rotateY(8deg) translateY(-3px); } }
-    body.xmas-active .brand-logo-wrap::after { content: "🎅"; position: absolute; top: -13px; right: -9px; font-size: 1.15rem; transform: rotate(15deg); }
+
+    .brand-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+    }
+
+    @keyframes cubeFloat {
+      0%, 100% { transform: perspective(220px) rotateY(-8deg) translateY(0); }
+      50% { transform: perspective(220px) rotateY(8deg) translateY(-3px); }
+    }
+
+    body.xmas-active .brand-logo-wrap::after {
+      content: "🎅";
+      position: absolute;
+      top: -13px;
+      right: -9px;
+      font-size: 1.15rem;
+      transform: rotate(15deg);
+    }
 
     .brand h1 {
-      font-family: 'Orbitron', sans-serif; font-size: 1.35rem; font-weight: 900; letter-spacing: 1.2px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 900;
+      letter-spacing: 1.2px;
       background: linear-gradient(90deg, #ffffff 0%, var(--cyan) 55%, var(--gold) 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 3px 6px rgba(0, 240, 255, 0.25));
     }
+
     .brand p { font-size: 0.85rem; color: var(--muted); font-weight: 700; letter-spacing: 0.6px; }
 
     .btn-3d-cashea {
       background: linear-gradient(180deg, #fff04d 0%, #ffe600 100%);
-      color: #090d16; text-decoration: none; padding: 9px 18px; border-radius: 12px;
-      font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 0.78rem;
-      display: inline-flex; align-items: center; gap: 7px;
-      box-shadow: 0 4px 0 var(--cashea-dark), 0 8px 20px rgba(255, 230, 0, 0.35);
-      transition: transform 0.12s;
+      color: #090d16;
+      text-decoration: none;
+      padding: 9px 18px;
+      border-radius: 12px;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: 0.78rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow:
+        0 4px 0 var(--cashea-dark),
+        0 8px 20px rgba(255, 230, 0, 0.35),
+        inset 0 1px 1px rgba(255, 255, 255, 0.7);
+      transition: transform 0.12s, box-shadow 0.12s;
     }
+
     .btn-3d-cashea:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--cashea-dark); }
 
+    /* ================= LAYOUT ================= */
     .container { max-width: 1220px; margin: 0 auto; padding: 22px 16px; }
 
     .cashea-card-3d {
       background: linear-gradient(135deg, rgba(255, 230, 0, 0.14), rgba(11, 18, 36, 0.92));
-      border: 1px solid rgba(255, 230, 0, 0.45); border-radius: 18px; padding: 16px 20px; margin-bottom: 22px;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(255, 230, 0, 0.45);
+      border-radius: 18px;
+      padding: 16px 20px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 230, 0, 0.35);
     }
+
     .cashea-card-3d strong { font-family: 'Orbitron', sans-serif; color: var(--cashea); font-size: 0.98rem; display: block; }
     .cashea-card-3d p { color: #e2e8f0; font-size: 0.95rem; margin-top: 3px; }
 
     .search-3d { margin-bottom: 24px; }
+
     .search-3d input {
-      width: 100%; background: rgba(10, 17, 34, 0.9); border: 1px solid rgba(0, 240, 255, 0.3);
-      color: #fff; padding: 14px 18px; border-radius: 14px; font-family: 'Rajdhani', sans-serif;
-      font-size: 1.08rem; font-weight: 700; outline: none;
-      box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.6);
+      width: 100%;
+      background: rgba(10, 17, 34, 0.9);
+      border: 1px solid rgba(0, 240, 255, 0.3);
+      color: #fff;
+      padding: 14px 18px;
+      border-radius: 14px;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      outline: none;
+      box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.6), 0 6px 20px rgba(0, 0, 0, 0.35);
+      transition: all 0.2s;
     }
-    .search-3d input:focus { border-color: var(--cyan); box-shadow: 0 0 22px rgba(0, 240, 255, 0.28); }
+
+    .search-3d input:focus {
+      border-color: var(--cyan);
+      box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.6), 0 0 22px rgba(0, 240, 255, 0.28);
+    }
 
     .section-heading {
-      font-family: 'Orbitron', sans-serif; font-size: 1.1rem; color: var(--cyan);
-      text-transform: uppercase; letter-spacing: 1.2px; margin-bottom: 16px;
-      display: flex; align-items: center; gap: 10px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.1rem;
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-shadow: 0 0 14px rgba(0, 240, 255, 0.45);
     }
-    .section-heading::after { content: ""; flex: 1; height: 2px; background: linear-gradient(90deg, rgba(0, 240, 255, 0.45), transparent); }
 
-    /* CATEGORÍAS 3D */
-    .categories-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); gap: 16px; margin-bottom: 30px; perspective: 1000px; }
+    .section-heading::after {
+      content: "";
+      flex: 1;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(0, 240, 255, 0.45), transparent);
+    }
+
+    /* ================= TARJETAS 3D DE CATEGORÍAS ================= */
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+      gap: 16px;
+      margin-bottom: 30px;
+      perspective: 1000px;
+    }
 
     .cat-card {
       background: linear-gradient(155deg, var(--card-top) 0%, var(--card-bot) 100%);
-      border: 1px solid rgba(0, 240, 255, 0.18); border-radius: 18px; padding: 16px 10px 14px;
-      text-align: center; cursor: pointer; position: relative; transform-style: preserve-3d;
+      border: 1px solid rgba(0, 240, 255, 0.18);
+      border-radius: 18px;
+      padding: 16px 10px 14px;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+      transform-style: preserve-3d;
       transition: transform 0.18s ease-out, box-shadow 0.22s ease, border-color 0.22s ease;
-      box-shadow: 0 8px 0 #040812, 0 14px 25px rgba(0, 0, 0, 0.65);
+      box-shadow:
+        0 8px 0 #040812,
+        0 14px 25px rgba(0, 0, 0, 0.65),
+        inset 0 1px 1px rgba(255, 255, 255, 0.14);
     }
+
     .cat-card:hover, .cat-card.active {
       border-color: var(--cyan);
-      box-shadow: 0 8px 0 #0b2447, 0 18px 34px rgba(0, 240, 255, 0.28);
+      box-shadow:
+        0 8px 0 #0b2447,
+        0 18px 34px rgba(0, 240, 255, 0.28),
+        inset 0 1px 2px rgba(0, 240, 255, 0.5);
     }
 
     .cat-badge {
-      position: absolute; top: 9px; left: 9px; background: linear-gradient(180deg, #fde047, #f59e0b);
-      color: #02040a; font-family: 'Orbitron', sans-serif; font-size: 0.62rem; font-weight: 900;
-      padding: 3px 7px; border-radius: 6px; transform: translateZ(24px);
+      position: absolute;
+      top: 9px;
+      left: 9px;
+      background: linear-gradient(180deg, #fde047, #f59e0b);
+      color: #02040a;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.62rem;
+      font-weight: 900;
+      padding: 3px 7px;
+      border-radius: 6px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5);
+      transform: translateZ(24px);
     }
+
     .cat-badge.usa { background: linear-gradient(135deg, #2563eb, #dc2626); color: #fff; }
 
     .cat-logo-3d {
-      width: 76px; height: 76px; margin: 4px auto 12px; border-radius: 16px; overflow: hidden;
-      border: 2px solid rgba(0, 240, 255, 0.35); background: #090f20;
-      display: flex; align-items: center; justify-content: center; transform: translateZ(28px);
+      width: 76px;
+      height: 76px;
+      margin: 4px auto 12px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid rgba(0, 240, 255, 0.35);
+      background: linear-gradient(145deg, #162447, #090f20);
+      box-shadow: 0 10px 18px rgba(0, 0, 0, 0.6), inset 0 1px 2px rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: translateZ(28px);
     }
+
     .cat-logo-3d img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .cat-name { font-weight: 700; font-size: 1.02rem; color: #fff; line-height: 1.2; transform: translateZ(18px); }
     .cat-sub { font-size: 0.8rem; color: var(--cyan); margin-top: 3px; font-weight: 700; transform: translateZ(14px); }
 
-    /* PANEL DE PAQUETES */
+    /* ================= PANEL 3D DE PAQUETES Y DESCRIPCIÓN ================= */
     .packages-panel {
       background: linear-gradient(180deg, rgba(13, 22, 44, 0.94) 0%, rgba(5, 9, 20, 0.97) 100%);
-      border: 1px solid rgba(0, 240, 255, 0.32); border-radius: 22px; padding: 24px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7); scroll-margin-top: 90px;
+      border: 1px solid rgba(0, 240, 255, 0.32);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), inset 0 1px 1px rgba(255, 255, 255, 0.12);
+      scroll-margin-top: 90px;
     }
 
-    .panel-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; border-bottom: 1px solid rgba(0, 240, 255, 0.16); padding-bottom: 16px; margin-bottom: 16px; }
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      border-bottom: 1px solid rgba(0, 240, 255, 0.16);
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+    }
+
     .panel-title-wrap { display: flex; align-items: center; gap: 14px; }
     .panel-title-wrap h2 { font-family: 'Orbitron', sans-serif; font-size: 1.28rem; color: #fff; }
     .delivery-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
 
-    .meta-chip { background: rgba(0, 240, 255, 0.1); border: 1px solid rgba(0, 240, 255, 0.35); color: var(--cyan); padding: 3px 10px; border-radius: 8px; font-size: 0.82rem; font-weight: 700; }
-    .meta-chip.time { background: rgba(251, 191, 36, 0.12); border-color: rgba(251, 191, 36, 0.45); color: var(--gold); }
+    .meta-chip {
+      background: rgba(0, 240, 255, 0.1);
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      color: var(--cyan);
+      padding: 3px 10px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .meta-chip.time {
+      background: rgba(251, 191, 36, 0.12);
+      border-color: rgba(251, 191, 36, 0.45);
+      color: var(--gold);
+    }
 
     .info-box-3d {
       background: linear-gradient(135deg, rgba(37, 99, 235, 0.14), rgba(6, 11, 24, 0.88));
-      border: 1px solid rgba(0, 240, 255, 0.25); border-left: 4px solid var(--cyan);
-      border-radius: 14px; padding: 14px 16px; margin-bottom: 22px; color: #e2e8f0; font-size: 0.98rem; line-height: 1.5;
+      border: 1px solid rgba(0, 240, 255, 0.25);
+      border-left: 4px solid var(--cyan);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 22px;
+      color: #e2e8f0;
+      font-size: 0.98rem;
+      line-height: 1.5;
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.45);
     }
+
     .info-box-3d strong { color: var(--gold); }
 
-    .packages-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)); gap: 16px; perspective: 1000px; }
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+      gap: 16px;
+      perspective: 1000px;
+    }
 
     .pkg-card {
       background: linear-gradient(160deg, #0e172f 0%, #050914 100%);
-      border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 16px; padding: 16px;
-      display: flex; flex-direction: column; justify-content: space-between;
-      transform-style: preserve-3d; transition: transform 0.18s ease-out, border-color 0.2s;
-      box-shadow: 0 7px 0 #02050c, 0 14px 24px rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out, border-color 0.2s, box-shadow 0.2s;
+      box-shadow:
+        0 7px 0 #02050c,
+        0 14px 24px rgba(0, 0, 0, 0.6),
+        inset 0 1px 1px rgba(255, 255, 255, 0.12);
     }
-    .pkg-card:hover { border-color: var(--cyan); box-shadow: 0 7px 0 #0a2246, 0 18px 30px rgba(0, 240, 255, 0.22); }
+
+    .pkg-card:hover {
+      border-color: var(--cyan);
+      box-shadow:
+        0 7px 0 #0a2246,
+        0 18px 30px rgba(0, 240, 255, 0.22),
+        inset 0 1px 2px rgba(0, 240, 255, 0.35);
+    }
 
     .pkg-top { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; transform: translateZ(18px); }
-    .pkg-img-3d { width: 54px; height: 54px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(0, 240, 255, 0.35); background: #0d162c; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+
+    .pkg-img-3d {
+      width: 54px;
+      height: 54px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      background: #0d162c;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.55);
+    }
+
     .pkg-img-3d img { width: 100%; height: 100%; object-fit: cover; }
     .pkg-title { font-weight: 700; font-size: 1.05rem; color: #fff; line-height: 1.2; }
-    .pkg-tag { display: inline-block; margin-top: 4px; font-size: 0.7rem; font-weight: 800; color: #93c5fd; background: rgba(37, 99, 235, 0.28); padding: 2px 7px; border-radius: 5px; }
 
-    .pkg-prices { background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; }
+    .pkg-tag {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: #93c5fd;
+      background: rgba(37, 99, 235, 0.28);
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    .pkg-prices {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.5);
+    }
+
     .price-usd { font-family: 'Orbitron', sans-serif; font-size: 1.18rem; font-weight: 800; color: var(--gold); }
     .price-bs { font-size: 0.95rem; font-weight: 700; color: var(--cyan); }
 
     .btn-3d {
-      width: 100%; background: linear-gradient(180deg, #00d4ff 0%, #2563eb 100%);
-      color: #fff; border: none; padding: 11px; border-radius: 12px;
-      font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 0.8rem; cursor: pointer;
-      box-shadow: 0 4px 0 #1e3a8a, 0 8px 18px rgba(0, 212, 255, 0.3);
+      width: 100%;
+      background: linear-gradient(180deg, #00d4ff 0%, #2563eb 100%);
+      color: #fff;
+      border: none;
+      padding: 11px;
+      border-radius: 12px;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: 0.8rem;
+      cursor: pointer;
+      letter-spacing: 0.6px;
+      box-shadow:
+        0 4px 0 #1e3a8a,
+        0 8px 18px rgba(0, 212, 255, 0.3),
+        inset 0 1px 1px rgba(255, 255, 255, 0.45);
+      transition: transform 0.1s, box-shadow 0.1s;
     }
+
     .btn-3d:active { transform: translateY(3px); box-shadow: 0 1px 0 #1e3a8a; }
 
-    /* ZINLI */
-    .zinli-box { max-width: 520px; margin: 0 auto; background: linear-gradient(160deg, #0d162e, #050914); border: 1px solid var(--cyan); border-radius: 18px; padding: 22px; text-align: center; }
+    /* ================= CALCULADORA ZINLI 3D ================= */
+    .zinli-box {
+      max-width: 520px;
+      margin: 0 auto;
+      background: linear-gradient(160deg, #0d162e, #050914);
+      border: 1px solid var(--cyan);
+      border-radius: 18px;
+      padding: 22px;
+      text-align: center;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.65);
+    }
+
     .zinli-box img { width: 98px; height: 98px; border-radius: 16px; object-fit: cover; border: 2px solid var(--gold); margin-bottom: 12px; }
     .zinli-stepper { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 14px 0; }
-    .step-btn { width: 46px; height: 46px; border-radius: 12px; border: 1px solid var(--cyan); background: rgba(0, 240, 255, 0.18); color: var(--cyan); font-size: 1.5rem; font-weight: 800; cursor: pointer; }
-    .zinli-input { width: 140px; height: 48px; text-align: center; font-family: 'Orbitron', sans-serif; font-size: 1.35rem; font-weight: 800; background: #060b18; border: 2px solid var(--gold); color: #fff; border-radius: 12px; outline: none; }
+
+    .step-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      border: 1px solid var(--cyan);
+      background: linear-gradient(180deg, rgba(0, 240, 255, 0.22), rgba(37, 99, 235, 0.25));
+      color: var(--cyan);
+      font-size: 1.5rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #0a2540;
+    }
+
+    .zinli-input {
+      width: 140px;
+      height: 48px;
+      text-align: center;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      background: #060b18;
+      border: 2px solid var(--gold);
+      color: #fff;
+      border-radius: 12px;
+      outline: none;
+    }
+
     .zinli-presets { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-    .preset-chip { background: #101b36; border: 1px solid rgba(0, 240, 255, 0.25); color: #fff; padding: 6px 13px; border-radius: 999px; font-weight: 700; cursor: pointer; }
-    .zinli-breakdown { background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(0, 240, 255, 0.25); border-radius: 12px; padding: 14px; margin-bottom: 16px; text-align: left; }
+
+    .preset-chip {
+      background: #101b36;
+      border: 1px solid rgba(0, 240, 255, 0.25);
+      color: #fff;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #040812;
+    }
+
+    .zinli-breakdown {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(0, 240, 255, 0.25);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+      text-align: left;
+    }
+
     .zinli-row { display: flex; justify-content: space-between; margin-bottom: 6px; font-weight: 600; }
     .zinli-row.total { border-top: 1px dashed rgba(255, 255, 255, 0.2); padding-top: 8px; margin-top: 6px; font-size: 1.12rem; font-weight: 800; color: var(--gold); }
 
-    /* CARRITO INFERIOR */
+    /* ================= BARRA CARRITO INFERIOR 3D ================= */
     .cart-bar {
-      position: fixed; bottom: 0; left: 0; right: 0; background: rgba(5, 10, 24, 0.94);
-      backdrop-filter: blur(18px); border-top: 2px solid var(--cyan); padding: 12px 16px;
-      z-index: 100; transform: translateY(120%); transition: transform 0.28s;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(5, 10, 24, 0.94);
+      backdrop-filter: blur(18px);
+      border-top: 2px solid var(--cyan);
+      box-shadow: 0 -10px 35px rgba(0, 240, 255, 0.22);
+      padding: 12px 16px;
+      z-index: 100;
+      transform: translateY(120%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
+
     .cart-bar.visible { transform: translateY(0); }
     .cart-bar-inner { max-width: 1220px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .cart-summary-info { display: flex; align-items: center; gap: 12px; }
-    .cart-count-badge { background: linear-gradient(180deg, #fde047, #f59e0b); color: #02040a; font-family: 'Orbitron', sans-serif; font-weight: 900; padding: 7px 13px; border-radius: 10px; }
+
+    .cart-count-badge {
+      background: linear-gradient(180deg, #fde047, #f59e0b);
+      color: #02040a;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      padding: 7px 13px;
+      border-radius: 10px;
+      box-shadow: 0 3px 0 var(--gold-dark);
+    }
+
     .cart-totals .usd { font-family: 'Orbitron', sans-serif; font-size: 1.1rem; font-weight: 800; color: var(--gold); }
     .cart-totals .bs { font-size: 0.92rem; font-weight: 700; color: var(--cyan); }
-    .btn-checkout { background: linear-gradient(180deg, #4ade80, #16a34a); color: #031f0c; border: none; padding: 12px 22px; border-radius: 12px; font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 0.86rem; cursor: pointer; box-shadow: 0 4px 0 #14532d; }
 
-    /* MODAL */
-    .modal-overlay { position: fixed; inset: 0; background: rgba(2, 4, 10, 0.86); backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; z-index: 250; padding: 14px; }
+    .btn-checkout {
+      background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
+      color: #031f0c;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: 0.86rem;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #14532d;
+    }
+
+    /* ================= MODAL CHECKOUT 3D ================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 4, 10, 0.86);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 250;
+      padding: 14px;
+    }
+
     .modal-overlay.open { display: flex; }
-    .modal-card { background: linear-gradient(180deg, #0d162e, #060a16); border: 1px solid var(--cyan); border-radius: 20px; width: 100%; max-width: 510px; max-height: 90vh; overflow-y: auto; padding: 22px; }
+
+    .modal-card {
+      background: linear-gradient(180deg, #0d162e, #060a16);
+      border: 1px solid var(--cyan);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 510px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.8);
+    }
+
     .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 10px; }
     .modal-header h3 { font-family: 'Orbitron', sans-serif; color: var(--cyan); font-size: 1.08rem; }
     .btn-close { background: transparent; border: none; color: var(--muted); font-size: 1.6rem; cursor: pointer; }
+
     .cart-items-list { background: rgba(0, 0, 0, 0.38); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 10px; margin-bottom: 14px; }
     .cart-item-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 4px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); gap: 10px; }
     .cart-item-row:last-child { border-bottom: none; }
     .cart-item-row .info { font-size: 0.94rem; font-weight: 700; }
     .cart-item-row .info small { display: block; color: var(--cyan); font-size: 0.82rem; }
+
     .btn-remove { background: rgba(239, 68, 68, 0.18); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.4); padding: 4px 9px; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 0.8rem; }
+
     .form-section { background: rgba(0, 0, 0, 0.32); border: 1px solid rgba(0, 240, 255, 0.2); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
     .form-section h4 { font-family: 'Orbitron', sans-serif; font-size: 0.84rem; color: var(--gold); margin-bottom: 10px; text-transform: uppercase; }
     .form-group { margin-bottom: 10px; }
     .form-group:last-child { margin-bottom: 0; }
     .form-group label { display: block; font-weight: 700; font-size: 0.9rem; color: #cbd5e1; margin-bottom: 4px; }
-    .form-group input, .form-group select { width: 100%; padding: 10px 12px; border-radius: 10px; background: #070d1d; border: 1px solid rgba(255, 255, 255, 0.18); color: #fff; font-family: 'Rajdhani', sans-serif; font-size: 1rem; font-weight: 600; outline: none; }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #070d1d;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #fff;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      outline: none;
+    }
+
     .payment-details-box { background: rgba(0, 240, 255, 0.06); border: 1px dashed var(--cyan); border-radius: 10px; padding: 12px; margin-top: 10px; font-size: 0.94rem; line-height: 1.5; }
     .btn-copy { margin-top: 8px; background: rgba(0, 240, 255, 0.16); border: 1px solid var(--cyan); color: var(--cyan); padding: 6px 12px; border-radius: 8px; font-weight: 700; cursor: pointer; }
-    .btn-whatsapp-send { width: 100%; background: linear-gradient(180deg, #4ade80, #16a34a); color: #031f0c; border: none; padding: 13px; border-radius: 12px; font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 0.92rem; cursor: pointer; box-shadow: 0 4px 0 #14532d; }
 
-    .toast { position: fixed; top: 84px; right: 16px; background: rgba(5, 10, 24, 0.96); border: 1px solid var(--cyan); color: var(--cyan); padding: 10px 16px; border-radius: 10px; font-weight: 700; z-index: 300; opacity: 0; transform: translateY(-10px); transition: all 0.25s; pointer-events: none; }
+    .btn-whatsapp-send {
+      width: 100%;
+      background: linear-gradient(180deg, #4ade80, #16a34a);
+      color: #031f0c;
+      border: none;
+      padding: 13px;
+      border-radius: 12px;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: 0.92rem;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #14532d;
+    }
+
+    .toast {
+      position: fixed;
+      top: 84px;
+      right: 16px;
+      background: rgba(5, 10, 24, 0.96);
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      z-index: 300;
+      opacity: 0;
+      transform: translateY(-10px);
+      transition: all 0.25s;
+      pointer-events: none;
+    }
+
     .toast.show { opacity: 1; transform: translateY(0); }
 
     footer { text-align: center; padding: 22px 16px; color: var(--muted); font-size: 0.9rem; border-top: 1px solid rgba(255, 255, 255, 0.06); margin-top: 30px; }
@@ -329,7 +726,7 @@
 
   <div class="cyber-bg-3d"><div class="cyber-grid-floor"></div></div>
   <canvas id="snow-canvas"></canvas>
-  <canvas id="three-canvas"></canvas>
+  <canvas id="fx-canvas"></canvas>
   <div class="xmas-lights" id="xmas-lights"></div>
   <div class="toast" id="toast"></div>
 
@@ -363,6 +760,7 @@
 
     <div class="section-heading">⚡ Catálogo</div>
     <div class="categories-grid" id="categories-grid"></div>
+
     <section class="packages-panel" id="packages-panel"></section>
   </main>
 
@@ -385,8 +783,10 @@
         <h3>⚡ Finalizar Pedido</h3>
         <button class="btn-close" onclick="closeCheckoutModal()">×</button>
       </div>
+
       <div class="cart-items-list" id="checkout-items"></div>
       <div id="dynamic-fields-container"></div>
+
       <div class="form-section">
         <h4>💳 Método de Pago</h4>
         <div class="form-group">
@@ -401,6 +801,7 @@
         </div>
         <div class="payment-details-box" id="payment-details-box"></div>
       </div>
+
       <button class="btn-whatsapp-send" onclick="sendWhatsAppOrder()">📲 ENVIAR PEDIDO A WHATSAPP</button>
     </div>
   </div>
@@ -410,9 +811,6 @@
   </footer>
 
   <script>
-    // =========================================================================
-    // CONFIGURACIÓN INTERNA Y CATÁLOGO
-    // =========================================================================
     const TASA_BS = 1150;
     const WHATSAPP_NUMBER = "584146101249";
     const XMAS_END_DATE = new Date("2026-12-31T23:59:59-04:00");
@@ -462,16 +860,23 @@
 
     function renderMedia(url, label, c1, c2) {
       const fallback = make3DBadgeSVG(label, c1, c2);
-      return `<img src="${url || fallback}" alt="${label}" loading="lazy" onerror="this.onerror=null;this.src='${fallback}';" />`;
+      const src = url || fallback;
+      return `<img src="${src}" alt="${label}" loading="lazy" onerror="this.onerror=null;this.src='${fallback}';" />`;
     }
 
     const CATALOG = [
       {
-        id: "codm", name: "Call of Duty: Mobile", initials: "CODM", colors: ["#f59e0b", "#78350f"],
+        id: "codm",
+        name: "Call of Duty: Mobile",
+        initials: "CODM",
+        colors: ["#f59e0b", "#78350f"],
         sub: isCod2XActive() ? "🔥 Evento 2X CP" : "Correo y Contraseña",
-        badge: isCod2XActive() ? "2X CP" : "", deliveryType: "codm_login",
-        deliveryLabel: "Acceso: Activision, Facebook o Google", deliveryTime: "⏱️ Entrega: 5 a 15 minutos",
-        logo: "", itemImg: "",
+        badge: isCod2XActive() ? "2X CP" : "",
+        deliveryType: "codm_login",
+        deliveryLabel: "Acceso: Activision, Facebook o Google",
+        deliveryTime: "⏱️ Entrega: 5 a 15 minutos",
+        logo: "",
+        itemImg: "",
         description: "Las recargas de <strong>Call of Duty: Mobile</strong> no se realizan por ID, ya que <strong>Venezuela es un país restringido y no está habilitado en Codashop</strong> (la página oficial de recargas por ID). Por este motivo, nuestro equipo ingresa de forma 100% segura a tu cuenta mediante <strong>correo y contraseña (Activision, Facebook o Google)</strong> para procesar tu recarga.<br><br>💡 <strong>¿Buscas alguna oferta especial dentro del juego?</strong> Consúltanos directamente por WhatsApp para cotizártela al instante.",
         getItems: () => {
           const d = isCod2XActive();
@@ -486,163 +891,356 @@
         }
       },
       {
-        id: "freefire", name: "Free Fire", initials: "FF", colors: ["#ef4444", "#7f1d1d"], sub: "Recarga por ID",
-        deliveryType: "id", deliveryLabel: "Solo ID de Jugador", deliveryTime: "⏱️ Entrega: 1 a 10 minutos", logo: "", itemImg: "",
-        description: "Recarga directa utilizando únicamente tu <strong>ID de jugador de Free Fire</strong> (sin contraseña).",
+        id: "freefire",
+        name: "Free Fire",
+        initials: "FF",
+        colors: ["#ef4444", "#7f1d1d"],
+        sub: "Recarga por ID",
+        deliveryType: "id",
+        deliveryLabel: "Solo ID de Jugador",
+        deliveryTime: "⏱️ Entrega: 1 a 10 minutos",
+        logo: "",
+        itemImg: "",
+        description: "Recarga directa y 100% segura utilizando únicamente tu <strong>ID de jugador de Free Fire</strong> (no necesitas compartir contraseña). Una vez verificado tu pago, los diamantes o tarjetas se acreditan en tu cuenta en pocos minutos.",
         items: [
-          { title: "100 + 10 Diamantes", price: 1.00 }, { title: "310 + 31 Diamantes", price: 2.90 },
-          { title: "520 + 52 Diamantes", price: 4.80 }, { title: "1060 + 106 Diamantes", price: 9.50 },
-          { title: "2180 + 218 Diamantes", price: 19.00 }, { title: "5600 + 560 Diamantes", price: 46.50 },
-          { title: "Tarjeta Semanal", price: 1.90 }, { title: "Tarjeta Mensual", price: 9.20 }
+          { title: "100 + 10 Diamantes", price: 1.00 },
+          { title: "310 + 31 Diamantes", price: 2.90 },
+          { title: "520 + 52 Diamantes", price: 4.80 },
+          { title: "1060 + 106 Diamantes", price: 9.50 },
+          { title: "2180 + 218 Diamantes", price: 19.00 },
+          { title: "5600 + 560 Diamantes", price: 46.50 },
+          { title: "Tarjeta Semanal", price: 1.90 },
+          { title: "Tarjeta Mensual", price: 9.20 }
         ]
       },
       {
-        id: "bloodstrike", name: "Blood Strike", initials: "BS", colors: ["#dc2626", "#1e1b4b"], sub: "Recarga por ID",
-        deliveryType: "id", deliveryLabel: "Solo ID de Jugador", deliveryTime: "⏱️ Entrega: 1 a 10 minutos", logo: "", itemImg: "",
-        description: "Recarga rápida directamente a tu <strong>ID de Blood Strike</strong> sin contraseña.",
+        id: "bloodstrike",
+        name: "Blood Strike",
+        initials: "BS",
+        colors: ["#dc2626", "#1e1b4b"],
+        sub: "Recarga por ID",
+        deliveryType: "id",
+        deliveryLabel: "Solo ID de Jugador",
+        deliveryTime: "⏱️ Entrega: 1 a 10 minutos",
+        logo: "",
+        itemImg: "",
+        description: "Recarga rápida directamente a tu <strong>ID de Blood Strike</strong> sin necesidad de contraseña. Verifica bien tu número de ID antes de enviar el pedido para una acreditación inmediata.",
         items: [
-          { title: "100 + 5 Oros", price: 0.95 }, { title: "300 + 20 Oros", price: 2.80 },
-          { title: "500 + 40 Oros", price: 4.60 }, { title: "1000 + 100 Oros", price: 9.20 },
-          { title: "2000 + 260 Oros", price: 18.50 }, { title: "5000 + 800 Oros", price: 45.00 }
+          { title: "100 + 5 Oros", price: 0.95 },
+          { title: "300 + 20 Oros", price: 2.80 },
+          { title: "500 + 40 Oros", price: 4.60 },
+          { title: "1000 + 100 Oros", price: 9.20 },
+          { title: "2000 + 260 Oros", price: 18.50 },
+          { title: "5000 + 800 Oros", price: 45.00 }
         ]
       },
       {
-        id: "pubg", name: "PUBG Mobile", initials: "PUBG", colors: ["#eab308", "#1f2937"], sub: "Recarga por ID",
-        deliveryType: "id", deliveryLabel: "Solo ID de Jugador", deliveryTime: "⏱️ Entrega: 1 a 10 minutos", logo: "", itemImg: "",
-        description: "Recarga oficial de <strong>Unknown Cash (UC)</strong> versión Global por ID de jugador.",
+        id: "pubg",
+        name: "PUBG Mobile",
+        initials: "PUBG",
+        colors: ["#eab308", "#1f2937"],
+        sub: "Recarga por ID",
+        deliveryType: "id",
+        deliveryLabel: "Solo ID de Jugador",
+        deliveryTime: "⏱️ Entrega: 1 a 10 minutos",
+        logo: "",
+        itemImg: "",
+        description: "Recarga oficial de <strong>Unknown Cash (UC)</strong> para versión Global utilizando únicamente tu <strong>ID de jugador</strong>. Sin contraseñas y con acreditación rápida tras confirmar tu pago.",
         items: [
-          { title: "60 UC", price: 0.95 }, { title: "325 UC", price: 4.75 }, { title: "660 UC", price: 9.50 },
-          { title: "1800 UC", price: 23.50 }, { title: "3850 UC", price: 46.50 }, { title: "8100 UC", price: 92.00 }
+          { title: "60 UC", price: 0.95 },
+          { title: "325 UC", price: 4.75 },
+          { title: "660 UC", price: 9.50 },
+          { title: "1800 UC", price: 23.50 },
+          { title: "3850 UC", price: 46.50 },
+          { title: "8100 UC", price: 92.00 }
         ]
       },
       {
-        id: "mlbb", name: "Mobile Legends", initials: "MLBB", colors: ["#3b82f6", "#1e1b4b"], sub: "ID + Zone ID",
-        deliveryType: "id", deliveryLabel: "User ID + Zone ID", deliveryTime: "⏱️ Entrega: 1 a 10 minutos", logo: "", itemImg: "",
-        description: "Recarga directa indicando tu <strong>User ID y Zone ID</strong> sin contraseña.",
+        id: "mlbb",
+        name: "Mobile Legends",
+        initials: "MLBB",
+        colors: ["#3b82f6", "#1e1b4b"],
+        sub: "ID + Zone ID",
+        deliveryType: "id",
+        deliveryLabel: "User ID + Zone ID",
+        deliveryTime: "⏱️ Entrega: 1 a 10 minutos",
+        logo: "",
+        itemImg: "",
+        description: "Recarga directa de diamantes y pases sin contraseña. Solo debes proporcionar tu <strong>User ID y tu Zone ID</strong> (el número de 4 dígitos entre paréntesis en tu perfil).",
         items: [
-          { title: "86 Diamantes", price: 1.50 }, { title: "172 Diamantes", price: 2.95 }, { title: "257 Diamantes", price: 4.40 },
-          { title: "706 Diamantes", price: 11.50 }, { title: "2195 Diamantes", price: 34.50 }, { title: "Pase Semanal", price: 1.95 }
+          { title: "86 Diamantes", price: 1.50 },
+          { title: "172 Diamantes", price: 2.95 },
+          { title: "257 Diamantes", price: 4.40 },
+          { title: "706 Diamantes", price: 11.50 },
+          { title: "2195 Diamantes", price: 34.50 },
+          { title: "Pase Semanal", price: 1.95 }
         ]
       },
       {
-        id: "arenabreakout", name: "Arena Breakout", initials: "AB", colors: ["#64748b", "#0f172a"], sub: "Recarga por ID",
-        deliveryType: "id", deliveryLabel: "Solo ID de Jugador", deliveryTime: "⏱️ Entrega: 1 a 10 minutos", logo: "", itemImg: "",
-        description: "Recarga directa de Bonos por <strong>ID de jugador</strong>.",
+        id: "arenabreakout",
+        name: "Arena Breakout",
+        initials: "AB",
+        colors: ["#64748b", "#0f172a"],
+        sub: "Recarga por ID",
+        deliveryType: "id",
+        deliveryLabel: "Solo ID de Jugador",
+        deliveryTime: "⏱️ Entrega: 1 a 10 minutos",
+        logo: "",
+        itemImg: "",
+        description: "Recarga directa de Bonos para <strong>Arena Breakout</strong> utilizando únicamente tu <strong>ID de jugador</strong>. Proceso rápido, oficial y sin pedir claves.",
         items: [
-          { title: "60 Bonos", price: 0.95 }, { title: "310 Bonos", price: 4.75 }, { title: "630 Bonos", price: 9.50 },
-          { title: "1580 Bonos", price: 23.50 }, { title: "3200 Bonos", price: 46.50 }, { title: "6500 Bonos", price: 92.00 }
+          { title: "60 Bonos", price: 0.95 },
+          { title: "310 Bonos", price: 4.75 },
+          { title: "630 Bonos", price: 9.50 },
+          { title: "1580 Bonos", price: 23.50 },
+          { title: "3200 Bonos", price: 46.50 },
+          { title: "6500 Bonos", price: 92.00 }
         ]
       },
       {
-        id: "roblox", name: "Roblox", initials: "RBLX", colors: ["#06b6d4", "#1e293b"], sub: "Solo Usuario",
-        deliveryType: "roblox_user", deliveryLabel: "Solo Nombre de Usuario", deliveryTime: "⏱️ Entrega: 5 a 15 minutos", logo: "", itemImg: "",
-        description: "Solo necesitamos tu <strong>Nombre de Usuario de Roblox</strong> (no se solicita contraseña).",
+        id: "roblox",
+        name: "Roblox",
+        initials: "RBLX",
+        colors: ["#06b6d4", "#1e293b"],
+        sub: "Solo Usuario",
+        deliveryType: "roblox_user",
+        deliveryLabel: "Solo Nombre de Usuario",
+        deliveryTime: "⏱️ Entrega: 5 a 15 minutos",
+        logo: "",
+        itemImg: "",
+        description: "Para recargar tus <strong>Robux</strong> solo necesitamos tu <strong>Nombre de Usuario de Roblox</strong> (no se solicita contraseña). Asegúrate de escribirlo exactamente como aparece en tu perfil.",
         items: [
-          { title: "400 Robux", price: 5.20 }, { title: "800 Robux", price: 10.20 }, { title: "1700 Robux", price: 20.50 },
-          { title: "4500 Robux", price: 50.00 }, { title: "10000 Robux", price: 99.00 }
+          { title: "400 Robux", price: 5.20 },
+          { title: "800 Robux", price: 10.20 },
+          { title: "1700 Robux", price: 20.50 },
+          { title: "4500 Robux", price: 50.00 },
+          { title: "10000 Robux", price: 99.00 }
         ]
       },
       {
-        id: "hok", name: "Honor of Kings", initials: "HOK", colors: ["#d97706", "#312e81"], sub: "Recarga por ID",
-        deliveryType: "id", deliveryLabel: "Solo UID de Jugador", deliveryTime: "⏱️ Entrega: 1 a 10 minutos", logo: "", itemImg: "",
-        description: "Recarga oficial de Tokens directamente a tu <strong>UID de Honor of Kings</strong>.",
+        id: "hok",
+        name: "Honor of Kings",
+        initials: "HOK",
+        colors: ["#d97706", "#312e81"],
+        sub: "Recarga por ID",
+        deliveryType: "id",
+        deliveryLabel: "Solo UID de Jugador",
+        deliveryTime: "⏱️ Entrega: 1 a 10 minutos",
+        logo: "",
+        itemImg: "",
+        description: "Recarga oficial de Tokens directamente a tu <strong>UID de Honor of Kings</strong> sin necesidad de contraseña. Acreditación rápida al confirmar tu pago.",
         items: [
-          { title: "80 Tokens", price: 0.95 }, { title: "240 Tokens", price: 2.85 }, { title: "400 Tokens", price: 4.75 },
-          { title: "800 Tokens", price: 9.50 }, { title: "2400 Tokens", price: 28.00 }, { title: "4000 Tokens", price: 46.50 }
+          { title: "80 Tokens", price: 0.95 },
+          { title: "240 Tokens", price: 2.85 },
+          { title: "400 Tokens", price: 4.75 },
+          { title: "800 Tokens", price: 9.50 },
+          { title: "2400 Tokens", price: 28.00 },
+          { title: "4000 Tokens", price: 46.50 }
         ]
       },
       {
-        id: "telegram", name: "Telegram", initials: "TG", colors: ["#0ea5e9", "#0369a1"], sub: "Estrellas & Premium",
-        deliveryType: "id", deliveryLabel: "Solo @Usuario", deliveryTime: "⏱️ Entrega: 1 a 10 minutos", logo: "", itemImg: "",
-        description: "Envío directo indicando únicamente tu <strong>@usuario</strong> sin contraseñas.",
+        id: "telegram",
+        name: "Telegram",
+        initials: "TG",
+        colors: ["#0ea5e9", "#0369a1"],
+        sub: "Estrellas & Premium",
+        deliveryType: "id",
+        deliveryLabel: "Solo @Usuario",
+        deliveryTime: "⏱️ Entrega: 1 a 10 minutos",
+        logo: "",
+        itemImg: "",
+        description: "Envío directo de <strong>Estrellas de Telegram</strong> o suscripción <strong>Telegram Premium</strong> indicando únicamente tu <strong>@usuario</strong>. No requerimos acceso a tu cuenta ni códigos.",
         items: [
-          { title: "50 Estrellas Telegram", price: 1.15 }, { title: "100 Estrellas Telegram", price: 2.15 },
-          { title: "250 Estrellas Telegram", price: 5.10 }, { title: "500 Estrellas Telegram", price: 9.90 },
-          { title: "1000 Estrellas Telegram", price: 19.50 }, { title: "Telegram Premium 3 Meses", price: 13.50 },
-          { title: "Telegram Premium 6 Meses", price: 18.50 }, { title: "Telegram Premium 12 Meses", price: 32.00 }
+          { title: "50 Estrellas Telegram", price: 1.15 },
+          { title: "100 Estrellas Telegram", price: 2.15 },
+          { title: "250 Estrellas Telegram", price: 5.10 },
+          { title: "500 Estrellas Telegram", price: 9.90 },
+          { title: "1000 Estrellas Telegram", price: 19.50 },
+          { title: "Telegram Premium 3 Meses", price: 13.50 },
+          { title: "Telegram Premium 6 Meses", price: 18.50 },
+          { title: "Telegram Premium 12 Meses", price: 32.00 }
         ]
       },
       {
-        id: "eafc", name: "EA FC Mobile", initials: "FC", colors: ["#10b981", "#064e3b"], sub: "Recarga por ID",
-        deliveryType: "id", deliveryLabel: "Solo ID de Jugador", deliveryTime: "⏱️ Entrega: 1 a 10 minutos", logo: "", itemImg: "",
-        description: "Recarga directa de <strong>FC Points</strong> utilizando únicamente tu ID de usuario.",
+        id: "eafc",
+        name: "EA FC Mobile",
+        initials: "FC",
+        colors: ["#10b981", "#064e3b"],
+        sub: "Recarga por ID",
+        deliveryType: "id",
+        deliveryLabel: "Solo ID de Jugador",
+        deliveryTime: "⏱️ Entrega: 1 a 10 minutos",
+        logo: "",
+        itemImg: "",
+        description: "Recarga directa de <strong>FC Points</strong> utilizando únicamente tu <strong>ID de usuario de EA FC Mobile</strong>. Entrega rápida y sin contraseñas.",
         items: [
-          { title: "100 FC Points", price: 1.05 }, { title: "520 FC Points", price: 4.95 }, { title: "1070 FC Points", price: 9.80 },
-          { title: "2200 FC Points", price: 19.50 }, { title: "5750 FC Points", price: 48.00 }, { title: "12000 FC Points", price: 96.00 }
+          { title: "100 FC Points", price: 1.05 },
+          { title: "520 FC Points", price: 4.95 },
+          { title: "1070 FC Points", price: 9.80 },
+          { title: "2200 FC Points", price: 19.50 },
+          { title: "5750 FC Points", price: 48.00 },
+          { title: "12000 FC Points", price: 96.00 }
         ]
       },
       {
-        id: "fortnite", name: "Fortnite", initials: "FN", colors: ["#8b5cf6", "#1e1b4b"], sub: "Recarga por ID",
-        deliveryType: "id", deliveryLabel: "ID de Epic Games", deliveryTime: "⏱️ Entrega: 5 a 15 minutos", logo: "", itemImg: "",
-        description: "Recarga de <strong>PaVos (V-Bucks)</strong> indicando tu ID de Epic Games.",
+        id: "fortnite",
+        name: "Fortnite",
+        initials: "FN",
+        colors: ["#8b5cf6", "#1e1b4b"],
+        sub: "Recarga por ID",
+        deliveryType: "id",
+        deliveryLabel: "ID de Epic Games",
+        deliveryTime: "⏱️ Entrega: 5 a 15 minutos",
+        logo: "",
+        itemImg: "",
+        description: "Recarga de <strong>PaVos (V-Bucks)</strong> para tu cuenta de <strong>Fortnite</strong>. Indica tu ID de Epic Games al finalizar el pedido. Si buscas algún lote o club especial, consúltanos para cotizarte.",
         items: [
-          { title: "1000 PaVos", price: 8.90 }, { title: "2800 PaVos", price: 22.50 },
-          { title: "5000 PaVos", price: 36.00 }, { title: "13500 PaVos", price: 88.00 }
+          { title: "1000 PaVos", price: 8.90 },
+          { title: "2800 PaVos", price: 22.50 },
+          { title: "5000 PaVos", price: 36.00 },
+          { title: "13500 PaVos", price: 88.00 }
         ]
       },
       {
-        id: "coc", name: "Clash of Clans", initials: "COC", colors: ["#f97316", "#7c2d12"], sub: "Recarga por ID",
-        deliveryType: "id", deliveryLabel: "Solo Tag (#)", deliveryTime: "⏱️ Entrega: 1 a 10 minutos", logo: "",
+        id: "coc",
+        name: "Clash of Clans",
+        initials: "COC",
+        colors: ["#f97316", "#7c2d12"],
+        sub: "Recarga por ID",
+        deliveryType: "id",
+        deliveryLabel: "Solo Tag (#)",
+        deliveryTime: "⏱️ Entrega: 1 a 10 minutos",
+        logo: "",
         itemImg: "https://i.postimg.cc/28gykMJ2/images-(9)-(29).jpg",
-        description: "Recarga oficial de Gemas utilizando únicamente tu <strong>Tag de jugador (#)</strong>.",
+        description: "Recarga oficial de Gemas directamente a tu aldea utilizando únicamente tu <strong>Tag de jugador (#)</strong>. Sin contraseñas y con acreditación rápida.",
         items: [
-          { title: "80 Gemas", price: 0.75 }, { title: "500 Gemas", price: 3.00 }, { title: "1200 Gemas", price: 5.75 },
-          { title: "1850 Gemas", price: 8.50 }, { title: "2500 Gemas", price: 11.50 }, { title: "6500 Gemas", price: 27.50 }, { title: "14000 Gemas", price: 55.00 }
+          { title: "80 Gemas", price: 0.75 },
+          { title: "500 Gemas", price: 3.00 },
+          { title: "1200 Gemas", price: 5.75 },
+          { title: "1850 Gemas", price: 8.50 },
+          { title: "2500 Gemas", price: 11.50 },
+          { title: "6500 Gemas", price: 27.50 },
+          { title: "14000 Gemas", price: 55.00 }
         ]
       },
       {
-        id: "clashroyale", name: "Clash Royale", initials: "CR", colors: ["#2563eb", "#1e3a8a"], sub: "Recarga por ID",
-        deliveryType: "id", deliveryLabel: "Solo Tag (#)", deliveryTime: "⏱️ Entrega: 1 a 10 minutos",
-        logo: "https://i.postimg.cc/NF3ttqMJ/image-(11).jpg", itemImg: "https://i.postimg.cc/NG9L3QCt/clash-royale-gemas.webp",
-        description: "Recarga oficial de Gemas indicando únicamente tu <strong>Tag de jugador (#)</strong>.",
+        id: "clashroyale",
+        name: "Clash Royale",
+        initials: "CR",
+        colors: ["#2563eb", "#1e3a8a"],
+        sub: "Recarga por ID",
+        deliveryType: "id",
+        deliveryLabel: "Solo Tag (#)",
+        deliveryTime: "⏱️ Entrega: 1 a 10 minutos",
+        logo: "https://i.postimg.cc/NF3ttqMJ/image-(11).jpg",
+        itemImg: "https://i.postimg.cc/NG9L3QCt/clash-royale-gemas.webp",
+        description: "Recarga oficial de Gemas para <strong>Clash Royale</strong> indicando únicamente tu <strong>Tag de jugador (#)</strong>. Entrega rápida y sin contraseñas.",
         items: [
-          { title: "80 Gemas", price: 0.75 }, { title: "500 Gemas", price: 3.00 }, { title: "1200 Gemas", price: 5.75 },
-          { title: "1850 Gemas", price: 8.50 }, { title: "2500 Gemas", price: 11.50 }, { title: "6500 Gemas", price: 27.50 }, { title: "14000 Gemas", price: 55.00 }
+          { title: "80 Gemas", price: 0.75 },
+          { title: "500 Gemas", price: 3.00 },
+          { title: "1200 Gemas", price: 5.75 },
+          { title: "1850 Gemas", price: 8.50 },
+          { title: "2500 Gemas", price: 11.50 },
+          { title: "6500 Gemas", price: 27.50 },
+          { title: "14000 Gemas", price: 55.00 }
         ]
       },
       {
-        id: "tiktok", name: "TikTok", initials: "TT", colors: ["#ec4899", "#0f172a"], sub: "Usuario y Contraseña",
-        deliveryType: "tiktok_login", deliveryLabel: "Acceso: Usuario y Contraseña", deliveryTime: "⏱️ Entrega: 5 a 15 minutos",
-        logo: "https://i.postimg.cc/L5KRKFhy/image-(13).jpg", itemImg: "https://i.postimg.cc/3NXh3fDf/images-(11)-(2).jpg",
-        description: "Las recargas de <strong>Monedas de TikTok</strong> se procesan dentro de tu cuenta mediante <strong>usuario y contraseña</strong>.",
+        id: "tiktok",
+        name: "TikTok",
+        initials: "TT",
+        colors: ["#ec4899", "#0f172a"],
+        sub: "Usuario y Contraseña",
+        deliveryType: "tiktok_login",
+        deliveryLabel: "Acceso: Usuario y Contraseña",
+        deliveryTime: "⏱️ Entrega: 5 a 15 minutos",
+        logo: "https://i.postimg.cc/L5KRKFhy/image-(13).jpg",
+        itemImg: "https://i.postimg.cc/3NXh3fDf/images-(11)-(2).jpg",
+        description: "Las recargas de <strong>Monedas de TikTok</strong> se procesan directamente dentro de tu cuenta, por lo que requerimos tu <strong>usuario y contraseña</strong> de TikTok. Tu información se maneja con total confidencialidad y solo durante el proceso de recarga.",
         items: [
-          { title: "50 Monedas", price: 0.75 }, { title: "100 Monedas", price: 1.30 }, { title: "250 Monedas", price: 3.00 },
-          { title: "500 Monedas", price: 6.00 }, { title: "1000 Monedas", price: 12.00 }, { title: "2500 Monedas", price: 30.00 },
-          { title: "5000 Monedas", price: 60.00 }, { title: "10000 Monedas", price: 120.00 }
+          { title: "50 Monedas", price: 0.75 },
+          { title: "100 Monedas", price: 1.30 },
+          { title: "250 Monedas", price: 3.00 },
+          { title: "500 Monedas", price: 6.00 },
+          { title: "1000 Monedas", price: 12.00 },
+          { title: "2500 Monedas", price: 30.00 },
+          { title: "5000 Monedas", price: 60.00 },
+          { title: "10000 Monedas", price: 120.00 }
         ]
       },
       {
-        id: "playstation", name: "PlayStation", initials: "PSN", colors: ["#1d4ed8", "#0f172a"], sub: "Gift Cards USA",
-        badge: "USA", badgeType: "usa", deliveryType: "giftcard", deliveryLabel: "Envío por WhatsApp",
-        deliveryTime: "⏱️ Entrega: 1 a 10 minutos", regionTag: "REGIÓN USA",
-        logo: "https://i.postimg.cc/7hfzc7G5/image-(15).jpg", itemImg: "https://i.postimg.cc/PJ9DkxY4/a22ae192f7e172c3274a534f.webp",
-        description: "🇺🇸 <strong>Tarjetas PlayStation (PSN) Región USA.</strong> El código se envía directo a tu WhatsApp. Solo indica tu <strong>Nombre y Apellido</strong>.",
+        id: "playstation",
+        name: "PlayStation",
+        initials: "PSN",
+        colors: ["#1d4ed8", "#0f172a"],
+        sub: "Gift Cards USA",
+        badge: "USA",
+        badgeType: "usa",
+        deliveryType: "giftcard",
+        deliveryLabel: "Envío por WhatsApp",
+        deliveryTime: "⏱️ Entrega: 1 a 10 minutos",
+        regionTag: "REGIÓN USA",
+        logo: "https://i.postimg.cc/7hfzc7G5/image-(15).jpg",
+        itemImg: "https://i.postimg.cc/PJ9DkxY4/a22ae192f7e172c3274a534f.webp",
+        description: "🇺🇸 <strong>Tarjetas de Regalo PlayStation (PSN) válidas únicamente para cuentas Región USA.</strong> El código digital se envía directamente a tu WhatsApp al confirmar el pago. Solo debes indicar tu <strong>Nombre y Apellido</strong>.",
         items: [
-          { title: "Gift Card PSN $1 USD", price: 1.80 }, { title: "Gift Card PSN $2 USD", price: 2.50 }, { title: "Gift Card PSN $3 USD", price: 3.70 },
-          { title: "Gift Card PSN $4 USD", price: 4.90 }, { title: "Gift Card PSN $5 USD", price: 6.00 }, { title: "Gift Card PSN $10 USD", price: 11.00 },
-          { title: "Gift Card PSN $25 USD", price: 25.00 }, { title: "Gift Card PSN $30 USD", price: 33.00 }, { title: "Gift Card PSN $45 USD", price: 52.00 },
-          { title: "Gift Card PSN $50 USD", price: 50.00 }, { title: "Gift Card PSN $75 USD", price: 75.00 }, { title: "Gift Card PSN $100 USD", price: 100.00 },
-          { title: "Gift Card PSN $150 USD", price: 147.00 }, { title: "Gift Card PSN $200 USD", price: 198.00 }, { title: "Gift Card PSN $250 USD", price: 245.00 }
+          { title: "Gift Card PSN $1 USD", price: 1.80 },
+          { title: "Gift Card PSN $2 USD", price: 2.50 },
+          { title: "Gift Card PSN $3 USD", price: 3.70 },
+          { title: "Gift Card PSN $4 USD", price: 4.90 },
+          { title: "Gift Card PSN $5 USD", price: 6.00 },
+          { title: "Gift Card PSN $10 USD", price: 11.00 },
+          { title: "Gift Card PSN $25 USD", price: 25.00 },
+          { title: "Gift Card PSN $30 USD", price: 33.00 },
+          { title: "Gift Card PSN $45 USD", price: 52.00 },
+          { title: "Gift Card PSN $50 USD", price: 50.00 },
+          { title: "Gift Card PSN $75 USD", price: 75.00 },
+          { title: "Gift Card PSN $100 USD", price: 100.00 },
+          { title: "Gift Card PSN $150 USD", price: 147.00 },
+          { title: "Gift Card PSN $200 USD", price: 198.00 },
+          { title: "Gift Card PSN $250 USD", price: 245.00 }
         ]
       },
       {
-        id: "xbox", name: "Xbox", initials: "XBOX", colors: ["#16a34a", "#052e16"], sub: "Gift Cards USA",
-        badge: "USA", badgeType: "usa", deliveryType: "giftcard", deliveryLabel: "Envío por WhatsApp",
-        deliveryTime: "⏱️ Entrega: 1 a 10 minutos", regionTag: "REGIÓN USA",
-        logo: "https://i.postimg.cc/9MjcRqHv/image-(16).jpg", itemImg: "https://i.postimg.cc/50qbwNx0/images-(11)-(6).jpg",
-        description: "🇺🇸 <strong>Tarjetas Xbox Región USA.</strong> El código se envía directo a tu WhatsApp. Solo indica tu <strong>Nombre y Apellido</strong>.",
+        id: "xbox",
+        name: "Xbox",
+        initials: "XBOX",
+        colors: ["#16a34a", "#052e16"],
+        sub: "Gift Cards USA",
+        badge: "USA",
+        badgeType: "usa",
+        deliveryType: "giftcard",
+        deliveryLabel: "Envío por WhatsApp",
+        deliveryTime: "⏱️ Entrega: 1 a 10 minutos",
+        regionTag: "REGIÓN USA",
+        logo: "https://i.postimg.cc/9MjcRqHv/image-(16).jpg",
+        itemImg: "https://i.postimg.cc/50qbwNx0/images-(11)-(6).jpg",
+        description: "🇺🇸 <strong>Tarjetas de Regalo Xbox válidas únicamente para cuentas Región USA.</strong> El código digital se entrega directamente por WhatsApp una vez verificado tu pago. Solo debes indicar tu <strong>Nombre y Apellido</strong>.",
         items: [
-          { title: "Gift Card Xbox $1 USD", price: 1.50 }, { title: "Gift Card Xbox $5 USD", price: 5.50 },
-          { title: "Gift Card Xbox $10 USD", price: 9.90 }, { title: "Gift Card Xbox $15 USD", price: 14.50 },
-          { title: "Gift Card Xbox $20 USD", price: 19.00 }, { title: "Gift Card Xbox $25 USD", price: 24.00 },
-          { title: "Gift Card Xbox $50 USD", price: 48.00 }, { title: "Gift Card Xbox $100 USD", price: 95.00 }
+          { title: "Gift Card Xbox $1 USD", price: 1.50 },
+          { title: "Gift Card Xbox $5 USD", price: 5.50 },
+          { title: "Gift Card Xbox $10 USD", price: 9.90 },
+          { title: "Gift Card Xbox $15 USD", price: 14.50 },
+          { title: "Gift Card Xbox $20 USD", price: 19.00 },
+          { title: "Gift Card Xbox $25 USD", price: 24.00 },
+          { title: "Gift Card Xbox $50 USD", price: 48.00 },
+          { title: "Gift Card Xbox $100 USD", price: 95.00 }
         ]
       },
       {
-        id: "zinli", name: "Recargas Zinli", initials: "ZINLI", colors: ["#9333ea", "#3b0764"], sub: "Solo Correo",
-        badge: "15%-20%", deliveryType: "zinli", deliveryLabel: "Solo Correo Zinli", deliveryTime: "⏱️ Entrega: 1 a 10 minutos",
-        logo: "https://i.postimg.cc/dVvXymhr/OIP.webp", itemImg: "https://i.postimg.cc/dVvXymhr/OIP.webp", isZinli: true,
-        description: "Recarga saldo directo a tu billetera <strong>Zinli</strong> indicando únicamente tu <strong>correo electrónico</strong>. Solo <strong>montos enteros desde $1 USD</strong> (+20% de $1 a $100 | +15% desde $101 en adelante)."
+        id: "zinli",
+        name: "Recargas Zinli",
+        initials: "ZINLI",
+        colors: ["#9333ea", "#3b0764"],
+        sub: "Solo Correo",
+        badge: "15%-20%",
+        deliveryType: "zinli",
+        deliveryLabel: "Solo Correo Zinli",
+        deliveryTime: "⏱️ Entrega: 1 a 10 minutos",
+        logo: "https://i.postimg.cc/dVvXymhr/OIP.webp",
+        itemImg: "https://i.postimg.cc/dVvXymhr/OIP.webp",
+        isZinli: true,
+        description: "Recarga saldo directo a tu billetera <strong>Zinli</strong> indicando únicamente tu <strong>correo electrónico registrado</strong>. Solo se procesan <strong>montos enteros desde $1 USD</strong> (20% de comisión de $1 a $100, y 15% a partir de $101 en adelante)."
       }
     ];
 
@@ -653,9 +1251,11 @@
     function attach3DTilt(selector) {
       document.querySelectorAll(selector).forEach(card => {
         card.addEventListener("mousemove", (e) => {
-          const r = card.getBoundingClientRect();
-          const rotY = ((e.clientX - r.left) / r.width - 0.5) * 16;
-          const rotX = ((e.clientY - r.top) / r.height - 0.5) * -16;
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const rotY = ((x / rect.width) - 0.5) * 16;
+          const rotX = ((y / rect.height) - 0.5) * -16;
           card.style.transform = `perspective(700px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateY(-4px)`;
         });
         card.addEventListener("mouseleave", () => { card.style.transform = ""; });
@@ -665,7 +1265,8 @@
     let toastTimer = null;
     function showToast(msg) {
       const t = document.getElementById("toast");
-      t.textContent = msg; t.classList.add("show");
+      t.textContent = msg;
+      t.classList.add("show");
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
     }
@@ -674,18 +1275,29 @@
       const grid = document.getElementById("categories-grid");
       grid.innerHTML = "";
       const term = filter.trim().toLowerCase();
-      CATALOG.filter(c => c.name.toLowerCase().includes(term) || c.sub.toLowerCase().includes(term)).forEach(cat => {
+
+      CATALOG.filter(c =>
+        c.name.toLowerCase().includes(term) || c.sub.toLowerCase().includes(term)
+      ).forEach(cat => {
         const card = document.createElement("div");
         card.className = `cat-card ${cat.id === activeCategoryId ? "active" : ""}`;
         card.onclick = () => selectCategory(cat.id, true);
+
         const badge = cat.badge ? `<span class="cat-badge ${cat.badgeType || ""}">${cat.badge}</span>` : "";
-        card.innerHTML = `${badge}<div class="cat-logo-3d">${renderMedia(cat.logo, cat.initials, cat.colors[0], cat.colors[1])}</div><div class="cat-name">${cat.name}</div><div class="cat-sub">${cat.sub}</div>`;
+        card.innerHTML = `
+          ${badge}
+          <div class="cat-logo-3d">${renderMedia(cat.logo, cat.initials, cat.colors[0], cat.colors[1])}</div>
+          <div class="cat-name">${cat.name}</div>
+          <div class="cat-sub">${cat.sub}</div>
+        `;
         grid.appendChild(card);
       });
+
       attach3DTilt(".cat-card");
     }
 
     function filterCategories() { renderCategories(document.getElementById("search-input").value); }
+
     function selectCategory(id, scroll = false) {
       activeCategoryId = id;
       renderCategories(document.getElementById("search-input").value);
@@ -696,17 +1308,26 @@
     function renderPackagesPanel() {
       const panel = document.getElementById("packages-panel");
       const cat = CATALOG.find(c => c.id === activeCategoryId) || CATALOG[0];
+
       const headerAndInfo = `
         <div class="panel-header">
           <div class="panel-title-wrap">
             <div class="cat-logo-3d" style="margin:0; width:56px; height:56px; transform:none;">${renderMedia(cat.logo, cat.initials, cat.colors[0], cat.colors[1])}</div>
-            <div><h2>${cat.name}</h2><div class="delivery-meta"><span class="meta-chip">${cat.deliveryLabel}</span><span class="meta-chip time">${cat.deliveryTime}</span></div></div>
+            <div>
+              <h2>${cat.name}</h2>
+              <div class="delivery-meta">
+                <span class="meta-chip">${cat.deliveryLabel}</span>
+                <span class="meta-chip time">${cat.deliveryTime}</span>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="info-box-3d">${cat.description}</div>`;
+        <div class="info-box-3d">${cat.description}</div>
+      `;
 
       if (cat.isZinli) {
-        panel.innerHTML = `${headerAndInfo}
+        panel.innerHTML = `
+          ${headerAndInfo}
           <div class="zinli-box">
             <img src="${cat.itemImg}" alt="Zinli" />
             <div class="zinli-stepper">
@@ -715,13 +1336,17 @@
               <button class="step-btn" onclick="changeZinli(1)">+</button>
             </div>
             <div class="zinli-presets">
-              <button class="preset-chip" onclick="setZinli(5)">$5</button><button class="preset-chip" onclick="setZinli(10)">$10</button>
-              <button class="preset-chip" onclick="setZinli(20)">$20</button><button class="preset-chip" onclick="setZinli(50)">$50</button>
-              <button class="preset-chip" onclick="setZinli(100)">$100</button><button class="preset-chip" onclick="setZinli(105)">$105 (15%)</button>
+              <button class="preset-chip" onclick="setZinli(5)">$5</button>
+              <button class="preset-chip" onclick="setZinli(10)">$10</button>
+              <button class="preset-chip" onclick="setZinli(20)">$20</button>
+              <button class="preset-chip" onclick="setZinli(50)">$50</button>
+              <button class="preset-chip" onclick="setZinli(100)">$100</button>
+              <button class="preset-chip" onclick="setZinli(105)">$105 (15%)</button>
             </div>
             <div class="zinli-breakdown" id="zinli-breakdown"></div>
-            <button class="btn-3d" onclick="addZinliToCart()">+ AGREGAR AL PEDIDO</button>
-          </div>`;
+            <button class="btn-3d" onclick="addZinliToCart(event)">+ AGREGAR AL PEDIDO</button>
+          </div>
+        `;
         updateZinliBreakdown();
         return;
       }
@@ -731,53 +1356,116 @@
         <div class="pkg-card">
           <div class="pkg-top">
             <div class="pkg-img-3d">${renderMedia(cat.itemImg || cat.logo, cat.initials, cat.colors[0], cat.colors[1])}</div>
-            <div><div class="pkg-title">${item.title}</div>${cat.regionTag ? `<span class="pkg-tag">${cat.regionTag}</span>` : ""}</div>
+            <div>
+              <div class="pkg-title">${item.title}</div>
+              ${cat.regionTag ? `<span class="pkg-tag">${cat.regionTag}</span>` : ""}
+            </div>
           </div>
           <div>
-            <div class="pkg-prices"><div class="price-usd">${formatUSD(item.price)}</div><div class="price-bs">${formatBs(item.price)}</div></div>
-            <button class="btn-3d" onclick="addToCart('${cat.id}', ${idx})">+ AGREGAR AL PEDIDO</button>
+            <div class="pkg-prices">
+              <div class="price-usd">${formatUSD(item.price)}</div>
+              <div class="price-bs">${formatBs(item.price)}</div>
+            </div>
+            <button class="btn-3d" onclick="addToCart('${cat.id}', ${idx}, event)">+ AGREGAR AL PEDIDO</button>
           </div>
-        </div>`).join("");
+        </div>
+      `).join("");
+
       panel.innerHTML = `${headerAndInfo}<div class="packages-grid">${cardsHtml}</div>`;
       attach3DTilt(".pkg-card");
     }
 
+    // ZINLI
     function calculateZinli(amount) {
       const cleanInt = Math.max(1, Math.floor(Number(amount) || 1));
       const feePercent = cleanInt > 100 ? 15 : 20;
       const feeUsd = cleanInt * (feePercent / 100);
-      return { cleanInt, feePercent, feeUsd, totalUsd: cleanInt + feeUsd };
+      const totalUsd = cleanInt + feeUsd;
+      return { cleanInt, feePercent, feeUsd, totalUsd };
     }
+
     function updateZinliBreakdown() {
-      const box = document.getElementById("zinli-breakdown"); if (!box) return;
+      const box = document.getElementById("zinli-breakdown");
+      if (!box) return;
       const c = calculateZinli(zinliAmount);
       box.innerHTML = `
         <div class="zinli-row"><span>Saldo a recibir:</span><span>$${c.cleanInt}.00 USD</span></div>
         <div class="zinli-row"><span>Comisión (${c.feePercent}%):</span><span>+${formatUSD(c.feeUsd)}</span></div>
         <div class="zinli-row total"><span>Total USD:</span><span>${formatUSD(c.totalUsd)}</span></div>
-        <div class="zinli-row total" style="color:var(--cyan); border-top:none; padding-top:0;"><span>Total Bs.:</span><span>${formatBs(c.totalUsd)}</span></div>`;
+        <div class="zinli-row total" style="color:var(--cyan); border-top:none; padding-top:0;"><span>Total Bs.:</span><span>${formatBs(c.totalUsd)}</span></div>
+      `;
     }
+
     function handleZinliInput(el) {
       const raw = el.value.replace(/[^0-9]/g, "");
       if (!raw) { zinliAmount = 1; updateZinliBreakdown(); return; }
-      const val = Math.max(1, parseInt(raw, 10)); el.value = val; zinliAmount = val; updateZinliBreakdown();
+      const val = Math.max(1, parseInt(raw, 10));
+      el.value = val;
+      zinliAmount = val;
+      updateZinliBreakdown();
     }
-    function enforceZinliInteger(el) { const val = Math.max(1, parseInt(el.value, 10) || 1); el.value = val; zinliAmount = val; updateZinliBreakdown(); }
-    function changeZinli(delta) { zinliAmount = Math.max(1, zinliAmount + delta); const el = document.getElementById("zinli-input"); if (el) el.value = zinliAmount; updateZinliBreakdown(); }
-    function setZinli(v) { zinliAmount = Math.max(1, Math.floor(v)); const el = document.getElementById("zinli-input"); if (el) el.value = zinliAmount; updateZinliBreakdown(); }
 
-    function addToCart(catId, itemIdx) {
+    function enforceZinliInteger(el) {
+      const val = Math.max(1, parseInt(el.value, 10) || 1);
+      el.value = val;
+      zinliAmount = val;
+      updateZinliBreakdown();
+    }
+
+    function changeZinli(delta) {
+      zinliAmount = Math.max(1, zinliAmount + delta);
+      const el = document.getElementById("zinli-input");
+      if (el) el.value = zinliAmount;
+      updateZinliBreakdown();
+    }
+
+    function setZinli(v) {
+      zinliAmount = Math.max(1, Math.floor(v));
+      const el = document.getElementById("zinli-input");
+      if (el) el.value = zinliAmount;
+      updateZinliBreakdown();
+    }
+
+    // CARRITO
+    function addToCart(catId, itemIdx, ev) {
       const cat = CATALOG.find(c => c.id === catId);
-      const item = (cat.getItems ? cat.getItems() : cat.items)[itemIdx];
-      cart.push({ uid: Date.now() + Math.random(), catId: cat.id, catName: cat.name + (cat.regionTag ? ` (${cat.regionTag})` : ""), deliveryType: cat.deliveryType, title: item.title, price: item.price });
-      updateCartBar(); showToast(`⚡ Agregado: ${item.title}`);
+      const items = cat.getItems ? cat.getItems() : cat.items;
+      const item = items[itemIdx];
+      cart.push({
+        uid: Date.now() + Math.random(),
+        catId: cat.id,
+        catName: cat.name + (cat.regionTag ? ` (${cat.regionTag})` : ""),
+        deliveryType: cat.deliveryType,
+        title: item.title,
+        price: item.price
+      });
+      updateCartBar();
+      showToast(`⚡ Agregado: ${item.title}`);
+      if (ev) spawnLootSparks(ev.clientX, ev.clientY);
     }
-    function addZinliToCart() {
+
+    function addZinliToCart(ev) {
       const c = calculateZinli(zinliAmount);
-      cart.push({ uid: Date.now() + Math.random(), catId: "zinli", catName: "Recarga Zinli", deliveryType: "zinli", title: `Recarga $${c.cleanInt} USD (+${c.feePercent}%)`, price: c.totalUsd });
-      updateCartBar(); showToast(`⚡ Agregado: Recarga Zinli $${c.cleanInt} USD`);
+      cart.push({
+        uid: Date.now() + Math.random(),
+        catId: "zinli",
+        catName: "Recarga Zinli",
+        deliveryType: "zinli",
+        title: `Recarga $${c.cleanInt} USD (+${c.feePercent}%)`,
+        price: c.totalUsd
+      });
+      updateCartBar();
+      showToast(`⚡ Agregado: Recarga Zinli $${c.cleanInt} USD`);
+      if (ev) spawnLootSparks(ev.clientX, ev.clientY);
     }
-    function removeFromCart(uid) { cart = cart.filter(i => i.uid !== uid); updateCartBar(); if (cart.length === 0) closeCheckoutModal(); else renderCheckoutModalContent(); }
+
+    function removeFromCart(uid) {
+      cart = cart.filter(i => i.uid !== uid);
+      updateCartBar();
+      if (cart.length === 0) closeCheckoutModal();
+      else renderCheckoutModalContent();
+    }
+
     function updateCartBar() {
       const bar = document.getElementById("cart-bar");
       const totalUsd = cart.reduce((acc, i) => acc + i.price, 0);
@@ -787,469 +1475,1186 @@
       bar.classList.toggle("visible", cart.length > 0);
     }
 
-    function openCheckoutModal() { if (!cart.length) return; renderCheckoutModalContent(); renderPaymentDetails(); document.getElementById("checkout-modal").classList.add("open"); }
+    // CHECKOUT DINÁMICO
+    function openCheckoutModal() {
+      if (cart.length === 0) return;
+      renderCheckoutModalContent();
+      renderPaymentDetails();
+      document.getElementById("checkout-modal").classList.add("open");
+    }
+
     function closeCheckoutModal() { document.getElementById("checkout-modal").classList.remove("open"); }
 
     function renderCheckoutModalContent() {
       const list = document.getElementById("checkout-items");
       const totalUsd = cart.reduce((acc, i) => acc + i.price, 0);
+
       list.innerHTML = cart.map(item => `
-        <div class="cart-item-row"><div class="info">${item.catName} — ${item.title}<small>${formatUSD(item.price)} / ${formatBs(item.price)}</small></div>
-        <button class="btn-remove" onclick="removeFromCart(${item.uid})">Quitar</button></div>`).join("") +
-        `<div style="display:flex; justify-content:space-between; padding-top:10px; font-weight:800; color:var(--gold);"><span>TOTAL:</span><span>${formatUSD(totalUsd)} (${formatBs(totalUsd)})</span></div>`;
+        <div class="cart-item-row">
+          <div class="info">
+            ${item.catName} — ${item.title}
+            <small>${formatUSD(item.price)} / ${formatBs(item.price)}</small>
+          </div>
+          <button class="btn-remove" onclick="removeFromCart(${item.uid})">Quitar</button>
+        </div>
+      `).join("") + `
+        <div style="display:flex; justify-content:space-between; padding-top:10px; font-weight:800; color:var(--gold);">
+          <span>TOTAL:</span>
+          <span>${formatUSD(totalUsd)} (${formatBs(totalUsd)})</span>
+        </div>
+      `;
 
       const types = new Set(cart.map(i => i.deliveryType));
+      const container = document.getElementById("dynamic-fields-container");
       let html = "";
-      if (types.has("codm_login")) html += `<div class="form-section"><h4>🎮 Call of Duty: Mobile</h4><div class="form-group"><label>Vinculación:</label><select id="codm-method"><option value="Activision">Activision</option><option value="Facebook">Facebook</option><option value="Google">Google</option></select></div><div class="form-group"><label>Correo:</label><input type="email" id="codm-email" placeholder="correo@ejemplo.com" /></div><div class="form-group"><label>Contraseña:</label><input type="text" id="codm-pass" placeholder="Tu contraseña" /></div></div>`;
-      if (types.has("tiktok_login")) html += `<div class="form-section"><h4>🎵 TikTok</h4><div class="form-group"><label>Usuario / Correo:</label><input type="text" id="tiktok-user" placeholder="@usuario" /></div><div class="form-group"><label>Contraseña:</label><input type="text" id="tiktok-pass" placeholder="Tu contraseña" /></div></div>`;
-      if (types.has("roblox_user")) html += `<div class="form-section"><h4>🧱 Roblox</h4><div class="form-group"><label>Nombre de Usuario:</label><input type="text" id="roblox-user" placeholder="Tu usuario de Roblox" /></div></div>`;
-      if (types.has("giftcard")) html += `<div class="form-section"><h4>🎁 Gift Card (WhatsApp)</h4><div class="form-group"><label>Nombre y Apellido:</label><input type="text" id="gc-fullname" placeholder="Ej: Carlos Pérez" /></div></div>`;
-      if (types.has("zinli")) html += `<div class="form-section"><h4>🟣 Recarga Zinli</h4><div class="form-group"><label>Correo Zinli:</label><input type="email" id="zinli-email" placeholder="tucorreo@gmail.com" /></div></div>`;
-      if (types.has("id")) html += `<div class="form-section"><h4>🆔 Datos de Jugador</h4><div class="form-group"><label>ID / Tag (#) / @Usuario:</label><input type="text" id="game-id" placeholder="Ingresa tu ID" /></div></div>`;
-      document.getElementById("dynamic-fields-container").innerHTML = html;
+
+      if (types.has("codm_login")) {
+        html += `
+          <div class="form-section">
+            <h4>🎮 Call of Duty: Mobile</h4>
+            <div class="form-group">
+              <label for="codm-method">Vinculación:</label>
+              <select id="codm-method">
+                <option value="Activision">Activision</option>
+                <option value="Facebook">Facebook</option>
+                <option value="Google">Google</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="codm-email">Correo:</label>
+              <input type="email" id="codm-email" placeholder="correo@ejemplo.com" />
+            </div>
+            <div class="form-group">
+              <label for="codm-pass">Contraseña:</label>
+              <input type="text" id="codm-pass" placeholder="Tu contraseña" />
+            </div>
+          </div>
+        `;
+      }
+
+      if (types.has("tiktok_login")) {
+        html += `
+          <div class="form-section">
+            <h4>🎵 Datos de TikTok</h4>
+            <div class="form-group">
+              <label for="tiktok-user">Usuario / Correo de TikTok:</label>
+              <input type="text" id="tiktok-user" placeholder="Ej: @usuario o correo" />
+            </div>
+            <div class="form-group">
+              <label for="tiktok-pass">Contraseña de TikTok:</label>
+              <input type="text" id="tiktok-pass" placeholder="Tu contraseña" />
+            </div>
+          </div>
+        `;
+      }
+
+      if (types.has("roblox_user")) {
+        html += `
+          <div class="form-section">
+            <h4>🧱 Roblox</h4>
+            <div class="form-group">
+              <label for="roblox-user">Nombre de Usuario:</label>
+              <input type="text" id="roblox-user" placeholder="Tu usuario de Roblox" />
+            </div>
+          </div>
+        `;
+      }
+
+      if (types.has("giftcard")) {
+        html += `
+          <div class="form-section">
+            <h4>🎁 Gift Card (Envío por WhatsApp)</h4>
+            <div class="form-group">
+              <label for="gc-fullname">Nombre y Apellido:</label>
+              <input type="text" id="gc-fullname" placeholder="Ej: Carlos Pérez" />
+            </div>
+          </div>
+        `;
+      }
+
+      if (types.has("zinli")) {
+        html += `
+          <div class="form-section">
+            <h4>🟣 Recarga Zinli</h4>
+            <div class="form-group">
+              <label for="zinli-email">Correo de tu cuenta Zinli:</label>
+              <input type="email" id="zinli-email" placeholder="tucorreo@gmail.com" />
+            </div>
+          </div>
+        `;
+      }
+
+      if (types.has("id")) {
+        html += `
+          <div class="form-section">
+            <h4>🆔 Datos de Jugador</h4>
+            <div class="form-group">
+              <label for="game-id">ID de Jugador / Tag (#) / @Usuario:</label>
+              <input type="text" id="game-id" placeholder="Ingresa tu ID" />
+            </div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
     }
 
     function renderPaymentDetails() {
-      const pm = PAYMENT_METHODS[document.getElementById("payment-method").value];
-      document.getElementById("payment-details-box").innerHTML = `<div>${pm.html}</div><button type="button" class="btn-copy" onclick="copyPayment('${pm.copyText}')">📋 Copiar datos</button>`;
+      const key = document.getElementById("payment-method").value;
+      const pm = PAYMENT_METHODS[key];
+      document.getElementById("payment-details-box").innerHTML = `
+        <div>${pm.html}</div>
+        <button type="button" class="btn-copy" onclick="copyPayment('${pm.copyText}')">📋 Copiar datos</button>
+      `;
     }
-    function copyPayment(text) { navigator.clipboard.writeText(text).then(() => showToast("📋 Datos copiados")); }
+
+    function copyPayment(text) {
+      navigator.clipboard.writeText(text).then(() => showToast("📋 Datos copiados"));
+    }
 
     function sendWhatsAppOrder() {
-      if (!cart.length) return;
+      if (cart.length === 0) return;
       const totalUsd = cart.reduce((acc, i) => acc + i.price, 0);
-      const payLabel = PAYMENT_METHODS[document.getElementById("payment-method").value].label;
-      const itemsText = cart.map((i, idx) => `${idx + 1}. *${i.catName}* — ${i.title} (${formatUSD(i.price)} / ${formatBs(i.price)})`).join("\n");
-      let extraData = "";
-      if (document.getElementById("codm-method")) extraData += `\n🎮 *COD Mobile (${document.getElementById("codm-method").value}):*\n   Correo: ${document.getElementById("codm-email").value.trim() || "No indicado"}\n   Clave: ${document.getElementById("codm-pass").value.trim() || "No indicada"}`;
-      if (document.getElementById("tiktok-user")) extraData += `\n🎵 *TikTok:*\n   Usuario: ${document.getElementById("tiktok-user").value.trim() || "No indicado"}\n   Clave: ${document.getElementById("tiktok-pass").value.trim() || "No indicada"}`;
-      if (document.getElementById("roblox-user")) extraData += `\n🧱 *Usuario Roblox:* ${document.getElementById("roblox-user").value.trim() || "No indicado"}`;
-      if (document.getElementById("gc-fullname")) extraData += `\n🎁 *Cliente Gift Card:* ${document.getElementById("gc-fullname").value.trim() || "No indicado"}`;
-      if (document.getElementById("zinli-email")) extraData += `\n🟣 *Correo Zinli:* ${document.getElementById("zinli-email").value.trim() || "No indicado"}`;
-      if (document.getElementById("game-id")) extraData += `\n🆔 *ID / Tag / Usuario:* ${document.getElementById("game-id").value.trim() || "No indicado"}`;
+      const payKey = document.getElementById("payment-method").value;
+      const payLabel = PAYMENT_METHODS[payKey].label;
 
-      const msg = `⚡ *NUEVO PEDIDO — ZONA ÉLITE STORE* ⚡\n\n📦 *Paquetes:*\n${itemsText}\n\n💵 *Total USD:* ${formatUSD(totalUsd)}\n🇻🇪 *Total Bs.:* ${formatBs(totalUsd)}\n💳 *Método de Pago:* ${payLabel}\n${extraData}\n\nEnvío comprobante de pago por aquí.`;
+      const itemsText = cart.map((i, idx) =>
+        `${idx + 1}. *${i.catName}* — ${i.title} (${formatUSD(i.price)} / ${formatBs(i.price)})`
+      ).join("\n");
+
+      let extraData = "";
+      const codMethod = document.getElementById("codm-method");
+      if (codMethod) {
+        extraData += `\n🎮 *COD Mobile (${codMethod.value}):*\n   Correo: ${document.getElementById("codm-email").value.trim() || "No indicado"}\n   Clave: ${document.getElementById("codm-pass").value.trim() || "No indicada"}`;
+      }
+      const ttUser = document.getElementById("tiktok-user");
+      if (ttUser) {
+        extraData += `\n🎵 *TikTok:*\n   Usuario: ${ttUser.value.trim() || "No indicado"}\n   Clave: ${document.getElementById("tiktok-pass").value.trim() || "No indicada"}`;
+      }
+      const robloxUser = document.getElementById("roblox-user");
+      if (robloxUser) extraData += `\n🧱 *Usuario Roblox:* ${robloxUser.value.trim() || "No indicado"}`;
+      const gcName = document.getElementById("gc-fullname");
+      if (gcName) extraData += `\n🎁 *Cliente Gift Card:* ${gcName.value.trim() || "No indicado"}`;
+      const zinliEmail = document.getElementById("zinli-email");
+      if (zinliEmail) extraData += `\n🟣 *Correo Zinli:* ${zinliEmail.value.trim() || "No indicado"}`;
+      const gameId = document.getElementById("game-id");
+      if (gameId) extraData += `\n🆔 *ID / Tag / Usuario:* ${gameId.value.trim() || "No indicado"}`;
+
+      const msg =
+        `⚡ *NUEVO PEDIDO — ZONA ÉLITE STORE* ⚡\n\n` +
+        `📦 *Paquetes:*\n${itemsText}\n\n` +
+        `💵 *Total USD:* ${formatUSD(totalUsd)}\n` +
+        `🇻🇪 *Total Bs.:* ${formatBs(totalUsd)}\n` +
+        `💳 *Método de Pago:* ${payLabel}\n` +
+        `${extraData}\n\n` +
+        `Envío comprobante de pago por aquí.`;
+
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
     }
 
     // =========================================================================
-    // MOTOR 3D REAL CON THREE.JS (WEBGL) — CAOS NAVIDEÑO DE ALTO IMPACTO
+    // MOTOR DE CAOS NAVIDEÑO GAMER (7 EVENTOS + PERSONAJES CUERPO COMPLETO)
     // =========================================================================
-    let threeActive = true;
-    let threeAnimId = null;
+    const fxCanvas = document.getElementById("fx-canvas");
+    const fxCtx = fxCanvas.getContext("2d");
+    let fxW = (fxCanvas.width = window.innerWidth);
+    let fxH = (fxCanvas.height = window.innerHeight);
 
-    function initThree3DShow() {
-      if (typeof THREE === "undefined") return;
-      const canvas = document.getElementById("three-canvas");
-      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-      renderer.setSize(window.innerWidth, window.innerHeight);
+    window.addEventListener("resize", () => {
+      fxW = fxCanvas.width = window.innerWidth;
+      fxH = fxCanvas.height = window.innerHeight;
+    });
 
-      const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
-      camera.position.set(0, 3.2, 16);
-      camera.lookAt(0, -1.8, 0);
+    const particles = [];
+    const bullets = [];
+    const popTexts = [];
+    let screenCrack = null;
+    let flashAlpha = 0;
+    let xmasEvent = null;
+    let xmasChaosActive = true;
+    let nextEventTimeout = null;
 
-      // Luces 3D realistas
-      scene.add(new THREE.AmbientLight(0xffffff, 0.75));
-      const dirLight = new THREE.DirectionalLight(0x00f0ff, 1.1);
-      dirLight.position.set(6, 12, 10);
-      scene.add(dirLight);
-      const rimLight = new THREE.DirectionalLight(0xfbbf24, 0.8);
-      rimLight.position.set(-8, 6, -5);
-      scene.add(rimLight);
+    function triggerShake() {
+      document.body.classList.remove("shake-hit");
+      void document.body.offsetWidth;
+      document.body.classList.add("shake-hit");
+    }
 
-      const FLOOR_Y = -4.8;
-
-      // Materiales reutilizables
-      const matRed = new THREE.MeshStandardMaterial({ color: 0xe11d48, roughness: 0.35, metalness: 0.15 });
-      const matWhite = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.4 });
-      const matGreen = new THREE.MeshStandardMaterial({ color: 0x16a34a, roughness: 0.4 });
-      const matBlue = new THREE.MeshStandardMaterial({ color: 0x1d4ed8, roughness: 0.3, metalness: 0.3 });
-      const matSkin = new THREE.MeshStandardMaterial({ color: 0xfde68a, roughness: 0.5 });
-      const matDark = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.3, metalness: 0.5 });
-      const matGold = new THREE.MeshStandardMaterial({ color: 0xfbbf24, roughness: 0.25, metalness: 0.75 });
-      const matCyanGlow = new THREE.MeshStandardMaterial({ color: 0x00f0ff, emissive: 0x00f0ff, emissiveIntensity: 1.4 });
-      const matRedGlow = new THREE.MeshStandardMaterial({ color: 0xff1e42, emissive: 0xff1e42, emissiveIntensity: 1.8 });
-      const matBlueGlow = new THREE.MeshStandardMaterial({ color: 0x2563eb, emissive: 0x2563eb, emissiveIntensity: 1.8 });
-      const matSmoke = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.9, transparent: true, opacity: 0.92 });
-
-      // CONSTRUCTOR: DUENDE 3D COMPLETO
-      function createElf3D(suitMat = matGreen) {
-        const g = new THREE.Group();
-        const body = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.42, 0.9, 12), suitMat);
-        body.position.y = 0.85; g.add(body);
-        const head = new THREE.Mesh(new THREE.SphereGeometry(0.34, 14, 14), matSkin);
-        head.position.y = 1.55; g.add(head);
-        const hat = new THREE.Mesh(new THREE.ConeGeometry(0.36, 0.75, 12), suitMat);
-        hat.position.y = 2.1; g.add(hat);
-        const pom = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 10), matWhite);
-        pom.position.y = 2.48; g.add(pom);
-
-        const legL = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.5, 8), matDark);
-        legL.position.set(-0.16, 0.25, 0); g.add(legL);
-        const legR = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.5, 8), matDark);
-        legR.position.set(0.16, 0.25, 0); g.add(legR);
-
-        const armL = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.55, 8), suitMat);
-        armL.position.set(-0.45, 1.0, 0); armL.rotation.z = 0.5; g.add(armL);
-        const armR = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.55, 8), suitMat);
-        armR.position.set(0.45, 1.0, 0); armR.rotation.z = -0.5; g.add(armR);
-
-        g.userData = { legL, legR, armL, armR };
-        return g;
-      }
-
-      // CONSTRUCTOR: TRINEO TURBO 3D DE SANTA
-      function createSantaSleigh3D() {
-        const g = new THREE.Group();
-        const base = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.75, 1.3), matRed);
-        base.position.y = 0.65; g.add(base);
-        const trim = new THREE.Mesh(new THREE.BoxGeometry(2.7, 0.15, 1.38), matGold);
-        trim.position.y = 1.0; g.add(trim);
-        const skiL = new THREE.Mesh(new THREE.BoxGeometry(3.0, 0.1, 0.12), matGold);
-        skiL.position.set(0, 0.1, 0.55); g.add(skiL);
-        const skiR = new THREE.Mesh(new THREE.BoxGeometry(3.0, 0.1, 0.12), matGold);
-        skiR.position.set(0, 0.1, -0.55); g.add(skiR);
-        // Turbo trasero
-        const turbo = new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.9, 10), matCyanGlow);
-        turbo.rotation.z = Math.PI / 2; turbo.position.set(-1.65, 0.65, 0); g.add(turbo);
-        // Santa adentro
-        const sBody = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.48, 0.9, 12), matRed);
-        sBody.position.set(-0.2, 1.4, 0); g.add(sBody);
-        const sHead = new THREE.Mesh(new THREE.SphereGeometry(0.36, 14, 14), matSkin);
-        sHead.position.set(-0.2, 2.05, 0); g.add(sHead);
-        const sHat = new THREE.Mesh(new THREE.ConeGeometry(0.36, 0.7, 12), matRed);
-        sHat.position.set(-0.2, 2.55, 0); g.add(sHat);
-        g.userData = { turbo };
-        return g;
-      }
-
-      // CONSTRUCTOR: AMBULANCIA 3D CON SIRENAS
-      function createAmbulance3D() {
-        const g = new THREE.Group();
-        const body = new THREE.Mesh(new THREE.BoxGeometry(3.4, 1.5, 1.5), matWhite);
-        body.position.y = 1.0; g.add(body);
-        const stripe = new THREE.Mesh(new THREE.BoxGeometry(3.46, 0.25, 1.54), matRed);
-        stripe.position.y = 0.85; g.add(stripe);
-        // Cruz roja lateral
-        const crossH = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.18, 1.56), matRed);
-        crossH.position.set(-0.3, 1.3, 0); g.add(crossH);
-        const crossV = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.55, 1.56), matRed);
-        crossV.position.set(-0.3, 1.3, 0); g.add(crossV);
-        // Parabrisas
-        const glass = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.6, 1.35), matDark);
-        glass.position.set(1.42, 1.25, 0); g.add(glass);
-        // Ruedas
-        [[-1.0, 0.72], [1.0, 0.72], [-1.0, -0.72], [1.0, -0.72]].forEach(([wx, wz]) => {
-          const w = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 0.22, 14), matDark);
-          w.rotation.x = Math.PI / 2; w.position.set(wx, 0.35, wz); g.add(w);
+    function spawnLootSparks(x, y, count = 16) {
+      const colors = ["#00f0ff", "#fbbf24", "#ffffff", "#ff2a5f", "#22c55e"];
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 6 + 2;
+        particles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 2,
+          life: 1,
+          decay: 0.025 + Math.random() * 0.02,
+          size: Math.random() * 4 + 1.5,
+          color: colors[Math.floor(Math.random() * colors.length)]
         });
-        // Sirenas
-        const sirenR = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.22, 0.45), matRedGlow);
-        sirenR.position.set(0.6, 1.86, 0.3); g.add(sirenR);
-        const sirenB = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.22, 0.45), matBlueGlow);
-        sirenB.position.set(0.6, 1.86, -0.3); g.add(sirenB);
-        const sirenLight = new THREE.PointLight(0xff1e42, 2.5, 8);
-        sirenLight.position.set(0.6, 2.3, 0); g.add(sirenLight);
-        g.userData = { sirenR, sirenB, sirenLight };
-        return g;
+      }
+    }
+
+    function spawnPopText(x, y, text, color = "#fbbf24") {
+      popTexts.push({ x, y, vy: -1.4, text, color, life: 1 });
+    }
+
+    // GRIETA DE PANTALLA PARTIDA
+    function createScreenCrack(cx, cy) {
+      const rays = [];
+      const numRays = 13;
+      const maxLen = Math.max(fxW, fxH) * 0.55;
+
+      for (let i = 0; i < numRays; i++) {
+        const baseAngle = (Math.PI * 2 / numRays) * i + (Math.random() - 0.5) * 0.3;
+        const segments = [];
+        let px = cx, py = cy;
+        let angle = baseAngle;
+        const steps = 6 + Math.floor(Math.random() * 5);
+        for (let s = 0; s < steps; s++) {
+          angle += (Math.random() - 0.5) * 0.45;
+          const dist = (maxLen / steps) * (0.5 + Math.random() * 0.7);
+          px += Math.cos(angle) * dist;
+          py += Math.sin(angle) * dist;
+          segments.push({ x: px, y: py });
+        }
+        rays.push({ segments });
       }
 
-      // CONSTRUCTOR: CAMILLA 3D
-      function createStretcher3D() {
-        const g = new THREE.Group();
-        const bed = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.12, 0.75), matWhite);
-        bed.position.y = 0.5; g.add(bed);
-        const frame = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.08, 0.8), matGold);
-        frame.position.y = 0.42; g.add(frame);
-        [[-0.65, 0.3], [0.65, 0.3], [-0.65, -0.3], [0.65, -0.3]].forEach(([lx, lz]) => {
-          const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.45, 8), matDark);
-          leg.position.set(lx, 0.22, lz); g.add(leg);
+      screenCrack = { x: cx, y: cy, rays, holdFrames: 185, alpha: 1 };
+      flashAlpha = 0.65;
+      triggerShake();
+
+      for (let i = 0; i < 34; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const sp = Math.random() * 9 + 2;
+        particles.push({
+          x: cx, y: cy,
+          vx: Math.cos(a) * sp,
+          vy: Math.sin(a) * sp - 2,
+          life: 1,
+          decay: 0.02 + Math.random() * 0.02,
+          size: Math.random() * 4.5 + 1.5,
+          color: i % 3 === 0 ? "#bae6fd" : "#ffffff"
         });
-        return g;
       }
+    }
 
-      // CONSTRUCTOR: PATRULLA DE POLICÍA 3D
-      function createPoliceCar3D() {
-        const g = new THREE.Group();
-        const lower = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.65, 1.35), matDark);
-        lower.position.y = 0.58; g.add(lower);
-        const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.55, 1.25), matWhite);
-        cabin.position.set(-0.15, 1.15, 0); g.add(cabin);
-        [[-0.85, 0.65], [0.85, 0.65], [-0.85, -0.65], [0.85, -0.65]].forEach(([wx, wz]) => {
-          const w = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.2, 12), matDark);
-          w.rotation.x = Math.PI / 2; w.position.set(wx, 0.32, wz); g.add(w);
-        });
-        const sirenR = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.2, 0.4), matRedGlow);
-        sirenR.position.set(-0.15, 1.52, 0.28); g.add(sirenR);
-        const sirenB = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.2, 0.4), matBlueGlow);
-        sirenB.position.set(-0.15, 1.52, -0.28); g.add(sirenB);
-        const pLight = new THREE.PointLight(0x2563eb, 3, 9);
-        pLight.position.set(-0.15, 2.0, 0); g.add(pLight);
-        g.userData = { sirenR, sirenB, pLight };
-        return g;
-      }
+    function drawScreenCrack(ctx) {
+      if (!screenCrack) return;
+      const sc = screenCrack;
+      ctx.save();
+      ctx.globalAlpha = sc.alpha;
 
-      // CONSTRUCTOR: NUBE DE HUMO 3D CON BRACITOS SALIENDO A PELEAR
-      function createFightSmokeCloud3D() {
-        const g = new THREE.Group();
-        const puffs = [];
-        for (let i = 0; i < 11; i++) {
-          const r = 0.55 + Math.random() * 0.45;
-          const puff = new THREE.Mesh(new THREE.SphereGeometry(r, 12, 12), matSmoke);
-          const a = (Math.PI * 2 / 11) * i;
-          puff.position.set(Math.cos(a) * 0.75, 1.1 + (Math.random() - 0.5) * 0.7, Math.sin(a) * 0.65);
-          g.add(puff);
-          puffs.push(puff);
+      const grad = ctx.createRadialGradient(sc.x, sc.y, 4, sc.x, sc.y, 52);
+      grad.addColorStop(0, "rgba(255, 255, 255, 0.92)");
+      grad.addColorStop(0.45, "rgba(186, 230, 253, 0.5)");
+      grad.addColorStop(1, "rgba(255, 255, 255, 0)");
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(sc.x, sc.y, 52, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = "rgba(224, 242, 254, 0.85)";
+      ctx.lineWidth = 1.5;
+      [22, 48, 86, 135].forEach((r, idx) => {
+        ctx.beginPath();
+        for (let i = 0; i <= 12; i++) {
+          const a = (Math.PI * 2 / 12) * i;
+          const jitter = r + ((i * 17 + idx * 9) % 11) - 5;
+          const rx = sc.x + Math.cos(a) * jitter;
+          const ry = sc.y + Math.sin(a) * jitter;
+          if (i === 0) ctx.moveTo(rx, ry);
+          else ctx.lineTo(rx, ry);
         }
-        // Bracitos y puños 3D saliendo por fuera del humo
-        const arms = [];
-        for (let i = 0; i < 4; i++) {
-          const armPivot = new THREE.Group();
-          const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.85, 8), i % 2 === 0 ? matGreen : matBlue);
-          arm.rotation.z = Math.PI / 2;
-          arm.position.x = 0.9;
-          const fist = new THREE.Mesh(new THREE.SphereGeometry(0.22, 10, 10), i % 2 === 0 ? matRed : matGold);
-          fist.position.x = 1.4;
-          armPivot.add(arm, fist);
-          armPivot.position.set(0, 1.15 + (i % 2 === 0 ? 0.25 : -0.2), 0.2);
-          armPivot.rotation.z = (i * Math.PI) / 2;
-          g.add(armPivot);
-          arms.push(armPivot);
-        }
-        g.userData = { puffs, arms };
-        return g;
-      }
-
-      // ESTADO DE LAS ESCENAS 3D
-      let activeShow = null;
-      let showQueue = ["runover_rescue_police", "smoke_brawl"];
-      let showIdx = 0;
-      const lasers3D = [];
-
-      function spawnLaser3D(fromX, fromY) {
-        const bolt = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.12, 0.12), matCyanGlow);
-        bolt.position.set(fromX + 1.5, fromY + 1.0, 0);
-        scene.add(bolt);
-        lasers3D.push({ mesh: bolt, vx: 0.68, life: 45 });
-      }
-
-      function clearGroup(obj) { if (obj) scene.remove(obj); }
-
-      function startNext3DShow() {
-        if (!threeActive) return;
-        const type = showQueue[showIdx % showQueue.length];
-        showIdx++;
-
-        if (type === "runover_rescue_police") {
-          const victim = createElf3D(matGreen);
-          victim.position.set(0, FLOOR_Y, 0);
-          scene.add(victim);
-
-          const sleigh = createSantaSleigh3D();
-          sleigh.position.set(-16, FLOOR_Y, 0);
-          scene.add(sleigh);
-
-          const ambulance = createAmbulance3D();
-          ambulance.position.set(-20, FLOOR_Y, 0.3);
-          ambulance.visible = false;
-          scene.add(ambulance);
-
-          const stretcher = createStretcher3D();
-          stretcher.position.set(0, FLOOR_Y, 0.2);
-          stretcher.visible = false;
-          scene.add(stretcher);
-
-          const police = createPoliceCar3D();
-          police.position.set(-22, FLOOR_Y, 0);
-          police.visible = false;
-          scene.add(police);
-
-          activeShow = {
-            type, phase: "sleigh_hit", t: 0,
-            victim, sleigh, ambulance, stretcher, police, squashed: false
-          };
-        } else {
-          const e1 = createElf3D(matGreen);
-          e1.position.set(-9, FLOOR_Y, 0);
-          scene.add(e1);
-          const e2 = createElf3D(matBlue);
-          e2.position.set(9, FLOOR_Y, 0);
-          scene.add(e2);
-          const cloud = createFightSmokeCloud3D();
-          cloud.position.set(0, FLOOR_Y, 0);
-          cloud.visible = false;
-          scene.add(cloud);
-
-          activeShow = { type, phase: "charge", t: 0, e1, e2, cloud };
-        }
-      }
-
-      function animate3D() {
-        if (!threeActive) return;
-        threeAnimId = requestAnimationFrame(animate3D);
-
-        if (activeShow) {
-          const s = activeShow;
-          s.t++;
-
-          // ESCENA 1: SANTA ATROPELLA -> DUENDE APACHURRADO -> AMBULANCIA CON CAMILLA -> POLICÍA ECHANDO TIROS
-          if (s.type === "runover_rescue_police") {
-            if (s.phase === "sleigh_hit") {
-              s.sleigh.position.x += 0.34;
-              s.sleigh.userData.turbo.scale.x = 0.8 + Math.random() * 0.6;
-              if (!s.squashed && s.sleigh.position.x >= -0.8) {
-                s.squashed = true;
-                s.victim.scale.set(1.5, 0.08, 1.5); // APACHURRADO COMPLETAMENTE
-                document.body.classList.remove("shake-hit");
-                void document.body.offsetWidth;
-                document.body.classList.add("shake-hit");
-              }
-              if (s.sleigh.position.x > 16) {
-                s.phase = "ambulance_arrive";
-                s.ambulance.visible = true;
-                s.t = 0;
-              }
-            } else if (s.phase === "ambulance_arrive") {
-              s.ambulance.position.x += 0.22;
-              const flash = Math.floor(s.t / 5) % 2 === 0;
-              s.ambulance.userData.sirenLight.color.setHex(flash ? 0xff1e42 : 0x2563eb);
-              if (s.ambulance.position.x >= -2.4) {
-                s.phase = "load_stretcher";
-                s.stretcher.visible = true;
-                s.stretcher.position.set(0, FLOOR_Y, 0.4);
-                s.t = 0;
-              }
-            } else if (s.phase === "load_stretcher") {
-              const flash = Math.floor(s.t / 5) % 2 === 0;
-              s.ambulance.userData.sirenLight.color.setHex(flash ? 0xff1e42 : 0x2563eb);
-              if (s.t < 40) {
-                // Suben al duende apachurrado a la camilla
-                s.victim.position.y = FLOOR_Y + (s.t / 40) * 0.6;
-                s.victim.position.z = 0.4;
-              } else if (s.t < 85) {
-                // Meten la camilla en la ambulancia
-                const p = (s.t - 40) / 45;
-                s.stretcher.position.x = -p * 2.2;
-                s.victim.position.x = -p * 2.2;
-              } else {
-                s.stretcher.visible = false;
-                s.victim.visible = false;
-                s.phase = "ambulance_leave";
-                s.t = 0;
-              }
-            } else if (s.phase === "ambulance_leave") {
-              s.ambulance.position.x += 0.28;
-              const flash = Math.floor(s.t / 5) % 2 === 0;
-              s.ambulance.userData.sirenLight.color.setHex(flash ? 0xff1e42 : 0x2563eb);
-              if (s.ambulance.position.x > 16) {
-                s.ambulance.visible = false;
-                s.phase = "police_chase";
-                s.sleigh.position.x = -12;
-                s.police.position.x = -19;
-                s.police.visible = true;
-                s.t = 0;
-              }
-            } else if (s.phase === "police_chase") {
-              s.sleigh.position.x += 0.32;
-              s.police.position.x += 0.31;
-              const flash = Math.floor(s.t / 4) % 2 === 0;
-              s.police.userData.pLight.color.setHex(flash ? 0xff1e42 : 0x2563eb);
-              if (s.t % 10 === 0) spawnLaser3D(s.police.position.x, FLOOR_Y);
-
-              if (s.police.position.x > 17) {
-                [s.victim, s.sleigh, s.ambulance, s.stretcher, s.police].forEach(clearGroup);
-                activeShow = null;
-                setTimeout(startNext3DShow, 4500);
-              }
-            }
-          }
-
-          // ESCENA 2: PELEA 3D CON NUBE DE HUMO Y BRACITOS SALIENDO A PELEAR
-          else if (s.type === "smoke_brawl") {
-            if (s.phase === "charge") {
-              s.e1.position.x += 0.22;
-              s.e2.position.x -= 0.22;
-              s.e1.userData.legL.rotation.x = Math.sin(s.t * 0.5) * 0.7;
-              s.e1.userData.legR.rotation.x = -Math.sin(s.t * 0.5) * 0.7;
-              s.e2.userData.legL.rotation.x = Math.sin(s.t * 0.5) * 0.7;
-              s.e2.userData.legR.rotation.x = -Math.sin(s.t * 0.5) * 0.7;
-              if (s.e2.position.x - s.e1.position.x <= 1.2) {
-                s.phase = "smoke_fight";
-                s.e1.visible = false; // El humo los tapa por completo
-                s.e2.visible = false;
-                s.cloud.visible = true;
-                s.t = 0;
-              }
-            } else if (s.phase === "smoke_fight") {
-              s.cloud.rotation.y += 0.12;
-              s.cloud.position.x = Math.sin(s.t * 0.35) * 0.8;
-              s.cloud.userData.arms.forEach((arm, i) => {
-                arm.rotation.z = (i * Math.PI) / 2 + Math.sin(s.t * 0.55 + i) * 0.9;
-                arm.position.x = Math.cos(s.t * 0.6 + i) * 0.35;
-              });
-              if (s.t > 130) {
-                s.cloud.visible = false;
-                s.e1.visible = true;
-                s.e2.visible = true;
-                s.phase = "finish";
-                s.t = 0;
-              }
-            } else if (s.phase === "finish") {
-              s.e1.position.x -= 0.25;
-              s.e2.position.x += 0.35;
-              s.e2.position.y += 0.25 - s.t * 0.015;
-              s.e2.rotation.z -= 0.25;
-              if (s.t > 65) {
-                [s.e1, s.e2, s.cloud].forEach(clearGroup);
-                activeShow = null;
-                setTimeout(startNext3DShow, 4500);
-              }
-            }
-          }
-        }
-
-        // Actualizar disparos láser 3D de la policía
-        for (let i = lasers3D.length - 1; i >= 0; i--) {
-          const l = lasers3D[i];
-          l.mesh.position.x += l.vx;
-          l.life--;
-          if (l.life <= 0) { scene.remove(l.mesh); lasers3D.splice(i, 1); }
-        }
-
-        renderer.render(scene, camera);
-      }
-
-      window.addEventListener("resize", () => {
-        camera.aspect = window.innerWidth / window.innerHeight;
-        camera.updateProjectionMatrix();
-        renderer.setSize(window.innerWidth, window.innerHeight);
+        ctx.closePath();
+        ctx.stroke();
       });
 
-      animate3D();
-      setTimeout(startNext3DShow, 1800);
+      sc.rays.forEach(ray => {
+        ctx.strokeStyle = "rgba(0, 0, 0, 0.65)";
+        ctx.lineWidth = 3.2;
+        ctx.beginPath();
+        ctx.moveTo(sc.x + 1.5, sc.y + 1.5);
+        ray.segments.forEach(pt => ctx.lineTo(pt.x + 1.5, pt.y + 1.5));
+        ctx.stroke();
+
+        ctx.strokeStyle = "rgba(240, 249, 255, 0.92)";
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(sc.x, sc.y);
+        ray.segments.forEach(pt => ctx.lineTo(pt.x, pt.y));
+        ctx.stroke();
+      });
+
+      ctx.restore();
+      if (sc.holdFrames > 0) sc.holdFrames--;
+      else {
+        sc.alpha -= 0.015;
+        if (sc.alpha <= 0) screenCrack = null;
+      }
     }
 
-    // NIEVE + LUCES + APAGADO SILENCIOSO EL 31 DIC 12:00 AM
-    let snowAnimId = null;
-    function initLights() {
-      const el = document.getElementById("xmas-lights"); if (!el) return;
-      el.innerHTML = Array.from({ length: Math.floor(window.innerWidth / 38) }, () => `<span class="bulb"></span>`).join("");
+    // PERSONA / CLIENTE CORRIENDO (PARA QUE EL RENO LO MUERDA)
+    function drawFullBodyPerson(ctx, x, y, dir, state, t) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(dir, 1);
+      const swing = Math.sin(t * 0.5) * 10;
+
+      ctx.fillStyle = "rgba(0,0,0,0.45)";
+      ctx.beginPath();
+      ctx.ellipse(0, 2, 13, 4, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Piernas jeans
+      ctx.strokeStyle = "#1d4ed8";
+      ctx.lineWidth = 4.5;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(-2, -16);
+      ctx.lineTo(-4 - swing * 0.7, -2);
+      ctx.moveTo(2, -16);
+      ctx.lineTo(4 + swing * 0.7, -2);
+      ctx.stroke();
+
+      // Sudadera gamer
+      ctx.fillStyle = "#334155";
+      ctx.beginPath();
+      ctx.roundRect(-8, -33, 16, 18, 5);
+      ctx.fill();
+
+      // Cabeza
+      ctx.fillStyle = "#fde68a";
+      ctx.beginPath();
+      ctx.arc(0, -41, 8, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Pelo
+      ctx.fillStyle = "#0f172a";
+      ctx.beginPath();
+      ctx.arc(0, -44, 8, Math.PI, Math.PI * 2);
+      ctx.fill();
+
+      // Cara de susto
+      ctx.fillStyle = "#020617";
+      ctx.beginPath();
+      ctx.arc(3.5, -41, 1.5, 0, Math.PI * 2);
+      ctx.fill();
+      if (state === "bitten" || state === "panic") {
+        ctx.fillStyle = "#ef4444";
+        ctx.beginPath();
+        ctx.arc(4, -36.5, 2.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Brazos arriba del susto
+      ctx.strokeStyle = "#334155";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(2, -29);
+      ctx.lineTo(10, state === "panic" || state === "bitten" ? -42 : -22);
+      ctx.stroke();
+
+      ctx.restore();
     }
+
+    // RENO RABIOSO DE CUERPO COMPLETO (MORDIENDO)
+    function drawFullBodyReindeer(ctx, x, y, dir, biting, t) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(dir, 1);
+
+      const gallop = Math.sin(t * 0.55) * 9;
+
+      ctx.fillStyle = "rgba(0,0,0,0.45)";
+      ctx.beginPath();
+      ctx.ellipse(0, 2, 20, 4.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 4 Patas galopando
+      ctx.strokeStyle = "#78350f";
+      ctx.lineWidth = 4;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(-12, -16); ctx.lineTo(-14 - gallop, -2);
+      ctx.moveTo(-6, -16); ctx.lineTo(-8 + gallop, -2);
+      ctx.moveTo(8, -16); ctx.lineTo(10 + gallop, -2);
+      ctx.moveTo(13, -16); ctx.lineTo(15 - gallop, -2);
+      ctx.stroke();
+
+      // Cuerpo marrón
+      ctx.fillStyle = "#92400e";
+      ctx.beginPath();
+      ctx.roundRect(-16, -28, 32, 15, 7);
+      ctx.fill();
+
+      // Cuello + Cabeza
+      ctx.beginPath();
+      ctx.roundRect(10, -40, 12, 16, 5);
+      ctx.fill();
+
+      // Hocico y mandíbula mordiendo
+      const jawOpen = biting ? Math.abs(Math.sin(t * 0.9)) * 7 : 0;
+      ctx.fillStyle = "#b45309";
+      ctx.fillRect(18, -38, 12, 6);
+      ctx.fillRect(18, -31 + jawOpen * 0.5, 10, 4);
+
+      // Dientes afilados cuando muerde
+      if (biting) {
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(21, -32, 2.5, 3);
+        ctx.fillRect(25, -32, 2.5, 3);
+      }
+
+      // Nariz roja brillante (Rodolfo furioso)
+      ctx.fillStyle = "#ff2a5f";
+      ctx.shadowBlur = 8;
+      ctx.shadowColor = "#ff2a5f";
+      ctx.beginPath();
+      ctx.arc(30, -36, 3.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+
+      // Ojo rojo furioso
+      ctx.fillStyle = "#ef4444";
+      ctx.beginPath();
+      ctx.arc(19, -37, 2, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Cuernos / Astas
+      ctx.strokeStyle = "#fde68a";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(14, -40); ctx.lineTo(10, -53);
+      ctx.moveTo(12, -47); ctx.lineTo(6, -50);
+      ctx.moveTo(17, -40); ctx.lineTo(19, -52);
+      ctx.moveTo(18, -46); ctx.lineTo(23, -49);
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    // TRINEO TURBO DE SANTA (PARA ATROPELLAR DUENDES)
+    function drawSantaSleighTurbo(ctx, x, y, dir, t) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(dir, 1);
+
+      // Llama turbo trasera
+      const flame = 18 + Math.random() * 14;
+      ctx.fillStyle = "#00f0ff";
+      ctx.beginPath();
+      ctx.moveTo(-36, -14);
+      ctx.lineTo(-36 - flame, -10);
+      ctx.lineTo(-36, -6);
+      ctx.closePath();
+      ctx.fill();
+
+      // Patines dorados del trineo
+      ctx.strokeStyle = "#fbbf24";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(-38, -2);
+      ctx.lineTo(34, -2);
+      ctx.quadraticCurveTo(46, -2, 46, -14);
+      ctx.stroke();
+
+      // Cuerpo rojo del trineo
+      ctx.fillStyle = "#dc2626";
+      ctx.beginPath();
+      ctx.moveTo(-34, -6);
+      ctx.lineTo(32, -6);
+      ctx.lineTo(36, -24);
+      ctx.lineTo(10, -24);
+      ctx.lineTo(2, -16);
+      ctx.lineTo(-28, -16);
+      ctx.lineTo(-34, -28);
+      ctx.closePath();
+      ctx.fill();
+
+      // Borde dorado
+      ctx.strokeStyle = "#fbbf24";
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      // Santa conduciendo feliz / loco adentro
+      ctx.fillStyle = "#fde68a";
+      ctx.beginPath();
+      ctx.arc(-6, -34, 8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.arc(-4, -30, 6.5, 0, Math.PI);
+      ctx.fill();
+      ctx.fillStyle = "#00f0ff";
+      ctx.fillRect(-5, -37, 7, 3);
+      ctx.fillStyle = "#dc2626";
+      ctx.beginPath();
+      ctx.moveTo(-14, -39); ctx.lineTo(2, -39); ctx.lineTo(-10, -52); ctx.closePath();
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    // MUÑECO DE NIEVE DE CUERPO COMPLETO
+    function drawFullBodySnowman(ctx, x, y, dir, state, t) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(dir, 1);
+      const hop = state === "run" ? Math.abs(Math.sin(t * 0.35)) * 8 : 0;
+      ctx.translate(0, -hop);
+
+      ctx.fillStyle = "rgba(0,0,0,0.45)";
+      ctx.beginPath(); ctx.ellipse(0, 2 + hop, 15, 4, 0, 0, Math.PI * 2); ctx.fill();
+
+      ctx.fillStyle = "#f8fafc";
+      ctx.beginPath(); ctx.arc(0, -11, 13, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(0, -28, 10, 0, Math.PI * 2); ctx.fill();
+
+      ctx.fillStyle = "#0f172a";
+      ctx.beginPath(); ctx.arc(3, -30, 1.8, 0, Math.PI * 2); ctx.arc(3, -24, 1.8, 0, Math.PI * 2); ctx.fill();
+
+      ctx.fillStyle = "#ef4444";
+      ctx.fillRect(-9, -37, 18, 4.5);
+      ctx.fillRect(-7, -34, 4.5, 10);
+
+      ctx.fillStyle = "#f8fafc";
+      ctx.beginPath(); ctx.arc(0, -44, 8, 0, Math.PI * 2); ctx.fill();
+
+      ctx.fillStyle = "#0f172a";
+      ctx.beginPath(); ctx.arc(3, -46, 1.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#f97316";
+      ctx.beginPath(); ctx.moveTo(5, -44); ctx.lineTo(13, -43); ctx.lineTo(5, -41.5); ctx.closePath(); ctx.fill();
+
+      ctx.fillStyle = "#0f172a";
+      ctx.fillRect(-10, -52, 20, 3);
+      ctx.fillRect(-7, -62, 14, 10);
+      ctx.fillStyle = "#ef4444";
+      ctx.fillRect(-7, -54, 14, 2.5);
+
+      ctx.strokeStyle = "#78350f";
+      ctx.lineWidth = 3;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      if (state === "aim") {
+        ctx.moveTo(4, -29); ctx.lineTo(-10, -38); ctx.stroke();
+        ctx.fillStyle = "#e0f2fe";
+        ctx.beginPath(); ctx.arc(-11, -40, 5.5, 0, Math.PI * 2); ctx.fill();
+      } else {
+        ctx.moveTo(4, -29); ctx.lineTo(14, -33); ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // DUENDECITO DE CUERPO COMPLETO
+    function drawFullBodyElf(ctx, x, y, dir, state, t, suitColor = "#16a34a", accentColor = "#dc2626") {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(dir, 1);
+
+      const runSwing = state === "run" ? Math.sin(t * 0.45) * 9 : 0;
+      const fightBounce = state === "fight" ? Math.abs(Math.sin(t * 0.5)) * 4 : 0;
+      ctx.translate(0, -fightBounce);
+
+      ctx.fillStyle = "rgba(0,0,0,0.45)";
+      ctx.beginPath(); ctx.ellipse(0, 2, 13, 4, 0, 0, Math.PI * 2); ctx.fill();
+
+      ctx.strokeStyle = "#14532d";
+      ctx.lineWidth = 4;
+      ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(-3, -14); ctx.lineTo(-4 - runSwing * 0.7, -2); ctx.stroke();
+      ctx.fillStyle = accentColor;
+      ctx.beginPath(); ctx.ellipse(-2 - runSwing * 0.7, -1, 5, 2.8, 0, 0, Math.PI * 2); ctx.fill();
+
+      ctx.beginPath(); ctx.moveTo(3, -14); ctx.lineTo(4 + runSwing * 0.7, -2); ctx.stroke();
+      ctx.fillStyle = accentColor;
+      ctx.beginPath(); ctx.ellipse(6 + runSwing * 0.7, -1, 5, 2.8, 0, 0, Math.PI * 2); ctx.fill();
+
+      const punchBack = state === "fight" ? Math.max(0, Math.sin(t * 0.7 + Math.PI)) * 12 : 0;
+      ctx.strokeStyle = suitColor;
+      ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(-4, -26); ctx.lineTo(4 + punchBack, -23 - (state === "fight" ? 2 : 0)); ctx.stroke();
+      ctx.fillStyle = "#fde68a";
+      ctx.beginPath(); ctx.arc(6 + punchBack, -23 - (state === "fight" ? 2 : 0), 3.6, 0, Math.PI * 2); ctx.fill();
+
+      ctx.fillStyle = suitColor;
+      ctx.beginPath(); ctx.roundRect(-8, -30, 16, 17, 5); ctx.fill();
+
+      ctx.fillStyle = "#0f172a"; ctx.fillRect(-8, -20, 16, 3.5);
+      ctx.fillStyle = "#fbbf24"; ctx.fillRect(0, -20.5, 4.5, 4.5);
+
+      ctx.fillStyle = "#fde68a";
+      ctx.beginPath(); ctx.arc(0, -37, 8, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(-7, -37); ctx.lineTo(-12, -39); ctx.lineTo(-7, -34); ctx.fill();
+
+      ctx.fillStyle = "#020617";
+      ctx.beginPath(); ctx.arc(3.5, -37.5, 1.5, 0, Math.PI * 2); ctx.fill();
+      if (state === "fight") {
+        ctx.strokeStyle = "#020617"; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(1, -41); ctx.lineTo(6, -39.5); ctx.stroke();
+      }
+
+      ctx.fillStyle = suitColor;
+      ctx.beginPath(); ctx.moveTo(-9, -42); ctx.lineTo(9, -42); ctx.lineTo(-4, -56); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(-9, -44, 18, 3.5);
+      ctx.beginPath(); ctx.arc(-4, -56, 3, 0, Math.PI * 2); ctx.fill();
+
+      const punchFront = state === "fight" ? Math.max(0, Math.sin(t * 0.7)) * 15 : 0;
+      const armY = state === "ko" ? -34 : -24;
+      ctx.strokeStyle = suitColor;
+      ctx.lineWidth = 4.2;
+      ctx.beginPath(); ctx.moveTo(2, -26); ctx.lineTo(9 + punchFront, armY); ctx.stroke();
+
+      ctx.fillStyle = state === "fight" ? "#ef4444" : "#fde68a";
+      ctx.beginPath(); ctx.arc(11 + punchFront, armY, 4.2, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#020617"; ctx.lineWidth = 1; ctx.stroke();
+
+      ctx.restore();
+    }
+
+    // SANTA TÁCTICO DE CUERPO COMPLETO
+    function drawFullBodySanta(ctx, x, y, dir, recoil, t) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(dir, 1);
+      const runSwing = Math.sin(t * 0.4) * 8;
+
+      ctx.fillStyle = "rgba(0,0,0,0.45)";
+      ctx.beginPath(); ctx.ellipse(0, 2, 16, 4.5, 0, 0, Math.PI * 2); ctx.fill();
+
+      ctx.strokeStyle = "#dc2626";
+      ctx.lineWidth = 5; ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(-4, -15); ctx.lineTo(-5 - runSwing * 0.7, -2);
+      ctx.moveTo(4, -15); ctx.lineTo(5 + runSwing * 0.7, -2);
+      ctx.stroke();
+
+      ctx.fillStyle = "#0f172a";
+      ctx.fillRect(-8 - runSwing * 0.7, -4, 7, 5);
+      ctx.fillRect(3 + runSwing * 0.7, -4, 7, 5);
+
+      ctx.fillStyle = "#dc2626";
+      ctx.beginPath(); ctx.roundRect(-11, -34, 22, 21, 8); ctx.fill();
+
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(-11, -16, 22, 3.5);
+      ctx.fillStyle = "#0f172a"; ctx.fillRect(-11, -23, 22, 4);
+      ctx.fillStyle = "#fbbf24"; ctx.fillRect(1, -23.5, 5, 5);
+
+      ctx.fillStyle = "#fde68a";
+      ctx.beginPath(); ctx.arc(0, -41, 8.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath(); ctx.arc(2, -37, 7, 0, Math.PI); ctx.fill();
+      ctx.fillStyle = "#00f0ff"; ctx.fillRect(1, -44, 7, 3);
+
+      ctx.fillStyle = "#dc2626";
+      ctx.beginPath(); ctx.moveTo(-9, -46); ctx.lineTo(9, -46); ctx.lineTo(-5, -59); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(-9.5, -48, 19, 3.8);
+      ctx.beginPath(); ctx.arc(-5, -59, 3.2, 0, Math.PI * 2); ctx.fill();
+
+      const gx = 6 - recoil;
+      ctx.fillStyle = "#1e293b"; ctx.fillRect(gx, -29, 24, 6);
+      ctx.fillStyle = "#00f0ff"; ctx.fillRect(gx + 6, -28, 12, 2);
+      ctx.fillStyle = "#0f172a"; ctx.fillRect(gx + 4, -23, 5, 6);
+
+      ctx.fillStyle = "#0f172a";
+      ctx.beginPath(); ctx.arc(gx + 5, -24, 3.5, 0, Math.PI * 2); ctx.arc(gx + 15, -24, 3.2, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+
+    function fireBullet(x, y, dir, spread = 0.28) {
+      const angle = (dir === 1 ? 0 : Math.PI) + (Math.random() - 0.5) * spread;
+      const bx = x + dir * 30;
+      const by = y - 26;
+      bullets.push({
+        x: bx, y: by,
+        vx: Math.cos(angle) * 15,
+        vy: Math.sin(angle) * 15,
+        color: Math.random() > 0.5 ? "#00f0ff" : "#fbbf24",
+        life: 1
+      });
+      for (let i = 0; i < 4; i++) {
+        particles.push({
+          x: bx, y: by,
+          vx: dir * (Math.random() * 4 + 1),
+          vy: (Math.random() - 0.5) * 4,
+          life: 0.7, decay: 0.12, size: 3, color: "#ff5500"
+        });
+      }
+    }
+
+    // PROGRAMADOR DE LOS 7 EVENTOS ALEATORIOS
+    const EVENT_POOL = [
+      "sleigh_runover",
+      "reindeer_bite",
+      "snowball_smash",
+      "elf_brawl",
+      "santa_rambo",
+      "gift_bomb",
+      "chase"
+    ];
+    let eventIndex = 0;
+
+    function scheduleNextXmasEvent(delayMs) {
+      clearTimeout(nextEventTimeout);
+      if (!xmasChaosActive) return;
+      nextEventTimeout = setTimeout(() => {
+        if (!xmasChaosActive) return;
+        const pick = EVENT_POOL[eventIndex % EVENT_POOL.length];
+        eventIndex++;
+        if (pick === "sleigh_runover") startSleighRunover();
+        else if (pick === "reindeer_bite") startReindeerBite();
+        else if (pick === "snowball_smash") startSnowballSmash();
+        else if (pick === "elf_brawl") startElfBrawl();
+        else if (pick === "santa_rambo") startSantaRambo();
+        else if (pick === "gift_bomb") startGiftBomb();
+        else startSantaChase();
+      }, delayMs);
+    }
+
+    // 1. SANTA ATROPELLANDO DUENDES CON EL TRINEO
+    function startSleighRunover() {
+      const fromLeft = Math.random() > 0.5;
+      const yBase = fxH - (cart.length > 0 ? 110 : 35);
+      const victims = [0.32, 0.52, 0.7].map(p => ({
+        x: fxW * p, y: yBase, hit: false, vx: 0, vy: 0, rot: 0
+      }));
+      xmasEvent = {
+        type: "sleigh_runover",
+        x: fromLeft ? -90 : fxW + 90,
+        y: yBase,
+        dir: fromLeft ? 1 : -1,
+        victims,
+        timer: 0
+      };
+    }
+
+    // 2. RENO RABIOSO MORDIENDO A LA GENTE
+    function startReindeerBite() {
+      const fromLeft = Math.random() > 0.5;
+      const yBase = fxH - (cart.length > 0 ? 110 : 35);
+      xmasEvent = {
+        type: "reindeer_bite",
+        px: fromLeft ? -20 : fxW + 20,
+        rx: fromLeft ? -115 : fxW + 115,
+        y: yBase,
+        dir: fromLeft ? 1 : -1,
+        phase: "chase",
+        timer: 0
+      };
+    }
+
+    // 3. MUÑECO DE NIEVE PARTIENDO LA PANTALLA
+    function startSnowballSmash() {
+      const fromLeft = Math.random() > 0.5;
+      const yBase = fxH - (cart.length > 0 ? 110 : 35);
+      xmasEvent = {
+        type: "snowball_smash",
+        x: fromLeft ? -45 : fxW + 45,
+        y: yBase,
+        stopX: fxW * (0.3 + Math.random() * 0.4),
+        dir: fromLeft ? 1 : -1,
+        phase: "enter",
+        timer: 0,
+        ball: null
+      };
+    }
+
+    // 4. DUENDES ECHÁNDOSE COÑAZOS
+    function startElfBrawl() {
+      const yBase = fxH - (cart.length > 0 ? 110 : 35);
+      const meetX = Math.max(95, Math.min(fxW - 95, fxW * (0.25 + Math.random() * 0.5)));
+      xmasEvent = {
+        type: "elf_brawl",
+        e1x: meetX - 190, e2x: meetX + 190,
+        y: yBase, meetX, phase: "charge", timer: 0,
+        loserY: yBase, loserVx: 0, loserVy: 0, loserRot: 0
+      };
+    }
+
+    // 5. SANTA DISPARANDO A LO LOCO
+    function startSantaRambo() {
+      const fromLeft = Math.random() > 0.5;
+      const yBase = fxH - (cart.length > 0 ? 110 : 35);
+      xmasEvent = {
+        type: "santa_rambo",
+        x: fromLeft ? -45 : fxW + 45,
+        y: yBase, dir: fromLeft ? 1 : -1, vx: fromLeft ? 4.2 : -4.2,
+        phase: "enter", timer: 0, recoil: 0
+      };
+    }
+
+    // 6. DUENDE BOMBARDERO (DEJA REGALO EXPLOSIVO)
+    function startGiftBomb() {
+      const fromLeft = Math.random() > 0.5;
+      const yBase = fxH - (cart.length > 0 ? 110 : 35);
+      xmasEvent = {
+        type: "gift_bomb",
+        x: fromLeft ? -40 : fxW + 40,
+        dropX: fxW * (0.35 + Math.random() * 0.3),
+        y: yBase, dir: fromLeft ? 1 : -1,
+        phase: "enter", timer: 0, bombX: 0, exploded: false
+      };
+    }
+
+    // 7. PERSECUCIÓN A PLOMO
+    function startSantaChase() {
+      const fromLeft = Math.random() > 0.5;
+      const yBase = fxH - (cart.length > 0 ? 110 : 35);
+      xmasEvent = {
+        type: "chase",
+        elfX: fromLeft ? -25 : fxW + 25,
+        santaX: fromLeft ? -125 : fxW + 125,
+        y: yBase, dir: fromLeft ? 1 : -1, timer: 0
+      };
+    }
+
+    function updateAndDrawFX() {
+      fxCtx.clearRect(0, 0, fxW, fxH);
+      drawScreenCrack(fxCtx);
+
+      if (xmasChaosActive && xmasEvent) {
+        const ev = xmasEvent;
+        ev.timer++;
+
+        if (ev.type === "sleigh_runover") {
+          ev.x += ev.dir * 9.5;
+          if (ev.timer === 10) spawnPopText(ev.x + ev.dir * 50, ev.y - 60, "¡BEEP BEEP! 🛷", "#fbbf24");
+
+          ev.victims.forEach(v => {
+            if (!v.hit && Math.abs(ev.x - v.x) < 42) {
+              v.hit = true;
+              v.vx = ev.dir * (7 + Math.random() * 5);
+              v.vy = -12 - Math.random() * 4;
+              spawnLootSparks(v.x, v.y - 20, 12);
+              spawnPopText(v.x, v.y - 60, "¡ATROPELLADO!", "#ff2a5f");
+              triggerShake();
+            }
+            if (v.hit) {
+              v.x += v.vx; v.y += v.vy; v.vy += 0.55; v.rot += 0.3;
+              fxCtx.save();
+              fxCtx.translate(v.x, v.y - 25);
+              fxCtx.rotate(v.rot);
+              drawFullBodyElf(fxCtx, 0, 25, -ev.dir, "ko", ev.timer);
+              fxCtx.restore();
+            } else {
+              drawFullBodyElf(fxCtx, v.x, v.y, -ev.dir, "fight", ev.timer);
+            }
+          });
+
+          drawSantaSleighTurbo(fxCtx, ev.x, ev.y, ev.dir, ev.timer);
+
+          if ((ev.dir === 1 && ev.x > fxW + 120) || (ev.dir === -1 && ev.x < -120)) {
+            xmasEvent = null;
+            scheduleNextXmasEvent(6500 + Math.random() * 4000);
+          }
+        }
+
+        else if (ev.type === "reindeer_bite") {
+          if (ev.phase === "chase") {
+            ev.px += ev.dir * 4.4;
+            ev.rx += ev.dir * 5.8;
+            if (ev.timer === 15) spawnPopText(ev.px, ev.y - 62, "¡UN RENO LOCO!", "#fbbf24");
+            drawFullBodyPerson(fxCtx, ev.px, ev.y, ev.dir, "panic", ev.timer);
+            drawFullBodyReindeer(fxCtx, ev.rx, ev.y, ev.dir, false, ev.timer);
+
+            if (Math.abs(ev.px - ev.rx) <= 28) {
+              ev.phase = "bite";
+              ev.timer = 0;
+              spawnPopText(ev.px, ev.y - 68, "¡ÑAM! ¡ME MORDIÓ!", "#ff2a5f");
+              triggerShake();
+            }
+          } else if (ev.phase === "bite") {
+            ev.px += ev.dir * 1.4;
+            ev.rx = ev.px - ev.dir * 24;
+            if (ev.timer % 16 === 0) {
+              spawnPopText(ev.px, ev.y - 56, ev.timer % 32 === 0 ? "¡AUCH!" : "¡ÑAM!", "#ff2a5f");
+              spawnLootSparks(ev.px, ev.y - 28, 8);
+            }
+            drawFullBodyPerson(fxCtx, ev.px, ev.y - Math.abs(Math.sin(ev.timer * 0.6)) * 6, ev.dir, "bitten", ev.timer);
+            drawFullBodyReindeer(fxCtx, ev.rx, ev.y, ev.dir, true, ev.timer);
+
+            if (ev.timer > 75) {
+              ev.phase = "flee";
+              ev.timer = 0;
+            }
+          } else {
+            ev.px += ev.dir * 7.8;
+            ev.rx += ev.dir * 6.2;
+            drawFullBodyPerson(fxCtx, ev.px, ev.y, ev.dir, "panic", ev.timer);
+            drawFullBodyReindeer(fxCtx, ev.rx, ev.y, ev.dir, true, ev.timer);
+            if ((ev.dir === 1 && ev.rx > fxW + 90) || (ev.dir === -1 && ev.rx < -90)) {
+              xmasEvent = null;
+              scheduleNextXmasEvent(6500 + Math.random() * 4000);
+            }
+          }
+        }
+
+        else if (ev.type === "gift_bomb") {
+          if (ev.phase === "enter") {
+            ev.x += ev.dir * 5;
+            drawFullBodyElf(fxCtx, ev.x, ev.y, ev.dir, "run", ev.timer, "#9333ea", "#fbbf24");
+            if ((ev.dir === 1 && ev.x >= ev.dropX) || (ev.dir === -1 && ev.x <= ev.dropX)) {
+              ev.phase = "flee";
+              ev.bombX = ev.x;
+              ev.dir = -ev.dir;
+              ev.timer = 0;
+              spawnPopText(ev.bombX, ev.y - 60, "¡CORRE! 💣", "#ff2a5f");
+            }
+          } else if (ev.phase === "flee") {
+            ev.x += ev.dir * 7.5;
+            drawFullBodyElf(fxCtx, ev.x, ev.y, ev.dir, "run", ev.timer, "#9333ea", "#fbbf24");
+
+            if (!ev.exploded) {
+              // Dibujar regalo bomba palpitando
+              const pulse = 1 + Math.sin(ev.timer * 0.6) * 0.15;
+              fxCtx.save();
+              fxCtx.translate(ev.bombX, ev.y - 12);
+              fxCtx.scale(pulse, pulse);
+              fxCtx.fillStyle = "#ef4444";
+              fxCtx.fillRect(-12, -12, 24, 24);
+              fxCtx.fillStyle = "#fbbf24";
+              fxCtx.fillRect(-3, -12, 6, 24);
+              fxCtx.fillRect(-12, -3, 24, 6);
+              fxCtx.restore();
+
+              if (ev.timer > 50) {
+                ev.exploded = true;
+                flashAlpha = 0.5;
+                triggerShake();
+                spawnLootSparks(ev.bombX, ev.y - 16, 42);
+                spawnPopText(ev.bombX, ev.y - 50, "¡KABOOM! 💥", "#00f0ff");
+              }
+            }
+
+            if (ev.timer > 95) {
+              xmasEvent = null;
+              scheduleNextXmasEvent(6500 + Math.random() * 4000);
+            }
+          }
+        }
+
+        else if (ev.type === "snowball_smash") {
+          if (ev.phase === "enter") {
+            ev.x += ev.dir * 4.2;
+            drawFullBodySnowman(fxCtx, ev.x, ev.y, ev.dir, "run", ev.timer);
+            if ((ev.dir === 1 && ev.x >= ev.stopX) || (ev.dir === -1 && ev.x <= ev.stopX)) {
+              ev.phase = "aim"; ev.timer = 0;
+              spawnPopText(ev.x, ev.y - 72, "¡AGÁRRALA!", "#00f0ff");
+            }
+          } else if (ev.phase === "aim") {
+            drawFullBodySnowman(fxCtx, ev.x, ev.y, ev.dir, "aim", ev.timer);
+            if (ev.timer > 28) {
+              ev.phase = "throw"; ev.timer = 0;
+              ev.ball = {
+                x: ev.x, y: ev.y - 38,
+                targetX: fxW * (0.3 + Math.random() * 0.4),
+                targetY: fxH * (0.28 + Math.random() * 0.28),
+                progress: 0
+              };
+            }
+          } else if (ev.phase === "throw") {
+            drawFullBodySnowman(fxCtx, ev.x, ev.y, ev.dir, "throw", ev.timer);
+            const b = ev.ball;
+            b.progress += 0.055;
+            const curX = b.x + (b.targetX - b.x) * b.progress;
+            const curY = b.y + (b.targetY - b.y) * b.progress - Math.sin(b.progress * Math.PI) * 70;
+            const radius = 6 + Math.pow(b.progress, 2.2) * 58;
+
+            const g = fxCtx.createRadialGradient(curX - radius * 0.3, curY - radius * 0.3, radius * 0.1, curX, curY, radius);
+            g.addColorStop(0, "#ffffff"); g.addColorStop(0.7, "#bae6fd"); g.addColorStop(1, "#64748b");
+            fxCtx.fillStyle = g;
+            fxCtx.beginPath(); fxCtx.arc(curX, curY, radius, 0, Math.PI * 2); fxCtx.fill();
+
+            if (b.progress >= 1) {
+              createScreenCrack(b.targetX, b.targetY);
+              spawnPopText(b.targetX, b.targetY - 20, "¡CRACK!", "#ff2a5f");
+              ev.phase = "flee"; ev.timer = 0; ev.dir = -ev.dir;
+            }
+          } else if (ev.phase === "flee") {
+            ev.x += ev.dir * 6.5;
+            drawFullBodySnowman(fxCtx, ev.x, ev.y, ev.dir, "run", ev.timer);
+            if (ev.x < -70 || ev.x > fxW + 70) {
+              xmasEvent = null;
+              scheduleNextXmasEvent(7000 + Math.random() * 4000);
+            }
+          }
+        }
+
+        else if (ev.type === "santa_rambo") {
+          if (ev.phase === "enter") {
+            ev.x += ev.vx;
+            if ((ev.dir === 1 && ev.x > fxW * 0.2) || (ev.dir === -1 && ev.x < fxW * 0.8)) {
+              ev.phase = "shoot"; ev.timer = 0;
+              spawnPopText(ev.x, ev.y - 68, "¡HO HO BOOM!", "#ff2a5f");
+            }
+          } else if (ev.phase === "shoot") {
+            ev.x += ev.dir * 1.1;
+            if (ev.timer % 6 === 0) {
+              fireBullet(ev.x, ev.y, ev.dir, 0.42);
+              ev.recoil = 5;
+              if (ev.timer % 24 === 0) spawnPopText(ev.x + ev.dir * 20, ev.y - 65, "¡RATATATA!", "#00f0ff");
+            }
+            ev.recoil *= 0.7;
+            if (ev.timer > 110) ev.phase = "exit";
+          } else {
+            ev.x += ev.dir * 6.5;
+            if (ev.x < -80 || ev.x > fxW + 80) {
+              xmasEvent = null;
+              scheduleNextXmasEvent(6500 + Math.random() * 4000);
+            }
+          }
+          if (xmasEvent) drawFullBodySanta(fxCtx, ev.x, ev.y, ev.dir, ev.recoil, ev.timer);
+        }
+
+        else if (ev.type === "elf_brawl") {
+          if (ev.phase === "charge") {
+            ev.e1x += 4.3; ev.e2x -= 4.3;
+            drawFullBodyElf(fxCtx, ev.e1x, ev.y, 1, "run", ev.timer, "#16a34a", "#dc2626");
+            drawFullBodyElf(fxCtx, ev.e2x, ev.y, -1, "run", ev.timer, "#0ea5e9", "#fbbf24");
+            if (ev.e2x - ev.e1x <= 32) {
+              ev.phase = "fight"; ev.timer = 0;
+              spawnPopText(ev.meetX, ev.y - 68, "¡A LOS COÑAZOS!", "#ff2a5f");
+            }
+          } else if (ev.phase === "fight") {
+            const j1 = (Math.random() - 0.5) * 4;
+            const j2 = (Math.random() - 0.5) * 4;
+            drawFullBodyElf(fxCtx, ev.meetX - 15 + j1, ev.y, 1, "fight", ev.timer, "#16a34a", "#dc2626");
+            drawFullBodyElf(fxCtx, ev.meetX + 15 + j2, ev.y, -1, "fight", ev.timer + 3, "#0ea5e9", "#fbbf24");
+
+            if (ev.timer % 14 === 0) {
+              const hits = ["¡PAM!", "¡ZAS!", "¡POW!", "💥"];
+              spawnPopText(ev.meetX + (Math.random() - 0.5) * 20, ev.y - 58, hits[Math.floor(Math.random() * hits.length)], "#fbbf24");
+              spawnLootSparks(ev.meetX, ev.y - 26, 10);
+            }
+
+            if (ev.timer > 100) {
+              ev.phase = "ko"; ev.timer = 0;
+              ev.loserVx = 8.5; ev.loserVy = -11.5;
+              spawnPopText(ev.meetX, ev.y - 72, "¡K.O.!", "#00f0ff");
+            }
+          } else if (ev.phase === "ko") {
+            ev.e2x += ev.loserVx; ev.loserY += ev.loserVy; ev.loserVy += 0.48; ev.loserRot += 0.25;
+            if (ev.timer > 45) ev.e1x -= 5;
+            drawFullBodyElf(fxCtx, ev.e1x, ev.y, ev.timer > 45 ? -1 : 1, ev.timer > 45 ? "run" : "fight", ev.timer, "#16a34a", "#dc2626");
+
+            fxCtx.save();
+            fxCtx.translate(ev.e2x, ev.loserY - 25);
+            fxCtx.rotate(ev.loserRot);
+            drawFullBodyElf(fxCtx, 0, 25, -1, "ko", ev.timer, "#0ea5e9", "#fbbf24");
+            fxCtx.restore();
+
+            if (ev.timer > 110) {
+              xmasEvent = null;
+              scheduleNextXmasEvent(6500 + Math.random() * 4000);
+            }
+          }
+        }
+
+        else if (ev.type === "chase") {
+          ev.elfX += ev.dir * 5.6;
+          ev.santaX += ev.dir * 5.4;
+          if (ev.timer % 9 === 0) fireBullet(ev.santaX, ev.y, ev.dir, 0.2);
+          if (ev.timer === 15) spawnPopText(ev.elfX, ev.y - 64, "¡AUXILIO!", "#fbbf24");
+
+          drawFullBodyElf(fxCtx, ev.elfX, ev.y, ev.dir, "run", ev.timer, "#16a34a", "#dc2626");
+          drawFullBodySanta(fxCtx, ev.santaX, ev.y, ev.dir, 2, ev.timer);
+
+          if ((ev.dir === 1 && ev.santaX > fxW + 70) || (ev.dir === -1 && ev.santaX < -70)) {
+            xmasEvent = null;
+            scheduleNextXmasEvent(6500 + Math.random() * 4000);
+          }
+        }
+      }
+
+      if (flashAlpha > 0) {
+        fxCtx.fillStyle = `rgba(255, 255, 255, ${flashAlpha})`;
+        fxCtx.fillRect(0, 0, fxW, fxH);
+        flashAlpha -= 0.08;
+      }
+
+      for (let i = bullets.length - 1; i >= 0; i--) {
+        const b = bullets[i];
+        b.x += b.vx; b.y += b.vy; b.life -= 0.025;
+        fxCtx.strokeStyle = b.color; fxCtx.lineWidth = 3;
+        fxCtx.shadowBlur = 10; fxCtx.shadowColor = b.color;
+        fxCtx.beginPath(); fxCtx.moveTo(b.x, b.y); fxCtx.lineTo(b.x - b.vx * 1.4, b.y - b.vy * 1.4); fxCtx.stroke();
+        fxCtx.shadowBlur = 0;
+        if (b.life <= 0 || b.x < -30 || b.x > fxW + 30 || b.y < -30 || b.y > fxH + 30) bullets.splice(i, 1);
+      }
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx; p.y += p.vy; p.vy += 0.12; p.life -= p.decay;
+        if (p.life <= 0) { particles.splice(i, 1); continue; }
+        fxCtx.globalAlpha = Math.max(0, p.life);
+        fxCtx.fillStyle = p.color;
+        fxCtx.beginPath(); fxCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2); fxCtx.fill();
+        fxCtx.globalAlpha = 1;
+      }
+
+      for (let i = popTexts.length - 1; i >= 0; i--) {
+        const pt = popTexts[i];
+        pt.y += pt.vy; pt.life -= 0.02;
+        if (pt.life <= 0) { popTexts.splice(i, 1); continue; }
+        fxCtx.save();
+        fxCtx.globalAlpha = Math.max(0, pt.life);
+        fxCtx.font = "900 14px Orbitron, sans-serif";
+        fxCtx.textAlign = "center";
+        fxCtx.fillStyle = "#000"; fxCtx.fillText(pt.text, pt.x + 2, pt.y + 2);
+        fxCtx.fillStyle = pt.color; fxCtx.fillText(pt.text, pt.x, pt.y);
+        fxCtx.restore();
+      }
+
+      requestAnimationFrame(updateAndDrawFX);
+    }
+
+    // TEMPORIZADOR NAVIDEÑO SILENCIOSO (ELIMINA TODO EL 31 DIC 12:00 AM)
+    let snowAnimId = null;
+
+    function initLights() {
+      const el = document.getElementById("xmas-lights");
+      if (!el) return;
+      const count = Math.floor(window.innerWidth / 38);
+      el.innerHTML = Array.from({ length: count }, () => `<span class="bulb"></span>`).join("");
+    }
+
     function startSnow() {
       const canvas = document.getElementById("snow-canvas");
       const ctx = canvas.getContext("2d");
-      let w = (canvas.width = window.innerWidth), h = (canvas.height = window.innerHeight);
-      window.addEventListener("resize", () => { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; });
-      const flakes = Array.from({ length: 60 }, () => ({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 2.5 + 1, d: Math.random() * 1 + 0.35, drift: Math.random() * 0.8 - 0.4 }));
+      let w = (canvas.width = window.innerWidth);
+      let h = (canvas.height = window.innerHeight);
+
+      window.addEventListener("resize", () => {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      });
+
+      const flakes = Array.from({ length: 65 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 2.5 + 1,
+        d: Math.random() * 1 + 0.35,
+        drift: Math.random() * 0.8 - 0.4
+      }));
+
       function draw() {
         ctx.clearRect(0, 0, w, h);
-        ctx.fillStyle = "rgba(255, 255, 255, 0.72)";
+        ctx.fillStyle = "rgba(255, 255, 255, 0.75)";
         ctx.beginPath();
-        for (const f of flakes) { ctx.moveTo(f.x, f.y); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); }
+        for (const f of flakes) {
+          ctx.moveTo(f.x, f.y);
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        }
         ctx.fill();
-        for (const f of flakes) { f.y += f.d; f.x += f.drift; if (f.y > h) { f.y = -5; f.x = Math.random() * w; } if (f.x > w) f.x = 0; if (f.x < 0) f.x = w; }
+        for (const f of flakes) {
+          f.y += f.d; f.x += f.drift;
+          if (f.y > h) { f.y = -5; f.x = Math.random() * w; }
+          if (f.x > w) f.x = 0;
+          if (f.x < 0) f.x = w;
+        }
         snowAnimId = requestAnimationFrame(draw);
       }
       draw();
@@ -1257,20 +2662,27 @@
 
     function checkChristmasSilent() {
       if (new Date() >= XMAS_END_DATE) {
-        threeActive = false;
-        if (threeAnimId) cancelAnimationFrame(threeAnimId);
-        if (snowAnimId) cancelAnimationFrame(snowAnimId);
+        xmasChaosActive = false;
+        xmasEvent = null;
+        screenCrack = null;
+        clearTimeout(nextEventTimeout);
         document.body.classList.remove("xmas-active");
-        ["xmas-lights", "snow-canvas", "three-canvas"].forEach(id => { const el = document.getElementById(id); if (el) el.remove(); });
+        const lights = document.getElementById("xmas-lights");
+        if (lights) lights.remove();
+        const canvas = document.getElementById("snow-canvas");
+        if (snowAnimId) cancelAnimationFrame(snowAnimId);
+        if (canvas) canvas.remove();
         return false;
       }
       return true;
     }
 
+    updateAndDrawFX();
+
     if (checkChristmasSilent()) {
       initLights();
       startSnow();
-      initThree3DShow();
+      scheduleNextXmasEvent(1800); // Arranca con Santa atropellando duendes a los 1.8 segundos y luego rota los 7 eventos
       setInterval(checkChristmasSilent, 30000);
     }
 
