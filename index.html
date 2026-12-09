@@ -3,24 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zona Élite Store | Recargas de Videojuegos, Gift Cards y Zinli</title>
+  <title>Zona Élite Store | Recargas Gamer, Gift Cards USA & Zinli</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-dark: #060913;
-      --bg-card: #0d1426;
-      --bg-card-hover: #131e38;
+      --bg-void: #03060f;
+      --bg-panel: #0a1020;
+      --bg-card: #0e162b;
+      --bg-card-hover: #14203d;
       --cyan: #00f0ff;
-      --blue: #1d63ff;
-      --gold: #ffcc00;
-      --text-main: #f1f5f9;
+      --blue: #2563eb;
+      --electric: #3b82f6;
+      --gold: #fbbf24;
+      --green: #22c55e;
+      --red: #ef4444;
+      --cashea: #ffe600;
+      --text-main: #f8fafc;
       --text-muted: #94a3b8;
-      --border-glow: rgba(0, 240, 255, 0.35);
-      --xmas-red: #e11d48;
-      --xmas-green: #16a34a;
-      --cashea-yellow: #ffe600;
+      --border-cyber: rgba(0, 240, 255, 0.28);
+      --glow-cyan: 0 0 20px rgba(0, 240, 255, 0.35);
+      --glow-gold: 0 0 18px rgba(251, 191, 36, 0.35);
     }
 
     * {
@@ -31,28 +35,32 @@
 
     body {
       font-family: 'Rajdhani', sans-serif;
-      background-color: var(--bg-dark);
+      background-color: var(--bg-void);
       background-image:
-        radial-gradient(circle at 15% 15%, rgba(29, 99, 255, 0.16), transparent 40%),
-        radial-gradient(circle at 85% 80%, rgba(0, 240, 255, 0.12), transparent 40%);
+        linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+        radial-gradient(circle at 12% 10%, rgba(37, 99, 235, 0.22), transparent 38%),
+        radial-gradient(circle at 88% 85%, rgba(0, 240, 255, 0.16), transparent 40%);
+      background-size: 36px 36px, 36px 36px, 100% 100%, 100% 100%;
       color: var(--text-main);
       min-height: 100vh;
       overflow-x: hidden;
-      padding-bottom: 90px;
+      padding-bottom: 110px;
     }
 
-    /* ================= MODO NAVIDEÑO (ACTIVO HASTA 31 DIC 12:00 AM) ================= */
+    /* ================= MODO NAVIDEÑO AUTOMÁTICO (HASTA 31 DIC 12:00 AM) ================= */
     body.xmas-active {
       background-image:
-        radial-gradient(circle at 20% 10%, rgba(225, 29, 72, 0.18), transparent 45%),
-        radial-gradient(circle at 80% 15%, rgba(22, 163, 74, 0.18), transparent 45%),
-        radial-gradient(circle at 50% 90%, rgba(0, 240, 255, 0.12), transparent 50%);
+        linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+        radial-gradient(circle at 18% 8%, rgba(225, 29, 72, 0.22), transparent 42%),
+        radial-gradient(circle at 82% 12%, rgba(22, 163, 74, 0.2), transparent 42%),
+        radial-gradient(circle at 50% 90%, rgba(0, 240, 255, 0.14), transparent 48%);
     }
 
     #snow-canvas {
       position: fixed;
-      top: 0;
-      left: 0;
+      inset: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
@@ -62,63 +70,57 @@
     .xmas-lights {
       display: flex;
       justify-content: space-around;
-      align-items: center;
-      background: linear-gradient(90deg, #091326, #16213e, #091326);
+      background: #050a16;
       padding: 6px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      overflow: hidden;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .bulb {
-      width: 11px;
-      height: 16px;
+      width: 10px;
+      height: 15px;
       border-radius: 50%;
-      animation: twinkle 1.4s infinite alternate;
+      animation: twinkle 1.3s infinite alternate;
     }
     .bulb:nth-child(4n+1) { background: #ff2a5f; box-shadow: 0 0 12px #ff2a5f; animation-delay: 0s; }
-    .bulb:nth-child(4n+2) { background: #00f0ff; box-shadow: 0 0 12px #00f0ff; animation-delay: 0.35s; }
-    .bulb:nth-child(4n+3) { background: #ffcc00; box-shadow: 0 0 12px #ffcc00; animation-delay: 0.7s; }
-    .bulb:nth-child(4n+4) { background: #22c55e; box-shadow: 0 0 12px #22c55e; animation-delay: 1.05s; }
+    .bulb:nth-child(4n+2) { background: #00f0ff; box-shadow: 0 0 12px #00f0ff; animation-delay: 0.3s; }
+    .bulb:nth-child(4n+3) { background: #fbbf24; box-shadow: 0 0 12px #fbbf24; animation-delay: 0.6s; }
+    .bulb:nth-child(4n+4) { background: #22c55e; box-shadow: 0 0 12px #22c55e; animation-delay: 0.9s; }
 
     @keyframes twinkle {
-      0% { opacity: 0.45; transform: scale(0.9); }
+      0% { opacity: 0.4; transform: scale(0.88); }
       100% { opacity: 1; transform: scale(1.15); }
     }
 
     .xmas-banner {
-      background: linear-gradient(135deg, #9f1239 0%, #be123c 45%, #15803d 100%);
+      background: linear-gradient(135deg, rgba(159, 18, 57, 0.92), rgba(190, 18, 60, 0.9), rgba(21, 128, 61, 0.9));
       border-bottom: 2px solid var(--gold);
       padding: 10px 16px;
       text-align: center;
-      position: relative;
-      z-index: 20;
-      box-shadow: 0 4px 20px rgba(225, 29, 72, 0.35);
+      box-shadow: 0 4px 24px rgba(225, 29, 72, 0.35);
     }
 
     .xmas-banner-title {
       font-family: 'Orbitron', sans-serif;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 800;
       color: #fff;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
-      letter-spacing: 0.5px;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
     }
 
     .xmas-countdown {
       display: inline-flex;
-      gap: 8px;
       margin-top: 6px;
-      background: rgba(6, 9, 19, 0.75);
-      padding: 4px 12px;
+      background: rgba(3, 6, 15, 0.8);
+      border: 1px solid rgba(251, 191, 36, 0.6);
+      color: var(--gold);
+      padding: 3px 14px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 204, 0, 0.5);
       font-size: 0.85rem;
       font-weight: 700;
-      color: var(--gold);
     }
 
-    .xmas-characters-strip {
-      max-width: 1200px;
+    .xmas-strip {
+      max-width: 1220px;
       margin: 12px auto 0;
       padding: 0 16px;
       display: grid;
@@ -126,66 +128,50 @@
       gap: 10px;
     }
 
-    .xmas-char-card {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(13, 20, 38, 0.9));
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 14px;
-      padding: 10px 8px;
+    .xmas-char {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(10, 16, 32, 0.92));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-bottom: 3px solid #bae6fd;
+      border-radius: 12px;
+      padding: 8px;
       text-align: center;
-      position: relative;
-      overflow: hidden;
     }
 
-    .xmas-char-card::after {
-      content: "";
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: linear-gradient(90deg, #fff, #bae6fd, #fff);
-    }
-
-    .xmas-emoji {
-      font-size: 2rem;
+    .xmas-char span.emoji {
+      font-size: 1.85rem;
       display: block;
-      animation: floatChar 3s ease-in-out infinite;
+      animation: floatY 3s ease-in-out infinite;
     }
 
-    .xmas-char-card:nth-child(2) .xmas-emoji { animation-delay: 0.5s; }
-    .xmas-char-card:nth-child(3) .xmas-emoji { animation-delay: 1s; }
-    .xmas-char-card:nth-child(4) .xmas-emoji { animation-delay: 1.5s; }
+    .xmas-char:nth-child(2) span.emoji { animation-delay: 0.5s; }
+    .xmas-char:nth-child(3) span.emoji { animation-delay: 1s; }
+    .xmas-char:nth-child(4) span.emoji { animation-delay: 1.5s; }
 
-    @keyframes floatChar {
+    @keyframes floatY {
       0%, 100% { transform: translateY(0); }
       50% { transform: translateY(-5px); }
     }
 
-    .xmas-char-label {
-      font-size: 0.8rem;
+    .xmas-char small {
       font-weight: 700;
       color: #e2e8f0;
-      margin-top: 4px;
-      display: block;
+      font-size: 0.8rem;
     }
 
-    .xmas-hidden {
-      display: none !important;
-    }
-
-    /* ================= HEADER & BRANDING ================= */
+    /* ================= HEADER CYBERPUNK ================= */
     header {
-      background: linear-gradient(180deg, rgba(13, 20, 38, 0.96) 0%, rgba(6, 9, 19, 0.92) 100%);
-      border-bottom: 1px solid var(--border-glow);
-      padding: 18px 16px;
+      background: rgba(5, 9, 20, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-cyber);
+      box-shadow: 0 4px 25px rgba(0, 0, 0, 0.6);
       position: sticky;
       top: 0;
-      z-index: 50;
-      backdrop-filter: blur(12px);
+      z-index: 60;
+      padding: 14px 16px;
     }
 
     .header-inner {
-      max-width: 1200px;
+      max-width: 1220px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -200,22 +186,22 @@
       gap: 12px;
     }
 
-    .brand-bolt {
-      width: 44px;
-      height: 44px;
+    .brand-icon {
+      width: 46px;
+      height: 46px;
       border-radius: 12px;
       background: linear-gradient(135deg, var(--blue), var(--cyan));
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.5rem;
-      color: #040812;
+      font-size: 1.6rem;
+      color: #03060f;
       font-weight: 900;
-      box-shadow: 0 0 18px rgba(0, 240, 255, 0.5);
+      box-shadow: var(--glow-cyan);
       position: relative;
     }
 
-    body.xmas-active .brand-bolt::before {
+    body.xmas-active .brand-icon::after {
       content: "🎅";
       position: absolute;
       top: -12px;
@@ -228,8 +214,8 @@
       font-family: 'Orbitron', sans-serif;
       font-size: 1.35rem;
       font-weight: 900;
-      letter-spacing: 1px;
-      background: linear-gradient(90deg, #ffffff, var(--cyan), var(--gold));
+      letter-spacing: 1.2px;
+      background: linear-gradient(90deg, #ffffff 0%, var(--cyan) 55%, var(--gold) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -238,29 +224,31 @@
       font-size: 0.85rem;
       color: var(--text-muted);
       font-weight: 600;
+      letter-spacing: 0.4px;
     }
 
-    .header-badges {
+    .header-actions {
       display: flex;
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
     }
 
-    .rate-pill {
+    .rate-badge {
       background: rgba(0, 240, 255, 0.1);
       border: 1px solid var(--cyan);
       color: var(--cyan);
       padding: 6px 14px;
       border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.92rem;
-      box-shadow: 0 0 12px rgba(0, 240, 255, 0.2);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 800;
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.22);
     }
 
     .cashea-btn {
-      background: var(--cashea-yellow);
-      color: #0b0f19;
+      background: var(--cashea);
+      color: #090d16;
       text-decoration: none;
       padding: 7px 14px;
       border-radius: 999px;
@@ -269,7 +257,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      box-shadow: 0 0 15px rgba(255, 230, 0, 0.35);
+      box-shadow: 0 0 16px rgba(255, 230, 0, 0.35);
       transition: transform 0.2s;
     }
 
@@ -277,85 +265,105 @@
       transform: translateY(-2px);
     }
 
-    /* ================= PROMO & SEARCH BAR ================= */
+    /* ================= CONTENEDOR PRINCIPAL ================= */
     .container {
-      max-width: 1200px;
+      max-width: 1220px;
       margin: 0 auto;
-      padding: 18px 16px;
+      padding: 20px 16px;
     }
 
-    .cashea-promo-card {
-      background: linear-gradient(135deg, rgba(255, 230, 0, 0.14), rgba(13, 20, 38, 0.95));
-      border: 1px solid rgba(255, 230, 0, 0.45);
+    .cashea-banner {
+      background: linear-gradient(135deg, rgba(255, 230, 0, 0.14), rgba(10, 16, 32, 0.95));
+      border: 1px solid rgba(255, 230, 0, 0.5);
       border-radius: 16px;
-      padding: 14px 18px;
-      margin-bottom: 18px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.4);
     }
 
-    .cashea-promo-card strong {
-      color: var(--cashea-yellow);
+    .cashea-banner strong {
       font-family: 'Orbitron', sans-serif;
+      color: var(--cashea);
       font-size: 1rem;
+      display: block;
     }
 
-    .cashea-promo-card span {
+    .cashea-banner p {
       color: #e2e8f0;
       font-size: 0.95rem;
-      display: block;
-      margin-top: 2px;
+      margin-top: 3px;
     }
 
-    .search-box {
-      position: relative;
-      margin-bottom: 20px;
+    .cashea-tag {
+      display: inline-block;
+      margin-top: 6px;
+      background: rgba(255, 230, 0, 0.15);
+      border: 1px dashed var(--cashea);
+      color: var(--cashea);
+      padding: 2px 10px;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 0.88rem;
     }
 
-    .search-box input {
+    /* ================= BUSCADOR ================= */
+    .search-wrap {
+      margin-bottom: 22px;
+    }
+
+    .search-wrap input {
       width: 100%;
-      background: var(--bg-card);
-      border: 1px solid var(--border-glow);
-      color: var(--text-main);
-      padding: 13px 18px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-cyber);
+      color: #fff;
+      padding: 14px 18px;
       border-radius: 12px;
       font-family: 'Rajdhani', sans-serif;
-      font-size: 1.05rem;
+      font-size: 1.08rem;
       font-weight: 600;
       outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      transition: all 0.2s;
     }
 
-    .search-box input:focus {
+    .search-wrap input:focus {
       border-color: var(--cyan);
-      box-shadow: 0 0 16px rgba(0, 240, 255, 0.25);
+      box-shadow: var(--glow-cyan);
     }
 
-    /* ================= CATEGORY GRID ================= */
-    .section-title {
+    /* ================= GRID DE CATEGORÍAS ================= */
+    .section-heading {
       font-family: 'Orbitron', sans-serif;
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: 1px;
       margin-bottom: 14px;
       display: flex;
       align-items: center;
       gap: 8px;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
+    }
+
+    .section-heading::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--border-cyber), transparent);
     }
 
     .categories-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
       gap: 14px;
       margin-bottom: 28px;
     }
 
     .cat-card {
-      background: var(--bg-card);
+      background: linear-gradient(160deg, var(--bg-card) 0%, #080d1a 100%);
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 16px;
       padding: 14px 10px;
@@ -366,11 +374,21 @@
       overflow: hidden;
     }
 
+    .cat-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      border: 1px solid transparent;
+      pointer-events: none;
+      transition: border-color 0.22s;
+    }
+
     .cat-card:hover, .cat-card.active {
-      background: var(--bg-card-hover);
-      border-color: var(--cyan);
       transform: translateY(-4px);
-      box-shadow: 0 8px 24px rgba(0, 240, 255, 0.2);
+      background: linear-gradient(160deg, var(--bg-card-hover) 0%, #0b1429 100%);
+      border-color: var(--cyan);
+      box-shadow: 0 10px 26px rgba(0, 240, 255, 0.22);
     }
 
     body.xmas-active .cat-card::before {
@@ -378,8 +396,8 @@
       position: absolute;
       top: 6px;
       right: 8px;
-      font-size: 0.85rem;
-      opacity: 0.7;
+      font-size: 0.8rem;
+      opacity: 0.75;
     }
 
     .cat-badge {
@@ -387,12 +405,13 @@
       top: 8px;
       left: 8px;
       background: linear-gradient(90deg, var(--gold), #f59e0b);
-      color: #060913;
+      color: #03060f;
       font-size: 0.68rem;
       font-weight: 900;
       padding: 2px 7px;
       border-radius: 6px;
       text-transform: uppercase;
+      letter-spacing: 0.4px;
     }
 
     .cat-badge.usa {
@@ -401,12 +420,12 @@
     }
 
     .cat-logo {
-      width: 74px;
-      height: 74px;
+      width: 72px;
+      height: 72px;
       object-fit: cover;
       border-radius: 14px;
       margin: 6px auto 10px;
-      border: 2px solid rgba(0, 240, 255, 0.25);
+      border: 2px solid rgba(0, 240, 255, 0.3);
       display: block;
     }
 
@@ -424,14 +443,13 @@
       font-weight: 600;
     }
 
-    /* ================= PRODUCT DETAIL / PACKAGES PANEL ================= */
+    /* ================= PANEL DE PAQUETES ================= */
     .packages-panel {
-      background: var(--bg-card);
-      border: 1px solid var(--border-glow);
+      background: linear-gradient(180deg, rgba(14, 22, 43, 0.96), rgba(7, 11, 23, 0.98));
+      border: 1px solid var(--border-cyber);
       border-radius: 20px;
-      padding: 20px;
-      margin-bottom: 24px;
-      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.45);
+      padding: 22px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
       scroll-margin-top: 90px;
     }
 
@@ -440,67 +458,70 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      padding-bottom: 14px;
-      margin-bottom: 18px;
+      gap: 14px;
+      border-bottom: 1px solid rgba(0, 240, 255, 0.18);
+      padding-bottom: 16px;
+      margin-bottom: 20px;
     }
 
-    .panel-title-group {
+    .panel-title-wrap {
       display: flex;
       align-items: center;
       gap: 14px;
     }
 
-    .panel-title-group img {
-      width: 56px;
-      height: 56px;
-      border-radius: 12px;
+    .panel-title-wrap img {
+      width: 58px;
+      height: 58px;
+      border-radius: 14px;
       object-fit: cover;
       border: 2px solid var(--cyan);
+      box-shadow: 0 0 14px rgba(0, 240, 255, 0.3);
     }
 
-    .panel-title-group h2 {
+    .panel-title-wrap h2 {
       font-family: 'Orbitron', sans-serif;
       font-size: 1.25rem;
       color: #fff;
     }
 
-    .panel-title-group p {
+    .panel-title-wrap p {
       color: var(--gold);
+      font-size: 0.94rem;
       font-weight: 700;
-      font-size: 0.92rem;
+      margin-top: 2px;
     }
 
-    .cod-timer-box {
-      background: rgba(255, 204, 0, 0.12);
-      border: 1px solid var(--gold);
-      color: var(--gold);
+    .method-pill {
+      background: rgba(37, 99, 235, 0.22);
+      border: 1px solid var(--electric);
+      color: #93c5fd;
       padding: 6px 12px;
       border-radius: 10px;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       font-weight: 700;
     }
 
     .packages-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
       gap: 14px;
     }
 
     .pkg-card {
-      background: #080d1a;
-      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: #060b17;
+      border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 14px;
       padding: 14px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: border-color 0.2s, transform 0.2s;
+      transition: all 0.2s;
     }
 
     .pkg-card:hover {
       border-color: var(--cyan);
+      box-shadow: 0 6px 20px rgba(0, 240, 255, 0.16);
       transform: translateY(-2px);
     }
 
@@ -516,33 +537,34 @@
       height: 52px;
       border-radius: 10px;
       object-fit: cover;
+      border: 1px solid rgba(0, 240, 255, 0.3);
       flex-shrink: 0;
-      border: 1px solid rgba(0, 240, 255, 0.25);
     }
 
     .pkg-title {
       font-weight: 700;
-      font-size: 1.02rem;
+      font-size: 1.03rem;
       color: #fff;
-      line-height: 1.25;
+      line-height: 1.2;
     }
 
-    .pkg-region {
+    .pkg-tag {
       display: inline-block;
+      margin-top: 4px;
       font-size: 0.72rem;
       font-weight: 800;
       color: #93c5fd;
-      background: rgba(29, 99, 255, 0.22);
+      background: rgba(37, 99, 235, 0.25);
       padding: 1px 6px;
       border-radius: 4px;
-      margin-top: 3px;
     }
 
     .pkg-prices {
       background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
       border-radius: 10px;
       padding: 8px 10px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .price-usd {
@@ -558,56 +580,45 @@
       color: var(--cyan);
     }
 
-    .btn-order {
+    .btn-add {
       width: 100%;
       background: linear-gradient(90deg, var(--blue), #00b4d8);
       color: #fff;
       border: none;
       padding: 10px;
       border-radius: 10px;
-      font-family: 'Rajdhani', sans-serif;
+      font-family: 'Orbitron', sans-serif;
       font-weight: 800;
-      font-size: 1rem;
+      font-size: 0.82rem;
       cursor: pointer;
-      text-transform: uppercase;
       letter-spacing: 0.5px;
-      transition: opacity 0.2s, transform 0.15s;
+      transition: all 0.2s;
     }
 
-    .btn-order:hover {
-      opacity: 0.92;
-      transform: scale(1.01);
+    .btn-add:hover {
+      box-shadow: var(--glow-cyan);
+      transform: scale(1.02);
     }
 
-    /* ================= ZINLI CALCULATOR ================= */
+    /* ================= CALCULADORA ZINLI ================= */
     .zinli-box {
-      max-width: 540px;
+      max-width: 520px;
       margin: 0 auto;
-      background: #080d1a;
+      background: #060b17;
       border: 1px solid var(--cyan);
       border-radius: 16px;
-      padding: 20px;
+      padding: 22px;
       text-align: center;
+      box-shadow: 0 0 28px rgba(0, 240, 255, 0.14);
     }
 
     .zinli-box img {
-      width: 110px;
-      height: 110px;
-      object-fit: cover;
+      width: 104px;
+      height: 104px;
       border-radius: 16px;
-      margin-bottom: 12px;
+      object-fit: cover;
       border: 2px solid var(--gold);
-    }
-
-    .zinli-rules {
-      font-size: 0.92rem;
-      color: var(--text-muted);
-      margin-bottom: 16px;
-      line-height: 1.4;
-    }
-
-    .zinli-rules strong {
-      color: var(--gold);
+      margin-bottom: 12px;
     }
 
     .zinli-stepper {
@@ -615,7 +626,7 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      margin-bottom: 14px;
+      margin: 14px 0;
     }
 
     .step-btn {
@@ -653,7 +664,7 @@
     }
 
     .preset-chip {
-      background: rgba(255, 255, 255, 0.07);
+      background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.16);
       color: #fff;
       padding: 5px 12px;
@@ -669,7 +680,7 @@
     }
 
     .zinli-breakdown {
-      background: rgba(0, 240, 255, 0.06);
+      background: rgba(0, 240, 255, 0.05);
       border: 1px solid rgba(0, 240, 255, 0.25);
       border-radius: 12px;
       padding: 14px;
@@ -689,22 +700,93 @@
       border-top: 1px dashed rgba(255, 255, 255, 0.2);
       padding-top: 8px;
       margin-top: 8px;
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 800;
       color: var(--gold);
     }
 
-    /* ================= MODAL WHATSAPP CHECKOUT ================= */
+    /* ================= BARRA DE CARRITO INFERIOR (STICKY) ================= */
+    .cart-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(6, 11, 24, 0.96);
+      backdrop-filter: blur(14px);
+      border-top: 2px solid var(--cyan);
+      box-shadow: 0 -8px 30px rgba(0, 240, 255, 0.2);
+      padding: 12px 16px;
+      z-index: 100;
+      transform: translateY(120%);
+      transition: transform 0.28s ease;
+    }
+
+    .cart-bar.visible {
+      transform: translateY(0);
+    }
+
+    .cart-bar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .cart-summary-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .cart-count-badge {
+      background: var(--gold);
+      color: #03060f;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: 0.95rem;
+      padding: 6px 12px;
+      border-radius: 10px;
+    }
+
+    .cart-totals .usd {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .cart-totals .bs {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--cyan);
+    }
+
+    .btn-checkout {
+      background: linear-gradient(90deg, #16a34a, #22c55e);
+      color: #041e0d;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: 0.88rem;
+      cursor: pointer;
+      box-shadow: 0 0 18px rgba(34, 197, 94, 0.4);
+    }
+
+    /* ================= MODAL / DRAWER DE CHECKOUT ================= */
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(3, 6, 14, 0.85);
-      backdrop-filter: blur(6px);
+      background: rgba(2, 5, 12, 0.86);
+      backdrop-filter: blur(8px);
       display: none;
       align-items: center;
       justify-content: center;
-      z-index: 200;
-      padding: 16px;
+      z-index: 250;
+      padding: 14px;
     }
 
     .modal-overlay.open {
@@ -712,273 +794,424 @@
     }
 
     .modal-card {
-      background: var(--bg-card);
+      background: var(--bg-panel);
       border: 1px solid var(--cyan);
-      border-radius: 18px;
+      border-radius: 20px;
       width: 100%;
-      max-width: 440px;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
       padding: 22px;
-      box-shadow: 0 0 35px rgba(0, 240, 255, 0.25);
+      box-shadow: 0 0 40px rgba(0, 240, 255, 0.25);
     }
 
-    .modal-card h3 {
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 10px;
+    }
+
+    .modal-header h3 {
       font-family: 'Orbitron', sans-serif;
       color: var(--cyan);
-      font-size: 1.15rem;
-      margin-bottom: 10px;
+      font-size: 1.1rem;
     }
 
-    .modal-summary {
-      background: #080d1a;
+    .btn-close {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .cart-items-list {
+      background: #050914;
+      border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 12px;
-      padding: 12px;
+      padding: 10px;
       margin-bottom: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      line-height: 1.5;
+    }
+
+    .cart-item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 4px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      gap: 10px;
+    }
+
+    .cart-item-row:last-child {
+      border-bottom: none;
+    }
+
+    .cart-item-row .info {
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .cart-item-row .info small {
+      display: block;
+      color: var(--cyan);
+      font-size: 0.82rem;
+    }
+
+    .btn-remove {
+      background: rgba(239, 68, 68, 0.18);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      padding: 4px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+
+    .form-section {
+      background: #060b17;
+      border: 1px solid rgba(0, 240, 255, 0.2);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .form-section h4 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.86rem;
+      color: var(--gold);
+      margin-bottom: 10px;
+      text-transform: uppercase;
     }
 
     .form-group {
-      margin-bottom: 12px;
+      margin-bottom: 10px;
+    }
+
+    .form-group:last-child {
+      margin-bottom: 0;
     }
 
     .form-group label {
       display: block;
       font-weight: 700;
-      margin-bottom: 4px;
+      font-size: 0.9rem;
       color: #cbd5e1;
-      font-size: 0.92rem;
+      margin-bottom: 4px;
     }
 
     .form-group input, .form-group select {
       width: 100%;
       padding: 10px 12px;
       border-radius: 10px;
-      background: #080d1a;
+      background: var(--bg-panel);
       border: 1px solid rgba(255, 255, 255, 0.2);
       color: #fff;
       font-family: 'Rajdhani', sans-serif;
       font-size: 1rem;
       font-weight: 600;
+      outline: none;
     }
 
-    .modal-actions {
-      display: flex;
-      gap: 10px;
-      margin-top: 16px;
+    .form-group input:focus, .form-group select:focus {
+      border-color: var(--cyan);
     }
 
-    .btn-cancel {
-      flex: 1;
-      background: rgba(255, 255, 255, 0.1);
-      color: #fff;
-      border: none;
-      padding: 11px;
+    .payment-details-box {
+      background: rgba(0, 240, 255, 0.06);
+      border: 1px dashed var(--cyan);
       border-radius: 10px;
+      padding: 12px;
+      margin-top: 10px;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .btn-copy {
+      margin-top: 8px;
+      background: rgba(0, 240, 255, 0.16);
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      padding: 6px 12px;
+      border-radius: 8px;
       font-weight: 700;
       cursor: pointer;
+      font-size: 0.88rem;
     }
 
-    .btn-whatsapp {
-      flex: 2;
-      background: #22c55e;
-      color: #052e16;
+    .btn-whatsapp-send {
+      width: 100%;
+      background: linear-gradient(90deg, #16a34a, #22c55e);
+      color: #031f0c;
       border: none;
-      padding: 11px;
-      border-radius: 10px;
+      padding: 13px;
+      border-radius: 12px;
+      font-family: 'Orbitron', sans-serif;
       font-weight: 900;
-      font-size: 1rem;
+      font-size: 0.95rem;
       cursor: pointer;
+      margin-top: 6px;
+    }
+
+    /* TOAST NOTIFICACIÓN */
+    .toast {
+      position: fixed;
+      top: 84px;
+      right: 16px;
+      background: rgba(6, 11, 24, 0.96);
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      z-index: 300;
+      box-shadow: var(--glow-cyan);
+      opacity: 0;
+      transform: translateY(-10px);
+      transition: all 0.25s;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     footer {
       text-align: center;
-      padding: 20px 16px;
+      padding: 22px 16px;
       color: var(--text-muted);
       font-size: 0.9rem;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
-      margin-top: 30px;
+      margin-top: 28px;
     }
 
-    @media (max-width: 600px) {
-      .xmas-characters-strip {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .categories-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .packages-grid {
-        grid-template-columns: 1fr;
-      }
+    @media (max-width: 640px) {
+      .xmas-strip { grid-template-columns: repeat(2, 1fr); }
+      .categories-grid { grid-template-columns: repeat(2, 1fr); }
+      .packages-grid { grid-template-columns: 1fr; }
+      .cart-bar-inner { flex-direction: column; align-items: stretch; }
+      .btn-checkout { width: 100%; }
     }
   </style>
 </head>
 <body class="xmas-active">
 
-  <!-- NIEVE ANIMADA (Se desactiva automáticamente el 31 de diciembre a las 12:00 AM) -->
+  <!-- NIEVE ANIMADA (Se elimina automáticamente el 31 de diciembre a las 12:00 AM) -->
   <canvas id="snow-canvas"></canvas>
 
-  <!-- LUCES Y BANNER NAVIDEÑO (Se elimina automáticamente el 31 de diciembre a las 12:00 AM) -->
+  <!-- DECORACIÓN NAVIDEÑA (Se elimina automáticamente el 31 de diciembre a las 12:00 AM) -->
   <div id="xmas-wrapper">
     <div class="xmas-lights" id="xmas-lights"></div>
     <div class="xmas-banner">
       <div class="xmas-banner-title">🎄 ¡FELIZ NAVIDAD EN ZONA ÉLITE STORE! 🎅 Recarga tus juegos favoritos estas fiestas ❄️</div>
-      <div class="xmas-countdown" id="xmas-countdown">Calculando tiempo restante...</div>
+      <div class="xmas-countdown" id="xmas-countdown">Cargando temporizador navideño...</div>
     </div>
-    <div class="xmas-characters-strip">
-      <div class="xmas-char-card">
-        <span class="xmas-emoji">🎅</span>
-        <span class="xmas-char-label">Santa Élite</span>
-      </div>
-      <div class="xmas-char-card">
-        <span class="xmas-emoji">⛄</span>
-        <span class="xmas-char-label">Muñeco de Nieve</span>
-      </div>
-      <div class="xmas-char-card">
-        <span class="xmas-emoji">🧝</span>
-        <span class="xmas-char-label">Duendecito Gamer</span>
-      </div>
-      <div class="xmas-char-card">
-        <span class="xmas-emoji">💈❄️</span>
-        <span class="xmas-char-label">Polo Norte</span>
-      </div>
+    <div class="xmas-strip">
+      <div class="xmas-char"><span class="emoji">🎅</span><small>Santa Claus</small></div>
+      <div class="xmas-char"><span class="emoji">⛄</span><small>Muñeco de Nieve</small></div>
+      <div class="xmas-char"><span class="emoji">🧝</span><small>Duendecito Gamer</small></div>
+      <div class="xmas-char"><span class="emoji">💈❄️</span><small>Polo Norte</small></div>
     </div>
   </div>
 
-  <!-- ENCABEZADO PRINCIPAL -->
+  <!-- NOTIFICACIÓN FLOTANTE -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ENCABEZADO -->
   <header>
     <div class="header-inner">
       <div class="brand">
-        <div class="brand-bolt">⚡</div>
+        <div class="brand-icon">⚡</div>
         <div>
           <h1>ZONA ÉLITE STORE</h1>
           <p>Recargas Digitales • Gift Cards USA • Zinli</p>
         </div>
       </div>
-      <div class="header-badges">
-        <div class="rate-pill" id="rate-display">Tasa: 1.150,00 Bs.</div>
-        <a href="https://app.cashea.me" target="_blank" rel="noopener" class="cashea-btn">🟡 Compra con Cashea</a>
+      <div class="header-actions">
+        <div class="rate-badge" id="rate-display">TASA: 1.150,00 Bs.</div>
+        <a href="https://mobile.cashea.app/merchants/7e5c9557-2c1e-46d9-85d1-327f8a62af3e" target="_blank" rel="noopener" class="cashea-btn">🟡 Tienda Cashea</a>
       </div>
     </div>
   </header>
 
   <main class="container">
     <!-- ANUNCIO CASHEA -->
-    <div class="cashea-promo-card">
+    <div class="cashea-banner">
       <div>
-        <strong>⚡ ¡YA SOMOS TIENDA ALIADA EN CASHEA!</strong>
-        <span>Adquiere tus recargas y tarjetas de regalo en cuotas sin interés desde nuestra tienda oficial en Cashea.</span>
+        <strong>⚡ ¡COMPRAR CON CASHEA YA ESTÁ DISPONIBLE!</strong>
+        <p>Adquiere tus recargas y tarjetas en cuotas sin interés desde nuestro perfil oficial o buscándonos en la app como:</p>
+        <span class="cashea-tag">🔍 Zona Elite Store</span>
       </div>
-      <a href="https://app.cashea.me" target="_blank" rel="noopener" class="cashea-btn">Ir a Tienda Cashea →</a>
+      <a href="https://mobile.cashea.app/merchants/7e5c9557-2c1e-46d9-85d1-327f8a62af3e" target="_blank" rel="noopener" class="cashea-btn">Ir a Tienda Cashea →</a>
     </div>
 
     <!-- BUSCADOR -->
-    <div class="search-box">
-      <input type="text" id="search-input" placeholder="🔍 Buscar juego, gift card (PlayStation, Xbox) o Zinli..." oninput="filterCategories()" />
+    <div class="search-wrap">
+      <input type="text" id="search-input" placeholder="🔍 Buscar juego, Gift Card (PlayStation, Xbox) o Zinli..." oninput="filterCategories()" />
     </div>
 
-    <!-- CUADRÍCULA DE CATEGORÍAS -->
-    <div class="section-title">⚡ Selecciona tu Juego o Servicio</div>
+    <!-- CATEGORÍAS -->
+    <div class="section-heading">⚡ Catálogo Zona Élite</div>
     <div class="categories-grid" id="categories-grid"></div>
 
-    <!-- PANEL DE PAQUETES / CALCULADORA -->
+    <!-- PAQUETES / CALCULADORA -->
     <section class="packages-panel" id="packages-panel"></section>
   </main>
 
-  <!-- MODAL DE CONFIRMACIÓN PARA WHATSAPP -->
-  <div class="modal-overlay" id="order-modal">
+  <!-- BARRA DE CARRITO INFERIOR -->
+  <div class="cart-bar" id="cart-bar">
+    <div class="cart-bar-inner">
+      <div class="cart-summary-info">
+        <div class="cart-count-badge" id="cart-count">0</div>
+        <div class="cart-totals">
+          <div class="usd" id="cart-total-usd">$0.00</div>
+          <div class="bs" id="cart-total-bs">0,00 Bs.</div>
+        </div>
+      </div>
+      <button class="btn-checkout" onclick="openCheckoutModal()">⚡ VER PEDIDO Y PAGAR</button>
+    </div>
+  </div>
+
+  <!-- MODAL DE CHECKOUT Y MÉTODOS DE PAGO -->
+  <div class="modal-overlay" id="checkout-modal">
     <div class="modal-card">
-      <h3>⚡ Completar Pedido por WhatsApp</h3>
-      <div class="modal-summary" id="modal-summary"></div>
-      <div class="form-group">
-        <label for="player-id">ID de Jugador / Correo / Usuario:</label>
-        <input type="text" id="player-id" placeholder="Ej: 6742891045 o correo@gmail.com" />
+      <div class="modal-header">
+        <h3>⚡ Finalizar Pedido</h3>
+        <button class="btn-close" onclick="closeCheckoutModal()">×</button>
       </div>
-      <div class="form-group">
-        <label for="payment-method">Método de Pago:</label>
-        <select id="payment-method">
-          <option value="Pago Móvil (Bs.)">Pago Móvil (Bs.)</option>
-          <option value="Transferencia Bancaria (BDV / BNC / Banesco)">Transferencia Bancaria (Bs.)</option>
-          <option value="Binance Pay / USDT">Binance Pay / USDT</option>
-          <option value="Zinli">Zinli</option>
-          <option value="Cashea">Cashea</option>
-          <option value="Nequi (Colombia)">Nequi (Colombia)</option>
-        </select>
+
+      <div class="cart-items-list" id="checkout-items"></div>
+
+      <!-- CAMPOS DINÁMICOS SEGÚN LOS PRODUCTOS EN EL CARRITO -->
+      <div id="dynamic-fields-container"></div>
+
+      <!-- MÉTODOS DE PAGO -->
+      <div class="form-section">
+        <h4>💳 Método de Pago</h4>
+        <div class="form-group">
+          <label for="payment-method">Selecciona cómo deseas pagar:</label>
+          <select id="payment-method" onchange="renderPaymentDetails()">
+            <option value="pagomovil">Pago Móvil (Banesco)</option>
+            <option value="transferencia">Transferencia Bancaria (Banesco)</option>
+            <option value="binance">Binance Pay (USDT)</option>
+            <option value="zinli">Zinli</option>
+            <option value="cashea">Cashea (Zona Elite Store)</option>
+          </select>
+        </div>
+        <div class="payment-details-box" id="payment-details-box"></div>
       </div>
-      <div class="modal-actions">
-        <button class="btn-cancel" onclick="closeModal()">Cancelar</button>
-        <button class="btn-whatsapp" onclick="sendWhatsAppOrder()">Enviar a WhatsApp 📲</button>
-      </div>
+
+      <button class="btn-whatsapp-send" onclick="sendWhatsAppOrder()">📲 ENVIAR PEDIDO A WHATSAPP</button>
     </div>
   </div>
 
   <footer>
-    ⚡ <strong>Zona Élite Store</strong> — Atención rápida y segura en Venezuela y Colombia.
+    ⚡ <strong>Zona Élite Store</strong> — WhatsApp: 0414-6101249 • Encuéntranos en Cashea como <strong>Zona Elite Store</strong>
   </footer>
 
   <script>
     // =========================================================================
-    // CONFIGURACIÓN CENTRAL DE TASA Y WHATSAPP
+    // CONFIGURACIÓN PRINCIPAL
     // =========================================================================
-    const TASA_BS = 1150; // <--- CAMBIA AQUÍ LA TASA EN BOLÍVARES CUANDO LO NECESITES
-    const WHATSAPP_NUMBER = "584120000000"; // <--- COLOCA AQUÍ TU NÚMERO DE WHATSAPP (ej: 584141234567)
-
-    // Fecha límite de Navidad: 31 de diciembre de 2026 a las 12:00 AM (medianoche)
-    // Nota: Si quieres que dure todo el 31 hasta el 1 de enero a las 00:00, usa "2027-01-01T00:00:00-04:00"
+    const TASA_BS = 1150;
+    const WHATSAPP_NUMBER = "584146101249";
     const XMAS_END_DATE = new Date("2026-12-31T23:59:59-04:00");
-
-    // Fecha límite del evento 2X CP de Call of Duty Mobile: 20 de diciembre a las 8:00 PM
     const COD_2X_END_DATE = new Date("2026-12-20T20:00:00-04:00");
 
-    // =========================================================================
-    // FORMATEADORES DE MONEDA
-    // =========================================================================
-    function formatUSD(val) {
-      return "$" + Number(val).toFixed(2);
-    }
+    // DATOS DE PAGO OFICIALES
+    const PAYMENT_METHODS = {
+      pagomovil: {
+        label: "Pago Móvil (Banesco)",
+        html: `
+          <strong>📲 Pago Móvil Banesco</strong><br>
+          • <strong>Cédula:</strong> 30390225<br>
+          • <strong>Banco:</strong> Banesco (0134)<br>
+          • <strong>Teléfono:</strong> 04146101249
+        `,
+        copyText: "Pago Móvil Banesco | CI: 30390225 | Tel: 04146101249"
+      },
+      transferencia: {
+        label: "Transferencia Bancaria (Banesco)",
+        html: `
+          <strong>🏦 Banesco Banco Universal</strong><br>
+          • <strong>Cuenta:</strong> 0134-0092-01-0921024525<br>
+          • <strong>Cédula:</strong> V-30390225<br>
+          • <strong>Titular:</strong> JORGE LUIS TOYO GUERRA
+        `,
+        copyText: "0134-0092-01-0921024525 | V-30390225 | JORGE LUIS TOYO GUERRA"
+      },
+      binance: {
+        label: "Binance Pay (USDT)",
+        html: `
+          <strong>🟡 Binance Pay</strong><br>
+          • <strong>Binance ID:</strong> 429047728
+        `,
+        copyText: "429047728"
+      },
+      zinli: {
+        label: "Zinli",
+        html: `
+          <strong>🟣 Zinli</strong><br>
+          • <strong>Correo:</strong> jluistoyo@gmail.com
+        `,
+        copyText: "jluistoyo@gmail.com"
+      },
+      cashea: {
+        label: "Cashea (Zona Elite Store)",
+        html: `
+          <strong>🟡 Compra con Cashea</strong><br>
+          Búscanos en la app como <strong>Zona Elite Store</strong> o entra por nuestro enlace directo en el encabezado.
+        `,
+        copyText: "https://mobile.cashea.app/merchants/7e5c9557-2c1e-46d9-85d1-327f8a62af3e"
+      }
+    };
 
-    function formatBs(usdVal) {
-      const bs = usdVal * TASA_BS;
-      return bs.toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " Bs.";
-    }
-
-    document.getElementById("rate-display").textContent =
-      `Tasa: ${TASA_BS.toLocaleString("es-VE", { minimumFractionDigits: 2 })} Bs.`;
-
-    // =========================================================================
-    // BASE DE DATOS DEL CATÁLOGO (17 CATEGORÍAS COMPLETAS)
-    // =========================================================================
+    const formatUSD = (v) => "$" + Number(v).toFixed(2);
+    const formatBs = (usd) => (usd * TASA_BS).toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " Bs.";
     const isCod2XActive = () => new Date() < COD_2X_END_DATE;
 
+    // =========================================================================
+    // CATÁLOGO COMPLETO (17 CATEGORÍAS)
+    // deliveryType: "codm_login" | "roblox_user" | "giftcard" | "zinli" | "id"
+    // =========================================================================
     const CATALOG = [
       {
         id: "codm",
         name: "Call of Duty: Mobile",
-        sub: isCod2XActive() ? "🔥 Evento CP Doble" : "Recarga por ID",
+        sub: isCod2XActive() ? "🔥 Evento CP Doble" : "Activision / FB / Google",
         badge: isCod2XActive() ? "2X CP" : "",
+        deliveryType: "codm_login",
+        deliveryLabel: "Acceso: Activision, Facebook o Google",
         logo: "https://i.postimg.cc/3r28bJ1t/codm-logo.jpg",
         itemImg: "https://i.postimg.cc/5t0J1K9B/cod-points.jpg",
         note: isCod2XActive()
-          ? "⚡ Evento 2X CP activo hasta el 20 de diciembre a las 8:00 PM."
-          : "Recarga directa por ID de jugador.",
+          ? "⚡ Evento 2X CP activo hasta el 20 de diciembre a las 8:00 PM. Recarga vía inicio de sesión."
+          : "Recarga oficial mediante correo y contraseña (Activision, Facebook o Google).",
         getItems: () => {
-          const doubleActive = isCod2XActive();
+          const d = isCod2XActive();
           return [
-            { title: doubleActive ? "80 + 80 CP (160 CP)" : "80 CP", price: 1.00 },
-            { title: doubleActive ? "400 + 400 CP (800 CP)" : "420 CP", price: 5.00 },
-            { title: doubleActive ? "800 + 800 CP (1600 CP)" : "880 CP", price: 10.00 },
-            { title: doubleActive ? "2000 + 2000 CP (4000 CP)" : "2400 CP", price: 24.00 },
-            { title: doubleActive ? "4000 + 4000 CP (8000 CP)" : "5000 CP", price: 48.00 },
-            { title: doubleActive ? "8000 + 8000 CP (16000 CP)" : "10800 CP", price: 95.00 }
+            { title: d ? "80 + 80 CP (160 CP)" : "80 CP", price: 1.00 },
+            { title: d ? "400 + 400 CP (800 CP)" : "420 CP", price: 5.00 },
+            { title: d ? "800 + 800 CP (1600 CP)" : "880 CP", price: 10.00 },
+            { title: d ? "2000 + 2000 CP (4000 CP)" : "2400 CP", price: 24.00 },
+            { title: d ? "4000 + 4000 CP (8000 CP)" : "5000 CP", price: 48.00 },
+            { title: d ? "8000 + 8000 CP (16000 CP)" : "10800 CP", price: 95.00 }
           ];
         }
       },
       {
         id: "freefire",
         name: "Free Fire",
-        sub: "Diamantes y Tarjetas",
+        sub: "Recarga por ID",
+        deliveryType: "id",
+        deliveryLabel: "Entrega inmediata por ID",
         logo: "https://i.postimg.cc/9fK8v7sN/freefire-logo.jpg",
         itemImg: "https://i.postimg.cc/7Y2k9mLp/ff-diamonds.jpg",
-        note: "Entrega inmediata por ID de jugador.",
+        note: "Recarga directa por ID de jugador.",
         items: [
           { title: "100 + 10 Diamantes", price: 1.00 },
           { title: "310 + 31 Diamantes", price: 2.90 },
@@ -993,10 +1226,12 @@
       {
         id: "bloodstrike",
         name: "Blood Strike",
-        sub: "Oro y Pases",
+        sub: "Recarga por ID",
+        deliveryType: "id",
+        deliveryLabel: "Entrega por ID",
         logo: "https://i.postimg.cc/8c5vN2xM/bloodstrike-logo.jpg",
         itemImg: "https://i.postimg.cc/k49n2pQr/bloodstrike-gold.jpg",
-        note: "Recarga rápida con ID de usuario.",
+        note: "Recarga directa con tu ID de Blood Strike.",
         items: [
           { title: "100 + 5 Oros", price: 0.95 },
           { title: "300 + 20 Oros", price: 2.80 },
@@ -1009,10 +1244,12 @@
       {
         id: "pubg",
         name: "PUBG Mobile",
-        sub: "Unknown Cash (UC)",
+        sub: "Recarga por ID",
+        deliveryType: "id",
+        deliveryLabel: "Entrega por ID",
         logo: "https://i.postimg.cc/tJ8x4nLw/pubg-logo.jpg",
         itemImg: "https://i.postimg.cc/4N7b2vKp/pubg-uc.jpg",
-        note: "Recarga global directa por ID.",
+        note: "Recarga global de UC por ID de jugador.",
         items: [
           { title: "60 UC", price: 0.95 },
           { title: "325 UC", price: 4.75 },
@@ -1025,26 +1262,30 @@
       {
         id: "mlbb",
         name: "Mobile Legends",
-        sub: "Diamantes + Zone ID",
+        sub: "ID + Zone ID",
+        deliveryType: "id",
+        deliveryLabel: "Entrega por ID + Zone ID",
         logo: "https://i.postimg.cc/W3p9k2Lm/mlbb-logo.jpg",
         itemImg: "https://i.postimg.cc/vH6n8xQr/mlbb-diamonds.jpg",
-        note: "Indica tu User ID y Zone ID.",
+        note: "Recarga directa indicando User ID y Zone ID.",
         items: [
           { title: "86 Diamantes", price: 1.50 },
           { title: "172 Diamantes", price: 2.95 },
           { title: "257 Diamantes", price: 4.40 },
           { title: "706 Diamantes", price: 11.50 },
           { title: "2195 Diamantes", price: 34.50 },
-          { title: "Pase Semanal Diamantes", price: 1.95 }
+          { title: "Pase Semanal", price: 1.95 }
         ]
       },
       {
         id: "arenabreakout",
         name: "Arena Breakout",
-        sub: "Bonos y Pases",
+        sub: "Recarga por ID",
+        deliveryType: "id",
+        deliveryLabel: "Entrega por ID",
         logo: "https://i.postimg.cc/9Q2w8mNp/arena-logo.jpg",
         itemImg: "https://i.postimg.cc/1t5v7kLp/arena-bonds.jpg",
-        note: "Recarga directa por ID.",
+        note: "Recarga directa por ID de jugador.",
         items: [
           { title: "60 Bonos", price: 0.95 },
           { title: "310 Bonos", price: 4.75 },
@@ -1057,10 +1298,12 @@
       {
         id: "roblox",
         name: "Roblox",
-        sub: "Robux y Gift Cards",
+        sub: "Por Usuario",
+        deliveryType: "roblox_user",
+        deliveryLabel: "Entrega por Nombre de Usuario",
         logo: "https://i.postimg.cc/7P4k9mNq/roblox-logo.jpg",
         itemImg: "https://i.postimg.cc/3J8v2nLp/robux.jpg",
-        note: "Entrega rápida y segura.",
+        note: "Solo necesitas indicar tu Nombre de Usuario de Roblox.",
         items: [
           { title: "400 Robux", price: 5.20 },
           { title: "800 Robux", price: 10.20 },
@@ -1072,10 +1315,12 @@
       {
         id: "hok",
         name: "Honor of Kings",
-        sub: "Tokens Oficiales",
+        sub: "Recarga por ID",
+        deliveryType: "id",
+        deliveryLabel: "Entrega por UID",
         logo: "https://i.postimg.cc/6p9n3kLm/hok-logo.jpg",
         itemImg: "https://i.postimg.cc/2S5v8mNq/hok-tokens.jpg",
-        note: "Recarga directa por UID.",
+        note: "Recarga directa por UID de jugador.",
         items: [
           { title: "80 Tokens", price: 0.95 },
           { title: "240 Tokens", price: 2.85 },
@@ -1088,7 +1333,9 @@
       {
         id: "telegram",
         name: "Telegram",
-        sub: "Estrellas y Premium",
+        sub: "Estrellas & Premium",
+        deliveryType: "id",
+        deliveryLabel: "Entrega por @Usuario",
         logo: "https://i.postimg.cc/8P3k7mNq/telegram-logo.jpg",
         itemImg: "https://i.postimg.cc/5y9n2vLp/telegram-stars.jpg",
         note: "Envío directo a tu @usuario sin contraseña.",
@@ -1106,10 +1353,12 @@
       {
         id: "eafc",
         name: "EA FC Mobile",
-        sub: "FC Points y Plata",
+        sub: "Recarga por ID",
+        deliveryType: "id",
+        deliveryLabel: "Entrega por ID",
         logo: "https://i.postimg.cc/4x7n9kLm/eafc-logo.jpg",
         itemImg: "https://i.postimg.cc/9M2v6pNq/eafc-points.jpg",
-        note: "Recarga directa por ID de usuario.",
+        note: "Recarga directa por ID de jugador.",
         items: [
           { title: "100 FC Points", price: 1.05 },
           { title: "520 FC Points", price: 4.95 },
@@ -1122,10 +1371,12 @@
       {
         id: "fortnite",
         name: "Fortnite",
-        sub: "PaVos (V-Bucks)",
+        sub: "Recarga por ID",
+        deliveryType: "id",
+        deliveryLabel: "Entrega por ID Epic",
         logo: "https://i.postimg.cc/7L4k8mNq/fortnite-logo.jpg",
         itemImg: "https://i.postimg.cc/0Q9n3vLp/vbucks.jpg",
-        note: "Recarga oficial en tu cuenta Epic Games.",
+        note: "Recarga de PaVos en tu cuenta Epic Games.",
         items: [
           { title: "1000 PaVos", price: 8.90 },
           { title: "2800 PaVos", price: 22.50 },
@@ -1136,7 +1387,9 @@
       {
         id: "coc",
         name: "Clash of Clans",
-        sub: "Gemas Supercell",
+        sub: "Recarga por ID",
+        deliveryType: "id",
+        deliveryLabel: "Entrega por Tag (#)",
         logo: "https://i.postimg.cc/6Q8v2nLp/coc-logo.jpg",
         itemImg: "https://i.postimg.cc/28gykMJ2/images-(9)-(29).jpg",
         note: "Recarga directa por Tag de jugador (#).",
@@ -1153,7 +1406,9 @@
       {
         id: "clashroyale",
         name: "Clash Royale",
-        sub: "Gemas Supercell",
+        sub: "Recarga por ID",
+        deliveryType: "id",
+        deliveryLabel: "Entrega por Tag (#)",
         logo: "https://i.postimg.cc/NF3ttqMJ/image-(11).jpg",
         itemImg: "https://i.postimg.cc/NG9L3QCt/clash-royale-gemas.webp",
         note: "Recarga directa por Tag de jugador (#).",
@@ -1171,9 +1426,11 @@
         id: "tiktok",
         name: "TikTok",
         sub: "Monedas Live",
+        deliveryType: "id",
+        deliveryLabel: "Entrega por ID / @Usuario",
         logo: "https://i.postimg.cc/L5KRKFhy/image-(13).jpg",
         itemImg: "https://i.postimg.cc/3NXh3fDf/images-(11)-(2).jpg",
-        note: "Recarga de monedas oficiales para regalos en Live.",
+        note: "Recarga de monedas oficiales para Live.",
         items: [
           { title: "50 Monedas", price: 0.75 },
           { title: "100 Monedas", price: 1.30 },
@@ -1191,10 +1448,12 @@
         sub: "Gift Cards USA",
         badge: "USA",
         badgeType: "usa",
+        deliveryType: "giftcard",
+        deliveryLabel: "Envío directo por WhatsApp",
+        regionTag: "REGIÓN USA",
         logo: "https://i.postimg.cc/7hfzc7G5/image-(15).jpg",
         itemImg: "https://i.postimg.cc/PJ9DkxY4/a22ae192f7e172c3274a534f.webp",
-        note: "🇺🇸 Código digital válido exclusivamente para cuentas PSN Región USA.",
-        regionTag: "REGIÓN USA",
+        note: "🇺🇸 Código digital Región USA. Se envía directamente a tu WhatsApp.",
         items: [
           { title: "Gift Card PSN $1 USD", price: 1.80 },
           { title: "Gift Card PSN $2 USD", price: 2.50 },
@@ -1219,10 +1478,12 @@
         sub: "Gift Cards USA",
         badge: "USA",
         badgeType: "usa",
+        deliveryType: "giftcard",
+        deliveryLabel: "Envío directo por WhatsApp",
+        regionTag: "REGIÓN USA",
         logo: "https://i.postimg.cc/9MjcRqHv/image-(16).jpg",
         itemImg: "https://i.postimg.cc/50qbwNx0/images-(11)-(6).jpg",
-        note: "🇺🇸 Código digital válido exclusivamente para cuentas Xbox Región USA.",
-        regionTag: "REGIÓN USA",
+        note: "🇺🇸 Código digital Región USA. Se envía directamente a tu WhatsApp.",
         items: [
           { title: "Gift Card Xbox $1 USD", price: 1.50 },
           { title: "Gift Card Xbox $5 USD", price: 5.50 },
@@ -1239,6 +1500,8 @@
         name: "Recargas Zinli",
         sub: "Calculadora Exacta",
         badge: "15%-20%",
+        deliveryType: "zinli",
+        deliveryLabel: "Recarga a tu correo Zinli",
         logo: "https://i.postimg.cc/dVvXymhr/OIP.webp",
         itemImg: "https://i.postimg.cc/dVvXymhr/OIP.webp",
         isZinli: true,
@@ -1248,32 +1511,38 @@
 
     let activeCategoryId = CATALOG[0].id;
     let zinliAmount = 10;
-    let selectedOrder = null;
+    let cart = [];
+
+    // =========================================================================
+    // TOAST HELPER
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove("show"), 2400);
+    }
 
     // =========================================================================
     // RENDERIZADO DE CATEGORÍAS Y PAQUETES
     // =========================================================================
-    function renderCategories(filterText = "") {
+    function renderCategories(filter = "") {
       const grid = document.getElementById("categories-grid");
       grid.innerHTML = "";
+      const term = filter.trim().toLowerCase();
 
-      const term = filterText.trim().toLowerCase();
-      const filtered = CATALOG.filter(cat =>
-        cat.name.toLowerCase().includes(term) ||
-        cat.sub.toLowerCase().includes(term)
-      );
-
-      filtered.forEach(cat => {
+      CATALOG.filter(c =>
+        c.name.toLowerCase().includes(term) || c.sub.toLowerCase().includes(term)
+      ).forEach(cat => {
         const card = document.createElement("div");
         card.className = `cat-card ${cat.id === activeCategoryId ? "active" : ""}`;
         card.onclick = () => selectCategory(cat.id, true);
 
-        const badgeHtml = cat.badge
-          ? `<span class="cat-badge ${cat.badgeType || ""}">${cat.badge}</span>`
-          : "";
-
+        const badge = cat.badge ? `<span class="cat-badge ${cat.badgeType || ""}">${cat.badge}</span>` : "";
         card.innerHTML = `
-          ${badgeHtml}
+          ${badge}
           <img src="${cat.logo}" alt="${cat.name}" class="cat-logo" loading="lazy" />
           <div class="cat-name">${cat.name}</div>
           <div class="cat-sub">${cat.sub}</div>
@@ -1283,16 +1552,14 @@
     }
 
     function filterCategories() {
-      const val = document.getElementById("search-input").value;
-      renderCategories(val);
+      renderCategories(document.getElementById("search-input").value);
     }
 
-    function selectCategory(catId, scrollToPanel = false) {
-      activeCategoryId = catId;
+    function selectCategory(id, scroll = false) {
+      activeCategoryId = id;
       renderCategories(document.getElementById("search-input").value);
       renderPackagesPanel();
-
-      if (scrollToPanel) {
+      if (scroll) {
         document.getElementById("packages-panel").scrollIntoView({ behavior: "smooth" });
       }
     }
@@ -1304,38 +1571,27 @@
       if (cat.isZinli) {
         panel.innerHTML = `
           <div class="panel-header">
-            <div class="panel-title-group">
+            <div class="panel-title-wrap">
               <img src="${cat.logo}" alt="${cat.name}" />
               <div>
                 <h2>${cat.name}</h2>
                 <p>${cat.note}</p>
               </div>
             </div>
+            <div class="method-pill">${cat.deliveryLabel}</div>
           </div>
 
           <div class="zinli-box">
             <img src="${cat.itemImg}" alt="Zinli" />
-            <div class="zinli-rules">
-              Ingresa el monto entero en dólares que deseas recibir en tu tarjeta <strong>Zinli</strong>.<br/>
-              • De <strong>$1 a $100 USD</strong>: comisión del <strong>20%</strong><br/>
-              • Desde <strong>$101 USD en adelante</strong>: comisión rebajada al <strong>15%</strong>
-            </div>
-
+            <p style="color:var(--text-muted); font-size:0.94rem;">
+              Solo montos enteros desde <strong style="color:var(--gold);">$1 USD</strong>.<br>
+              De $1 a $100: <strong>+20%</strong> | Desde $101 en adelante: <strong>+15%</strong>
+            </p>
             <div class="zinli-stepper">
               <button class="step-btn" onclick="changeZinli(-1)">−</button>
-              <input
-                type="number"
-                id="zinli-input"
-                class="zinli-input"
-                min="1"
-                step="1"
-                value="${zinliAmount}"
-                oninput="handleZinliInput(this)"
-                onblur="enforceZinliInteger(this)"
-              />
+              <input type="number" id="zinli-input" class="zinli-input" min="1" step="1" value="${zinliAmount}" oninput="handleZinliInput(this)" onblur="enforceZinliInteger(this)" />
               <button class="step-btn" onclick="changeZinli(1)">+</button>
             </div>
-
             <div class="zinli-presets">
               <button class="preset-chip" onclick="setZinli(5)">$5</button>
               <button class="preset-chip" onclick="setZinli(10)">$10</button>
@@ -1344,10 +1600,8 @@
               <button class="preset-chip" onclick="setZinli(100)">$100</button>
               <button class="preset-chip" onclick="setZinli(105)">$105 (15%)</button>
             </div>
-
             <div class="zinli-breakdown" id="zinli-breakdown"></div>
-
-            <button class="btn-order" onclick="orderZinli()">⚡ Solicitar Recarga Zinli</button>
+            <button class="btn-add" onclick="addZinliToCart()">+ AGREGAR AL PEDIDO</button>
           </div>
         `;
         updateZinliBreakdown();
@@ -1361,7 +1615,7 @@
             <img src="${cat.itemImg}" alt="${item.title}" class="pkg-img" loading="lazy" />
             <div>
               <div class="pkg-title">${item.title}</div>
-              ${cat.regionTag ? `<span class="pkg-region">${cat.regionTag}</span>` : ""}
+              ${cat.regionTag ? `<span class="pkg-tag">${cat.regionTag}</span>` : ""}
             </div>
           </div>
           <div>
@@ -1369,194 +1623,349 @@
               <div class="price-usd">${formatUSD(item.price)}</div>
               <div class="price-bs">${formatBs(item.price)}</div>
             </div>
-            <button class="btn-order" onclick="openOrderModal('${cat.id}', ${idx})">⚡ Comprar Ahora</button>
+            <button class="btn-add" onclick="addToCart('${cat.id}', ${idx})">+ AGREGAR AL PEDIDO</button>
           </div>
         </div>
       `).join("");
 
       panel.innerHTML = `
         <div class="panel-header">
-          <div class="panel-title-group">
+          <div class="panel-title-wrap">
             <img src="${cat.logo}" alt="${cat.name}" />
             <div>
               <h2>${cat.name}</h2>
               <p>${cat.note}</p>
             </div>
           </div>
+          <div class="method-pill">${cat.deliveryLabel}</div>
         </div>
         <div class="packages-grid">${cardsHtml}</div>
       `;
     }
 
     // =========================================================================
-    // LÓGICA ESTRICTA DE CALCULADORA ZINLI (SOLO ENTEROS >= 1)
+    // CALCULADORA ZINLI (SOLO ENTEROS >= 1)
     // =========================================================================
     function calculateZinli(amount) {
       const cleanInt = Math.max(1, Math.floor(Number(amount) || 1));
-      const feeRate = cleanInt > 100 ? 0.15 : 0.20;
       const feePercent = cleanInt > 100 ? 15 : 20;
-      const feeUsd = cleanInt * feeRate;
+      const feeUsd = cleanInt * (feePercent / 100);
       const totalUsd = cleanInt + feeUsd;
-      const totalBs = totalUsd * TASA_BS;
-      return { cleanInt, feePercent, feeUsd, totalUsd, totalBs };
+      return { cleanInt, feePercent, feeUsd, totalUsd };
     }
 
     function updateZinliBreakdown() {
       const box = document.getElementById("zinli-breakdown");
       if (!box) return;
-      const calc = calculateZinli(zinliAmount);
-
+      const c = calculateZinli(zinliAmount);
       box.innerHTML = `
-        <div class="zinli-row">
-          <span>Saldo a recibir en Zinli:</span>
-          <span>$${calc.cleanInt}.00 USD</span>
-        </div>
-        <div class="zinli-row">
-          <span>Comisión aplicada (${calc.feePercent}%):</span>
-          <span>+${formatUSD(calc.feeUsd)}</span>
-        </div>
-        <div class="zinli-row total">
-          <span>Total a pagar (USD):</span>
-          <span>${formatUSD(calc.totalUsd)}</span>
-        </div>
-        <div class="zinli-row total" style="color: var(--cyan); border-top: none; padding-top: 0;">
-          <span>Total en Bolívares:</span>
-          <span>${formatBs(calc.totalUsd)}</span>
-        </div>
+        <div class="zinli-row"><span>Saldo a recibir:</span><span>$${c.cleanInt}.00 USD</span></div>
+        <div class="zinli-row"><span>Comisión (${c.feePercent}%):</span><span>+${formatUSD(c.feeUsd)}</span></div>
+        <div class="zinli-row total"><span>Total USD:</span><span>${formatUSD(c.totalUsd)}</span></div>
+        <div class="zinli-row total" style="color:var(--cyan); border-top:none; padding-top:0;"><span>Total Bs.:</span><span>${formatBs(c.totalUsd)}</span></div>
       `;
     }
 
-    function handleZinliInput(inputEl) {
-      // Elimina cualquier punto o coma al escribir para forzar enteros
-      const raw = inputEl.value.replace(/[^0-9]/g, "");
-      if (raw === "") {
-        zinliAmount = 1;
-        updateZinliBreakdown();
-        return;
-      }
-      const parsed = Math.max(1, parseInt(raw, 10));
-      inputEl.value = parsed;
-      zinliAmount = parsed;
+    function handleZinliInput(el) {
+      const raw = el.value.replace(/[^0-9]/g, "");
+      if (!raw) { zinliAmount = 1; updateZinliBreakdown(); return; }
+      const val = Math.max(1, parseInt(raw, 10));
+      el.value = val;
+      zinliAmount = val;
       updateZinliBreakdown();
     }
 
-    function enforceZinliInteger(inputEl) {
-      const parsed = Math.max(1, parseInt(inputEl.value, 10) || 1);
-      inputEl.value = parsed;
-      zinliAmount = parsed;
+    function enforceZinliInteger(el) {
+      const val = Math.max(1, parseInt(el.value, 10) || 1);
+      el.value = val;
+      zinliAmount = val;
       updateZinliBreakdown();
     }
 
     function changeZinli(delta) {
       zinliAmount = Math.max(1, zinliAmount + delta);
-      const inputEl = document.getElementById("zinli-input");
-      if (inputEl) inputEl.value = zinliAmount;
+      const el = document.getElementById("zinli-input");
+      if (el) el.value = zinliAmount;
       updateZinliBreakdown();
     }
 
-    function setZinli(val) {
-      zinliAmount = Math.max(1, Math.floor(val));
-      const inputEl = document.getElementById("zinli-input");
-      if (inputEl) inputEl.value = zinliAmount;
+    function setZinli(v) {
+      zinliAmount = Math.max(1, Math.floor(v));
+      const el = document.getElementById("zinli-input");
+      if (el) el.value = zinliAmount;
       updateZinliBreakdown();
     }
 
-    function orderZinli() {
-      const calc = calculateZinli(zinliAmount);
-      selectedOrder = {
-        category: "Recarga Zinli",
-        item: `Recarga $${calc.cleanInt} USD (Comisión ${calc.feePercent}%)`,
-        usd: calc.totalUsd,
-        bs: formatBs(calc.totalUsd)
-      };
-      showModal();
-    }
-
     // =========================================================================
-    // MODAL Y ENVÍO DE PEDIDO A WHATSAPP
+    // CARRITO INFERIOR
     // =========================================================================
-    function openOrderModal(catId, itemIdx) {
+    function addToCart(catId, itemIdx) {
       const cat = CATALOG.find(c => c.id === catId);
       const items = cat.getItems ? cat.getItems() : cat.items;
       const item = items[itemIdx];
 
-      selectedOrder = {
-        category: cat.name + (cat.regionTag ? ` (${cat.regionTag})` : ""),
-        item: item.title,
-        usd: item.price,
-        bs: formatBs(item.price)
-      };
-      showModal();
+      cart.push({
+        uid: Date.now() + Math.random(),
+        catId: cat.id,
+        catName: cat.name + (cat.regionTag ? ` (${cat.regionTag})` : ""),
+        deliveryType: cat.deliveryType,
+        title: item.title,
+        price: item.price
+      });
+
+      updateCartBar();
+      showToast(`⚡ Agregado: ${item.title}`);
     }
 
-    function showModal() {
-      if (!selectedOrder) return;
-      document.getElementById("modal-summary").innerHTML = `
-        <div><strong>Servicio:</strong> ${selectedOrder.category}</div>
-        <div><strong>Paquete:</strong> ${selectedOrder.item}</div>
-        <div><strong>Monto USD:</strong> <span style="color:var(--gold); font-weight:800;">${formatUSD(selectedOrder.usd)}</span></div>
-        <div><strong>Monto Bs. (Tasa ${TASA_BS}):</strong> <span style="color:var(--cyan); font-weight:800;">${selectedOrder.bs}</span></div>
+    function addZinliToCart() {
+      const c = calculateZinli(zinliAmount);
+      cart.push({
+        uid: Date.now() + Math.random(),
+        catId: "zinli",
+        catName: "Recarga Zinli",
+        deliveryType: "zinli",
+        title: `Recarga $${c.cleanInt} USD (+${c.feePercent}%)`,
+        price: c.totalUsd
+      });
+
+      updateCartBar();
+      showToast(`⚡ Agregado: Recarga Zinli $${c.cleanInt} USD`);
+    }
+
+    function removeFromCart(uid) {
+      cart = cart.filter(i => i.uid !== uid);
+      updateCartBar();
+      if (cart.length === 0) {
+        closeCheckoutModal();
+      } else {
+        renderCheckoutModalContent();
+      }
+    }
+
+    function updateCartBar() {
+      const bar = document.getElementById("cart-bar");
+      const totalUsd = cart.reduce((acc, i) => acc + i.price, 0);
+
+      document.getElementById("cart-count").textContent = cart.length;
+      document.getElementById("cart-total-usd").textContent = formatUSD(totalUsd);
+      document.getElementById("cart-total-bs").textContent = formatBs(totalUsd);
+
+      if (cart.length > 0) {
+        bar.classList.add("visible");
+      } else {
+        bar.classList.remove("visible");
+      }
+    }
+
+    // =========================================================================
+    // CHECKOUT DINÁMICO + DATOS DE PAGO
+    // =========================================================================
+    function openCheckoutModal() {
+      if (cart.length === 0) return;
+      renderCheckoutModalContent();
+      renderPaymentDetails();
+      document.getElementById("checkout-modal").classList.add("open");
+    }
+
+    function closeCheckoutModal() {
+      document.getElementById("checkout-modal").classList.remove("open");
+    }
+
+    function renderCheckoutModalContent() {
+      const list = document.getElementById("checkout-items");
+      const totalUsd = cart.reduce((acc, i) => acc + i.price, 0);
+
+      list.innerHTML = cart.map(item => `
+        <div class="cart-item-row">
+          <div class="info">
+            ${item.catName} — ${item.title}
+            <small>${formatUSD(item.price)} / ${formatBs(item.price)}</small>
+          </div>
+          <button class="btn-remove" onclick="removeFromCart(${item.uid})">Quitar</button>
+        </div>
+      `).join("") + `
+        <div style="display:flex; justify-content:space-between; padding-top:10px; font-weight:800; color:var(--gold); font-size:1.05rem;">
+          <span>TOTAL A PAGAR:</span>
+          <span>${formatUSD(totalUsd)} (${formatBs(totalUsd)})</span>
+        </div>
       `;
-      document.getElementById("order-modal").classList.add("open");
+
+      // Generar campos dinámicos según lo que haya en el carrito
+      const types = new Set(cart.map(i => i.deliveryType));
+      const container = document.getElementById("dynamic-fields-container");
+      let html = "";
+
+      if (types.has("codm_login")) {
+        html += `
+          <div class="form-section">
+            <h4>🎮 Datos Call of Duty: Mobile</h4>
+            <div class="form-group">
+              <label for="codm-method">Vinculación de la cuenta:</label>
+              <select id="codm-method">
+                <option value="Activision">Activision</option>
+                <option value="Facebook">Facebook</option>
+                <option value="Google">Google</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="codm-email">Correo de acceso:</label>
+              <input type="email" id="codm-email" placeholder="correo@ejemplo.com" />
+            </div>
+            <div class="form-group">
+              <label for="codm-pass">Contraseña:</label>
+              <input type="text" id="codm-pass" placeholder="Tu contraseña de acceso" />
+            </div>
+          </div>
+        `;
+      }
+
+      if (types.has("roblox_user")) {
+        html += `
+          <div class="form-section">
+            <h4>🧱 Datos de Roblox</h4>
+            <div class="form-group">
+              <label for="roblox-user">Nombre de Usuario de Roblox:</label>
+              <input type="text" id="roblox-user" placeholder="Ej: ProGamer_VE" />
+            </div>
+          </div>
+        `;
+      }
+
+      if (types.has("giftcard")) {
+        html += `
+          <div class="form-section">
+            <h4>🎁 Datos para Gift Card (Envío por WhatsApp)</h4>
+            <div class="form-group">
+              <label for="gc-fullname">Nombre y Apellido del Cliente:</label>
+              <input type="text" id="gc-fullname" placeholder="Ej: Carlos Pérez" />
+            </div>
+          </div>
+        `;
+      }
+
+      if (types.has("zinli")) {
+        html += `
+          <div class="form-section">
+            <h4>🟣 Datos para Recarga Zinli</h4>
+            <div class="form-group">
+              <label for="zinli-email">Correo de tu cuenta Zinli:</label>
+              <input type="email" id="zinli-email" placeholder="tucorreo@gmail.com" />
+            </div>
+          </div>
+        `;
+      }
+
+      if (types.has("id")) {
+        html += `
+          <div class="form-section">
+            <h4>🆔 Datos de Jugador (Recarga por ID)</h4>
+            <div class="form-group">
+              <label for="game-id">ID de Jugador / Tag (#) / @Usuario:</label>
+              <input type="text" id="game-id" placeholder="Ej: 123456789 (o UserID + ZoneID)" />
+            </div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
     }
 
-    function closeModal() {
-      document.getElementById("order-modal").classList.remove("open");
+    function renderPaymentDetails() {
+      const key = document.getElementById("payment-method").value;
+      const pm = PAYMENT_METHODS[key];
+      const box = document.getElementById("payment-details-box");
+      box.innerHTML = `
+        <div>${pm.html}</div>
+        <button type="button" class="btn-copy" onclick="copyPayment('${pm.copyText}')">📋 Copiar datos de pago</button>
+      `;
+    }
+
+    function copyPayment(text) {
+      navigator.clipboard.writeText(text).then(() => {
+        showToast("📋 Datos de pago copiados");
+      });
     }
 
     function sendWhatsAppOrder() {
-      if (!selectedOrder) return;
-      const playerId = document.getElementById("player-id").value.trim() || "No especificado";
-      const payMethod = document.getElementById("payment-method").value;
+      if (cart.length === 0) return;
+
+      const totalUsd = cart.reduce((acc, i) => acc + i.price, 0);
+      const payKey = document.getElementById("payment-method").value;
+      const payLabel = PAYMENT_METHODS[payKey].label;
+
+      let itemsText = cart.map((i, idx) =>
+        `${idx + 1}. *${i.catName}* — ${i.title} (${formatUSD(i.price)} / ${formatBs(i.price)})`
+      ).join("\n");
+
+      let extraData = "";
+      const codMethod = document.getElementById("codm-method");
+      if (codMethod) {
+        const email = document.getElementById("codm-email").value.trim() || "No indicado";
+        const pass = document.getElementById("codm-pass").value.trim() || "No indicada";
+        extraData += `\n🎮 *COD Mobile (${codMethod.value}):*\n   Correo: ${email}\n   Clave: ${pass}`;
+      }
+      const robloxUser = document.getElementById("roblox-user");
+      if (robloxUser) {
+        extraData += `\n🧱 *Usuario Roblox:* ${robloxUser.value.trim() || "No indicado"}`;
+      }
+      const gcName = document.getElementById("gc-fullname");
+      if (gcName) {
+        extraData += `\n🎁 *Cliente Gift Card:* ${gcName.value.trim() || "No indicado"}`;
+      }
+      const zinliEmail = document.getElementById("zinli-email");
+      if (zinliEmail) {
+        extraData += `\n🟣 *Correo Zinli:* ${zinliEmail.value.trim() || "No indicado"}`;
+      }
+      const gameId = document.getElementById("game-id");
+      if (gameId) {
+        extraData += `\n🆔 *ID / Tag / Usuario:* ${gameId.value.trim() || "No indicado"}`;
+      }
 
       const msg =
-        `⚡ *NUEVO PEDIDO - ZONA ÉLITE STORE* ⚡\n\n` +
-        `🎮 *Categoría:* ${selectedOrder.category}\n` +
-        `📦 *Paquete:* ${selectedOrder.item}\n` +
-        `💵 *Precio USD:* ${formatUSD(selectedOrder.usd)}\n` +
-        `🇻🇪 *Total Bs.:* ${selectedOrder.bs} (Tasa: ${TASA_BS})\n` +
-        `🆔 *ID / Cuenta:* ${playerId}\n` +
-        `💳 *Método de Pago:* ${payMethod}\n\n` +
-        `Envíame los datos de pago por favor.`;
+        `⚡ *NUEVO PEDIDO — ZONA ÉLITE STORE* ⚡\n\n` +
+        `📦 *Paquetes seleccionados:*\n${itemsText}\n\n` +
+        `💵 *Total USD:* ${formatUSD(totalUsd)}\n` +
+        `🇻🇪 *Total Bs. (Tasa ${TASA_BS}):* ${formatBs(totalUsd)}\n` +
+        `💳 *Método de Pago:* ${payLabel}\n` +
+        `${extraData}\n\n` +
+        `Envío comprobante de pago por aquí.`;
 
-      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
-      window.open(url, "_blank");
-      closeModal();
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
     }
 
     // =========================================================================
-    // AUTOMATIZACIÓN NAVIDEÑA CON TEMPORIZADOR (HASTA 31 DIC 12:00 AM)
+    // AUTOMATIZACIÓN NAVIDEÑA (ELIMINACIÓN AUTOMÁTICA 31 DIC 12:00 AM)
     // =========================================================================
-    let snowAnimationId = null;
+    let snowAnimId = null;
 
-    function initChristmasLights() {
-      const container = document.getElementById("xmas-lights");
-      if (!container) return;
+    function initLights() {
+      const el = document.getElementById("xmas-lights");
+      if (!el) return;
       const count = Math.floor(window.innerWidth / 34);
-      container.innerHTML = Array.from({ length: count }, () => `<span class="bulb"></span>`).join("");
+      el.innerHTML = Array.from({ length: count }, () => `<span class="bulb"></span>`).join("");
     }
 
-    function startSnowfall() {
+    function startSnow() {
       const canvas = document.getElementById("snow-canvas");
       const ctx = canvas.getContext("2d");
-      let width = (canvas.width = window.innerWidth);
-      let height = (canvas.height = window.innerHeight);
+      let w = (canvas.width = window.innerWidth);
+      let h = (canvas.height = window.innerHeight);
 
       window.addEventListener("resize", () => {
-        width = canvas.width = window.innerWidth;
-        height = canvas.height = window.innerHeight;
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
       });
 
       const flakes = Array.from({ length: 85 }, () => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        r: Math.random() * 3.2 + 1.2,
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 3 + 1.2,
         d: Math.random() * 1.2 + 0.4,
         drift: Math.random() * 1 - 0.5
       }));
 
       function draw() {
-        ctx.clearRect(0, 0, width, height);
+        ctx.clearRect(0, 0, w, h);
         ctx.fillStyle = "rgba(255, 255, 255, 0.85)";
         ctx.beginPath();
         for (const f of flakes) {
@@ -1564,58 +1973,47 @@
           ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
         }
         ctx.fill();
-
         for (const f of flakes) {
           f.y += f.d;
           f.x += f.drift;
-          if (f.y > height) {
-            f.y = -5;
-            f.x = Math.random() * width;
-          }
-          if (f.x > width) f.x = 0;
-          if (f.x < 0) f.x = width;
+          if (f.y > h) { f.y = -5; f.x = Math.random() * w; }
+          if (f.x > w) f.x = 0;
+          if (f.x < 0) f.x = w;
         }
-        snowAnimationId = requestAnimationFrame(draw);
+        snowAnimId = requestAnimationFrame(draw);
       }
       draw();
     }
 
-    function disableChristmasTheme() {
+    function disableChristmas() {
       document.body.classList.remove("xmas-active");
-      const wrapper = document.getElementById("xmas-wrapper");
-      if (wrapper) wrapper.remove();
-
+      const wrap = document.getElementById("xmas-wrapper");
+      if (wrap) wrap.remove();
       const canvas = document.getElementById("snow-canvas");
-      if (snowAnimationId) cancelAnimationFrame(snowAnimationId);
+      if (snowAnimId) cancelAnimationFrame(snowAnimId);
       if (canvas) canvas.remove();
     }
 
-    function updateChristmasCountdown() {
-      const now = new Date();
-      const diff = XMAS_END_DATE - now;
-
+    function tickChristmas() {
+      const diff = XMAS_END_DATE - new Date();
       if (diff <= 0) {
-        disableChristmasTheme();
+        disableChristmas();
         return false;
       }
-
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const mins = Math.floor((diff / (1000 * 60)) % 60);
-      const secs = Math.floor((diff / 1000) % 60);
-
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff / 3600000) % 24);
+      const m = Math.floor((diff / 60000) % 60);
+      const s = Math.floor((diff / 1000) % 60);
       const el = document.getElementById("xmas-countdown");
-      if (el) {
-        el.textContent = `⏳ Fin de temporada navideña: ${days}d ${hours}h ${mins}m ${secs}s`;
-      }
+      if (el) el.textContent = `⏳ Fin de temporada navideña: ${d}d ${h}h ${m}m ${s}s`;
       return true;
     }
 
-    // Inicialización al cargar
-    if (updateChristmasCountdown()) {
-      initChristmasLights();
-      startSnowfall();
-      setInterval(updateChristmasCountdown, 1000);
+    // Inicializar
+    if (tickChristmas()) {
+      initLights();
+      startSnow();
+      setInterval(tickChristmas, 1000);
     }
 
     renderCategories();
