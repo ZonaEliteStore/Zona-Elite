@@ -38,6 +38,19 @@
       position: relative;
     }
 
+    @keyframes screenShake {
+      0%, 100% { transform: translate(0, 0); }
+      15% { transform: translate(-8px, 6px); }
+      30% { transform: translate(8px, -6px); }
+      45% { transform: translate(-6px, -5px); }
+      60% { transform: translate(6px, 5px); }
+      75% { transform: translate(-4px, 3px); }
+    }
+
+    body.shake-hit {
+      animation: screenShake 0.35s ease-out;
+    }
+
     /* ================= FONDO 3D CYBERPUNK ANIMADO ================= */
     .cyber-bg-3d {
       position: fixed;
@@ -1406,7 +1419,7 @@
       updateZinliBreakdown();
     }
 
-    // CARRITO + CHISPAS GAMER AL AGREGAR
+    // CARRITO
     function addToCart(catId, itemIdx, ev) {
       const cat = CATALOG.find(c => c.id === catId);
       const items = cat.getItems ? cat.getItems() : cat.items;
@@ -1633,7 +1646,7 @@
     }
 
     // =========================================================================
-    // MOTOR DE ANIMACIONES GAMER (CHISPAS + SANTA DISPARANDO + DUENDES PELEANDO)
+    // MOTOR DE ANIMACIONES GAMER + PANTALLA PARTIDA
     // =========================================================================
     const fxCanvas = document.getElementById("fx-canvas");
     const fxCtx = fxCanvas.getContext("2d");
@@ -1648,13 +1661,15 @@
     const particles = [];
     const bullets = [];
     const popTexts = [];
+    let screenCrack = null;
+    let flashAlpha = 0;
     let xmasEvent = null;
     let xmasChaosActive = true;
     let nextEventTimeout = null;
 
     function spawnLootSparks(x, y) {
       const colors = ["#00f0ff", "#fbbf24", "#ffffff", "#3b82f6"];
-      for (let i = 0; i < 18; i++) {
+      for (let i = 0; i < 16; i++) {
         const angle = Math.random() * Math.PI * 2;
         const speed = Math.random() * 5 + 2;
         particles.push({
@@ -1673,26 +1688,477 @@
       popTexts.push({ x, y, vy: -1.4, text, color, life: 1 });
     }
 
-    // Lanzador de mini-eventos navideños gamer
-    function scheduleNextXmasEvent(delayMs) {
+    // CREAR GRIETA DE PANTALLA PARTIDA
+    function createScreenCrack(cx, cy) {
+      const rays = [];
+      const numRays = 13;
+      const maxLen = Math.max(fxW, fxH) * 0.55;
+
+      for (let i = 0; i < numRays; i++) {
+        const baseAngle = (Math.PI * 2 / numRays) * i + (Math.random() - 0.5) * 0.3;
+        const segments = [];
+        let px = cx, py = cy;
+        let angle = baseAngle;
+        const steps = 6 + Math.floor(Math.random() * 5);
+        for (let s = 0; s < steps; s++) {
+          angle += (Math.random() - 0.5) * 0.45;
+          const dist = (maxLen / steps) * (0.5 + Math.random() * 0.7);
+          px += Math.cos(angle) * dist;
+          py += Math.sin(angle) * dist;
+          segments.push({ x: px, y: py });
+        }
+        rays.push({ segments });
+      }
+
+      screenCrack = {
+        x: cx,
+        y: cy,
+        rays,
+        holdFrames: 190, // ~3.2 segundos visible antes de desvanecerse
+        alpha: 1
+      };
+
+      flashAlpha = 0.65;
+      document.body.classList.remove("shake-hit");
+      void document.body.offsetWidth;
+      document.body.classList.add("shake-hit");
+
+      // Astillas de vidrio y nieve salpicada
+      for (let i = 0; i < 34; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const sp = Math.random() * 9 + 2;
+        particles.push({
+          x: cx, y: cy,
+          vx: Math.cos(a) * sp,
+          vy: Math.sin(a) * sp - 2,
+          life: 1,
+          decay: 0.02 + Math.random() * 0.02,
+          size: Math.random() * 4.5 + 1.5,
+          color: i % 3 === 0 ? "#bae6fd" : "#ffffff"
+        });
+      }
+    }
+
+    function drawScreenCrack(ctx) {
+      if (!screenCrack) return;
+      const sc = screenCrack;
+
+      ctx.save();
+      ctx.globalAlpha = sc.alpha;
+
+      // Mancha de nieve/impacto en el centro
+      const grad = ctx.createRadialGradient(sc.x, sc.y, 4, sc.x, sc.y, 52);
+      grad.addColorStop(0, "rgba(255, 255, 255, 0.92)");
+      grad.addColorStop(0.45, "rgba(186, 230, 253, 0.5)");
+      grad.addColorStop(1, "rgba(255, 255, 255, 0)");
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(sc.x, sc.y, 52, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Anillos concéntricos de vidrio estrellado
+      ctx.strokeStyle = "rgba(224, 242, 254, 0.85)";
+      ctx.lineWidth = 1.5;
+      [22, 48, 86, 135].forEach((r, idx) => {
+        ctx.beginPath();
+        for (let i = 0; i <= 12; i++) {
+          const a = (Math.PI * 2 / 12) * i;
+          const jitter = r + ((i * 17 + idx * 9) % 11) - 5;
+          const rx = sc.x + Math.cos(a) * jitter;
+          const ry = sc.y + Math.sin(a) * jitter;
+          if (i === 0) ctx.moveTo(rx, ry);
+          else ctx.lineTo(rx, ry);
+        }
+        ctx.closePath();
+        ctx.stroke();
+      });
+
+      // Grietas principales con brillo y sombra
+      sc.rays.forEach(ray => {
+        // Sombra oscura de la grieta
+        ctx.strokeStyle = "rgba(0, 0, 0, 0.65)";
+        ctx.lineWidth = 3.2;
+        ctx.beginPath();
+        ctx.moveTo(sc.x + 1.5, sc.y + 1.5);
+        ray.segments.forEach(pt => ctx.lineTo(pt.x + 1.5, pt.y + 1.5));
+        ctx.stroke();
+
+        // Línea blanca brillante del cristal partido
+        ctx.strokeStyle = "rgba(240, 249, 255, 0.92)";
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(sc.x, sc.y);
+        ray.segments.forEach(pt => ctx.lineTo(pt.x, pt.y));
+        ctx.stroke();
+      });
+
+      ctx.restore();
+
+      if (sc.holdFrames > 0) {
+        sc.holdFrames--;
+      } else {
+        sc.alpha -= 0.015;
+        if (sc.alpha <= 0) screenCrack = null;
+      }
+    }
+
+    // MUÑECO DE NIEVE DE CUERPO COMPLETO
+    function drawFullBodySnowman(ctx, x, y, dir, state, t) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(dir, 1);
+
+      const hop = state === "run" ? Math.abs(Math.sin(t * 0.35)) * 8 : 0;
+      ctx.translate(0, -hop);
+
+      // Sombra
+      ctx.fillStyle = "rgba(0,0,0,0.45)";
+      ctx.beginPath();
+      ctx.ellipse(0, 2 + hop, 15, 4, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Bola base (inferior)
+      ctx.fillStyle = "#f8fafc";
+      ctx.beginPath();
+      ctx.arc(0, -11, 13, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Bola media (torso)
+      ctx.beginPath();
+      ctx.arc(0, -28, 10, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Botones
+      ctx.fillStyle = "#0f172a";
+      ctx.beginPath();
+      ctx.arc(3, -30, 1.8, 0, Math.PI * 2);
+      ctx.arc(3, -24, 1.8, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Bufanda roja
+      ctx.fillStyle = "#ef4444";
+      ctx.fillRect(-9, -37, 18, 4.5);
+      ctx.fillRect(-7, -34, 4.5, 10);
+
+      // Cabeza
+      ctx.fillStyle = "#f8fafc";
+      ctx.beginPath();
+      ctx.arc(0, -44, 8, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Ojos + nariz de zanahoria
+      ctx.fillStyle = "#0f172a";
+      ctx.beginPath();
+      ctx.arc(3, -46, 1.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#f97316";
+      ctx.beginPath();
+      ctx.moveTo(5, -44);
+      ctx.lineTo(13, -43);
+      ctx.lineTo(5, -41.5);
+      ctx.closePath();
+      ctx.fill();
+
+      // Sombrero de copa
+      ctx.fillStyle = "#0f172a";
+      ctx.fillRect(-10, -52, 20, 3);
+      ctx.fillRect(-7, -62, 14, 10);
+      ctx.fillStyle = "#ef4444";
+      ctx.fillRect(-7, -54, 14, 2.5);
+
+      // Brazo de ramita lanzando bola de nieve
+      ctx.strokeStyle = "#78350f";
+      ctx.lineWidth = 3;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      if (state === "aim") {
+        ctx.moveTo(4, -29);
+        ctx.lineTo(-10, -38);
+        ctx.stroke();
+        // Bola de nieve en la mano lista para lanzar
+        ctx.fillStyle = "#e0f2fe";
+        ctx.beginPath();
+        ctx.arc(-11, -40, 5.5, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.moveTo(4, -29);
+        ctx.lineTo(14, -33);
+        ctx.stroke();
+      }
+
+      ctx.restore();
+    }
+
+    // DUENDECITO DE CUERPO COMPLETO CON PIERNAS Y PUÑITOS
+    function drawFullBodyElf(ctx, x, y, dir, state, t, suitColor = "#16a34a", accentColor = "#dc2626") {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(dir, 1);
+
+      const runSwing = state === "run" ? Math.sin(t * 0.45) * 9 : 0;
+      const fightBounce = state === "fight" ? Math.abs(Math.sin(t * 0.5)) * 4 : 0;
+      ctx.translate(0, -fightBounce);
+
+      ctx.fillStyle = "rgba(0,0,0,0.45)";
+      ctx.beginPath();
+      ctx.ellipse(0, 2, 13, 4, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = "#14532d";
+      ctx.lineWidth = 4;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(-3, -14);
+      ctx.lineTo(-4 - runSwing * 0.7, -2);
+      ctx.stroke();
+      ctx.fillStyle = accentColor;
+      ctx.beginPath();
+      ctx.ellipse(-2 - runSwing * 0.7, -1, 5, 2.8, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(3, -14);
+      ctx.lineTo(4 + runSwing * 0.7, -2);
+      ctx.stroke();
+      ctx.fillStyle = accentColor;
+      ctx.beginPath();
+      ctx.ellipse(6 + runSwing * 0.7, -1, 5, 2.8, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      const punchBack = state === "fight" ? Math.max(0, Math.sin(t * 0.7 + Math.PI)) * 12 : 0;
+      ctx.strokeStyle = suitColor;
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(-4, -26);
+      ctx.lineTo(4 + punchBack, -23 - (state === "fight" ? 2 : 0));
+      ctx.stroke();
+      ctx.fillStyle = "#fde68a";
+      ctx.beginPath();
+      ctx.arc(6 + punchBack, -23 - (state === "fight" ? 2 : 0), 3.6, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = suitColor;
+      ctx.beginPath();
+      ctx.roundRect(-8, -30, 16, 17, 5);
+      ctx.fill();
+
+      ctx.fillStyle = "#0f172a";
+      ctx.fillRect(-8, -20, 16, 3.5);
+      ctx.fillStyle = "#fbbf24";
+      ctx.fillRect(0, -20.5, 4.5, 4.5);
+
+      ctx.fillStyle = "#fde68a";
+      ctx.beginPath();
+      ctx.arc(0, -37, 8, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(-7, -37);
+      ctx.lineTo(-12, -39);
+      ctx.lineTo(-7, -34);
+      ctx.fill();
+
+      ctx.fillStyle = "#020617";
+      ctx.beginPath();
+      ctx.arc(3.5, -37.5, 1.5, 0, Math.PI * 2);
+      ctx.fill();
+      if (state === "fight") {
+        ctx.strokeStyle = "#020617";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(1, -41);
+        ctx.lineTo(6, -39.5);
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = suitColor;
+      ctx.beginPath();
+      ctx.moveTo(-9, -42);
+      ctx.lineTo(9, -42);
+      ctx.lineTo(-4, -56);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(-9, -44, 18, 3.5);
+      ctx.beginPath();
+      ctx.arc(-4, -56, 3, 0, Math.PI * 2);
+      ctx.fill();
+
+      const punchFront = state === "fight" ? Math.max(0, Math.sin(t * 0.7)) * 15 : 0;
+      const armY = state === "ko" ? -34 : -24;
+      ctx.strokeStyle = suitColor;
+      ctx.lineWidth = 4.2;
+      ctx.beginPath();
+      ctx.moveTo(2, -26);
+      ctx.lineTo(9 + punchFront, armY);
+      ctx.stroke();
+
+      ctx.fillStyle = state === "fight" ? "#ef4444" : "#fde68a";
+      ctx.beginPath();
+      ctx.arc(11 + punchFront, armY, 4.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#020617";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    // SANTA TÁCTICO DE CUERPO COMPLETO CON RIFLE NEÓN
+    function drawFullBodySanta(ctx, x, y, dir, recoil, t) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(dir, 1);
+
+      const runSwing = Math.sin(t * 0.4) * 8;
+
+      ctx.fillStyle = "rgba(0,0,0,0.45)";
+      ctx.beginPath();
+      ctx.ellipse(0, 2, 16, 4.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = "#dc2626";
+      ctx.lineWidth = 5;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(-4, -15);
+      ctx.lineTo(-5 - runSwing * 0.7, -2);
+      ctx.moveTo(4, -15);
+      ctx.lineTo(5 + runSwing * 0.7, -2);
+      ctx.stroke();
+
+      ctx.fillStyle = "#0f172a";
+      ctx.fillRect(-8 - runSwing * 0.7, -4, 7, 5);
+      ctx.fillRect(3 + runSwing * 0.7, -4, 7, 5);
+
+      ctx.fillStyle = "#dc2626";
+      ctx.beginPath();
+      ctx.roundRect(-11, -34, 22, 21, 8);
+      ctx.fill();
+
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(-11, -16, 22, 3.5);
+      ctx.fillStyle = "#0f172a";
+      ctx.fillRect(-11, -23, 22, 4);
+      ctx.fillStyle = "#fbbf24";
+      ctx.fillRect(1, -23.5, 5, 5);
+
+      ctx.fillStyle = "#fde68a";
+      ctx.beginPath();
+      ctx.arc(0, -41, 8.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.arc(2, -37, 7, 0, Math.PI);
+      ctx.fill();
+
+      ctx.fillStyle = "#00f0ff";
+      ctx.fillRect(1, -44, 7, 3);
+
+      ctx.fillStyle = "#dc2626";
+      ctx.beginPath();
+      ctx.moveTo(-9, -46);
+      ctx.lineTo(9, -46);
+      ctx.lineTo(-5, -59);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(-9.5, -48, 19, 3.8);
+      ctx.beginPath();
+      ctx.arc(-5, -59, 3.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      const gx = 6 - recoil;
+      ctx.fillStyle = "#1e293b";
+      ctx.fillRect(gx, -29, 24, 6);
+      ctx.fillStyle = "#00f0ff";
+      ctx.fillRect(gx + 6, -28, 12, 2);
+      ctx.fillStyle = "#0f172a";
+      ctx.fillRect(gx + 4, -23, 5, 6);
+
+      ctx.fillStyle = "#0f172a";
+      ctx.beginPath();
+      ctx.arc(gx + 5, -24, 3.5, 0, Math.PI * 2);
+      ctx.arc(gx + 15, -24, 3.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    function fireBullet(x, y, dir, spread = 0.28) {
+      const angle = (dir === 1 ? 0 : Math.PI) + (Math.random() - 0.5) * spread;
+      const bx = x + dir * 30;
+      const by = y - 26;
+      bullets.push({
+        x: bx, y: by,
+        vx: Math.cos(angle) * 15,
+        vy: Math.sin(angle) * 15,
+        color: Math.random() > 0.5 ? "#00f0ff" : "#fbbf24",
+        life: 1
+      });
+      for (let i = 0; i < 4; i++) {
+        particles.push({
+          x: bx, y: by,
+          vx: dir * (Math.random() * 4 + 1),
+          vy: (Math.random() - 0.5) * 4,
+          life: 0.7,
+          decay: 0.12,
+          size: 3,
+          color: "#ff5500"
+        });
+      }
+      particles.push({
+        x: x + dir * 12, y: y - 28,
+        vx: -dir * (Math.random() * 2 + 1),
+        vy: -Math.random() * 3 - 1,
+        life: 1,
+        decay: 0.04,
+        size: 2.2,
+        color: "#fbbf24"
+      });
+    }
+
+    function scheduleNextXmasEvent(delayMs, forceSmash = false) {
       clearTimeout(nextEventTimeout);
       if (!xmasChaosActive) return;
       nextEventTimeout = setTimeout(() => {
         if (!xmasChaosActive) return;
+        if (forceSmash) {
+          startSnowballSmash();
+          return;
+        }
         const roll = Math.random();
-        if (roll < 0.42) startSantaRambo();
-        else if (roll < 0.8) startElfBrawl();
+        if (roll < 0.28) startSnowballSmash();
+        else if (roll < 0.56) startElfBrawl();
+        else if (roll < 0.8) startSantaRambo();
         else startSantaChase();
       }, delayMs);
     }
 
-    // EVENTO 1: Santa Táctico disparando a lo loco
+    // EVENTO 4: MUÑECO DE NIEVE LANZANDO BOLA Y PARTIENDO LA PANTALLA
+    function startSnowballSmash() {
+      const fromLeft = Math.random() > 0.5;
+      const yBase = fxH - (cart.length > 0 ? 110 : 35);
+      const stopX = fxW * (0.3 + Math.random() * 0.4);
+      xmasEvent = {
+        type: "snowball_smash",
+        x: fromLeft ? -45 : fxW + 45,
+        y: yBase,
+        stopX,
+        dir: fromLeft ? 1 : -1,
+        phase: "enter",
+        timer: 0,
+        ball: null
+      };
+    }
+
     function startSantaRambo() {
       const fromLeft = Math.random() > 0.5;
-      const yBase = fxH - (cart.length > 0 ? 115 : 55);
+      const yBase = fxH - (cart.length > 0 ? 110 : 35);
       xmasEvent = {
         type: "santa_rambo",
-        x: fromLeft ? -40 : fxW + 40,
+        x: fromLeft ? -45 : fxW + 45,
         y: yBase,
         dir: fromLeft ? 1 : -1,
         vx: fromLeft ? 4.2 : -4.2,
@@ -1702,14 +2168,13 @@
       };
     }
 
-    // EVENTO 2: Duendecitos echándose coñazos
     function startElfBrawl() {
-      const yBase = fxH - (cart.length > 0 ? 115 : 55);
-      const meetX = Math.max(90, Math.min(fxW - 90, fxW * (0.25 + Math.random() * 0.5)));
+      const yBase = fxH - (cart.length > 0 ? 110 : 35);
+      const meetX = Math.max(95, Math.min(fxW - 95, fxW * (0.25 + Math.random() * 0.5)));
       xmasEvent = {
         type: "elf_brawl",
-        e1x: meetX - 180,
-        e2x: meetX + 180,
+        e1x: meetX - 190,
+        e2x: meetX + 190,
         y: yBase,
         meetX,
         phase: "charge",
@@ -1721,90 +2186,100 @@
       };
     }
 
-    // EVENTO 3: Santa persiguiendo a un duende a plomo
     function startSantaChase() {
       const fromLeft = Math.random() > 0.5;
-      const yBase = fxH - (cart.length > 0 ? 115 : 55);
+      const yBase = fxH - (cart.length > 0 ? 110 : 35);
       xmasEvent = {
         type: "chase",
-        elfX: fromLeft ? -20 : fxW + 20,
-        santaX: fromLeft ? -115 : fxW + 115,
+        elfX: fromLeft ? -25 : fxW + 25,
+        santaX: fromLeft ? -125 : fxW + 125,
         y: yBase,
         dir: fromLeft ? 1 : -1,
         timer: 0
       };
     }
 
-    function drawGun(x, y, dir, recoil) {
-      fxCtx.save();
-      fxCtx.translate(x + dir * (16 - recoil), y - 6);
-      fxCtx.scale(dir, 1);
-      fxCtx.fillStyle = "#1e293b";
-      fxCtx.fillRect(-4, -4, 22, 6);
-      fxCtx.fillStyle = "#00f0ff";
-      fxCtx.fillRect(4, -3, 10, 2);
-      fxCtx.fillStyle = "#0f172a";
-      fxCtx.fillRect(-2, 2, 5, 6);
-      fxCtx.restore();
-    }
-
-    function fireBullet(x, y, dir, spread = 0.25) {
-      const angle = (dir === 1 ? 0 : Math.PI) + (Math.random() - 0.5) * spread;
-      bullets.push({
-        x: x + dir * 26,
-        y: y - 7,
-        vx: Math.cos(angle) * 15,
-        vy: Math.sin(angle) * 15,
-        color: Math.random() > 0.5 ? "#00f0ff" : "#fbbf24",
-        life: 1
-      });
-      // Fogonazo y casquillo
-      for (let i = 0; i < 4; i++) {
-        particles.push({
-          x: x + dir * 26,
-          y: y - 7,
-          vx: dir * (Math.random() * 4 + 1),
-          vy: (Math.random() - 0.5) * 4,
-          life: 0.7,
-          decay: 0.12,
-          size: 3,
-          color: "#ff5500"
-        });
-      }
-      particles.push({
-        x: x + dir * 10,
-        y: y - 8,
-        vx: -dir * (Math.random() * 2 + 1),
-        vy: -Math.random() * 3 - 1,
-        life: 1,
-        decay: 0.04,
-        size: 2.2,
-        color: "#fbbf24"
-      });
-    }
-
     function updateAndDrawFX() {
       fxCtx.clearRect(0, 0, fxW, fxH);
 
-      // 1. Dibujar eventos navideños gamer
+      // Grieta de pantalla partida (se dibuja debajo de los personajes o sobre todo)
+      drawScreenCrack(fxCtx);
+
       if (xmasChaosActive && xmasEvent) {
         const ev = xmasEvent;
         ev.timer++;
 
-        if (ev.type === "santa_rambo") {
+        if (ev.type === "snowball_smash") {
+          if (ev.phase === "enter") {
+            ev.x += ev.dir * 4.2;
+            drawFullBodySnowman(fxCtx, ev.x, ev.y, ev.dir, "run", ev.timer);
+            if ((ev.dir === 1 && ev.x >= ev.stopX) || (ev.dir === -1 && ev.x <= ev.stopX)) {
+              ev.phase = "aim";
+              ev.timer = 0;
+              spawnPopText(ev.x, ev.y - 72, "¡AGÁRRALA!", "#00f0ff");
+            }
+          } else if (ev.phase === "aim") {
+            drawFullBodySnowman(fxCtx, ev.x, ev.y, ev.dir, "aim", ev.timer);
+            if (ev.timer > 28) {
+              ev.phase = "throw";
+              ev.timer = 0;
+              ev.ball = {
+                x: ev.x,
+                y: ev.y - 38,
+                targetX: fxW * (0.3 + Math.random() * 0.4),
+                targetY: fxH * (0.28 + Math.random() * 0.28),
+                progress: 0
+              };
+            }
+          } else if (ev.phase === "throw") {
+            drawFullBodySnowman(fxCtx, ev.x, ev.y, ev.dir, "throw", ev.timer);
+            const b = ev.ball;
+            b.progress += 0.055;
+            const curX = b.x + (b.targetX - b.x) * b.progress;
+            const curY = b.y + (b.targetY - b.y) * b.progress - Math.sin(b.progress * Math.PI) * 70;
+            const radius = 6 + Math.pow(b.progress, 2.2) * 58;
+
+            // Bola de nieve acercándose en 3D hacia la pantalla
+            const g = fxCtx.createRadialGradient(curX - radius * 0.3, curY - radius * 0.3, radius * 0.1, curX, curY, radius);
+            g.addColorStop(0, "#ffffff");
+            g.addColorStop(0.7, "#bae6fd");
+            g.addColorStop(1, "#64748b");
+            fxCtx.fillStyle = g;
+            fxCtx.beginPath();
+            fxCtx.arc(curX, curY, radius, 0, Math.PI * 2);
+            fxCtx.fill();
+
+            if (b.progress >= 1) {
+              createScreenCrack(b.targetX, b.targetY);
+              spawnPopText(b.targetX, b.targetY - 20, "¡CRACK!", "#ff2a5f");
+              ev.phase = "flee";
+              ev.timer = 0;
+              ev.dir = -ev.dir;
+            }
+          } else if (ev.phase === "flee") {
+            ev.x += ev.dir * 6.5;
+            drawFullBodySnowman(fxCtx, ev.x, ev.y, ev.dir, "run", ev.timer);
+            if (ev.x < -70 || ev.x > fxW + 70) {
+              xmasEvent = null;
+              scheduleNextXmasEvent(8500 + Math.random() * 5000);
+            }
+          }
+        }
+
+        else if (ev.type === "santa_rambo") {
           if (ev.phase === "enter") {
             ev.x += ev.vx;
             if ((ev.dir === 1 && ev.x > fxW * 0.2) || (ev.dir === -1 && ev.x < fxW * 0.8)) {
               ev.phase = "shoot";
               ev.timer = 0;
-              spawnPopText(ev.x, ev.y - 34, "¡HO HO BOOM!", "#ff2a5f");
+              spawnPopText(ev.x, ev.y - 68, "¡HO HO BOOM!", "#ff2a5f");
             }
           } else if (ev.phase === "shoot") {
             ev.x += ev.dir * 1.1;
             if (ev.timer % 6 === 0) {
-              fireBullet(ev.x, ev.y, ev.dir, 0.45);
+              fireBullet(ev.x, ev.y, ev.dir, 0.42);
               ev.recoil = 5;
-              if (ev.timer % 24 === 0) spawnPopText(ev.x + ev.dir * 20, ev.y - 32, "¡RATATATA!", "#00f0ff");
+              if (ev.timer % 24 === 0) spawnPopText(ev.x + ev.dir * 20, ev.y - 65, "¡RATATATA!", "#00f0ff");
             }
             ev.recoil *= 0.7;
             if (ev.timer > 110) ev.phase = "exit";
@@ -1815,82 +2290,52 @@
               scheduleNextXmasEvent(7500 + Math.random() * 5000);
             }
           }
-
-          if (xmasEvent) {
-            const hop = Math.abs(Math.sin(ev.timer * 0.3)) * 5;
-            fxCtx.font = "30px sans-serif";
-            fxCtx.textAlign = "center";
-            fxCtx.fillText("🎅", ev.x, ev.y - hop);
-            drawGun(ev.x, ev.y - hop, ev.dir, ev.recoil);
-          }
+          if (xmasEvent) drawFullBodySanta(fxCtx, ev.x, ev.y, ev.dir, ev.recoil, ev.timer);
         }
 
         else if (ev.type === "elf_brawl") {
           if (ev.phase === "charge") {
-            ev.e1x += 4.2;
-            ev.e2x -= 4.2;
-            fxCtx.font = "28px sans-serif";
-            fxCtx.textAlign = "center";
-            fxCtx.fillText("🧝", ev.e1x, ev.y - Math.abs(Math.sin(ev.timer * 0.35)) * 6);
-            fxCtx.fillText("🧝‍♂️", ev.e2x, ev.y - Math.abs(Math.cos(ev.timer * 0.35)) * 6);
-            if (ev.e2x - ev.e1x <= 22) {
+            ev.e1x += 4.3;
+            ev.e2x -= 4.3;
+            drawFullBodyElf(fxCtx, ev.e1x, ev.y, 1, "run", ev.timer, "#16a34a", "#dc2626");
+            drawFullBodyElf(fxCtx, ev.e2x, ev.y, -1, "run", ev.timer, "#0ea5e9", "#fbbf24");
+            if (ev.e2x - ev.e1x <= 32) {
               ev.phase = "fight";
               ev.timer = 0;
-              spawnPopText(ev.meetX, ev.y - 38, "¡A LOS COÑAZOS!", "#ff2a5f");
+              spawnPopText(ev.meetX, ev.y - 68, "¡A LOS COÑAZOS!", "#ff2a5f");
             }
           } else if (ev.phase === "fight") {
-            // Nube de polvo y golpes
-            const cx = ev.meetX + (Math.random() - 0.5) * 14;
-            const cy = ev.y - 10 + (Math.random() - 0.5) * 10;
+            const j1 = (Math.random() - 0.5) * 4;
+            const j2 = (Math.random() - 0.5) * 4;
+            drawFullBodyElf(fxCtx, ev.meetX - 15 + j1, ev.y, 1, "fight", ev.timer, "#16a34a", "#dc2626");
+            drawFullBodyElf(fxCtx, ev.meetX + 15 + j2, ev.y, -1, "fight", ev.timer + 3, "#0ea5e9", "#fbbf24");
 
-            if (ev.timer % 4 === 0) {
-              particles.push({
-                x: cx, y: cy,
-                vx: (Math.random() - 0.5) * 5,
-                vy: (Math.random() - 0.5) * 5,
-                life: 0.9,
-                decay: 0.05,
-                size: 8 + Math.random() * 8,
-                color: "rgba(226, 232, 240, 0.55)"
-              });
-            }
-            if (ev.timer % 16 === 0) {
-              const hits = ["¡PAM!", "¡ZAS!", "¡POW!", "💥", "💢"];
-              spawnPopText(cx, cy - 26, hits[Math.floor(Math.random() * hits.length)], "#fbbf24");
-              spawnLootSparks(cx, cy);
+            if (ev.timer % 14 === 0) {
+              const hits = ["¡PAM!", "¡ZAS!", "¡POW!", "💥"];
+              spawnPopText(ev.meetX + (Math.random() - 0.5) * 20, ev.y - 58, hits[Math.floor(Math.random() * hits.length)], "#fbbf24");
+              spawnLootSparks(ev.meetX, ev.y - 26);
             }
 
-            fxCtx.font = "26px sans-serif";
-            fxCtx.textAlign = "center";
-            fxCtx.fillText("🧝", cx - 10, cy + 4);
-            fxCtx.fillText("🧝‍♂️", cx + 10, cy + 4);
-            fxCtx.fillText("💥", cx, cy - 2);
-
-            if (ev.timer > 95) {
+            if (ev.timer > 100) {
               ev.phase = "ko";
               ev.timer = 0;
-              ev.loserVx = (Math.random() > 0.5 ? 1 : -1) * 9;
-              ev.loserVy = -11;
-              spawnPopText(ev.meetX, ev.y - 45, "¡K.O.!", "#00f0ff");
+              ev.loserVx = 8.5;
+              ev.loserVy = -11.5;
+              spawnPopText(ev.meetX, ev.y - 72, "¡K.O.!", "#00f0ff");
             }
           } else if (ev.phase === "ko") {
             ev.e2x += ev.loserVx;
             ev.loserY += ev.loserVy;
-            ev.loserVy += 0.45;
+            ev.loserVy += 0.48;
             ev.loserRot += 0.25;
 
-            // Ganador celebrando y yéndose
-            fxCtx.font = "28px sans-serif";
-            fxCtx.textAlign = "center";
-            const winHop = Math.abs(Math.sin(ev.timer * 0.28)) * 10;
             if (ev.timer > 45) ev.e1x -= 5;
-            fxCtx.fillText("🧝", ev.e1x, ev.y - winHop);
+            drawFullBodyElf(fxCtx, ev.e1x, ev.y, ev.timer > 45 ? -1 : 1, ev.timer > 45 ? "run" : "fight", ev.timer, "#16a34a", "#dc2626");
 
-            // Perdedor saliendo volando
             fxCtx.save();
-            fxCtx.translate(ev.e2x, ev.loserY);
+            fxCtx.translate(ev.e2x, ev.loserY - 25);
             fxCtx.rotate(ev.loserRot);
-            fxCtx.fillText("🧝‍♂️", 0, 0);
+            drawFullBodyElf(fxCtx, 0, 25, -1, "ko", ev.timer, "#0ea5e9", "#fbbf24");
             fxCtx.restore();
 
             if (ev.timer > 110) {
@@ -1904,16 +2349,10 @@
           ev.elfX += ev.dir * 5.6;
           ev.santaX += ev.dir * 5.4;
           if (ev.timer % 9 === 0) fireBullet(ev.santaX, ev.y, ev.dir, 0.2);
-          if (ev.timer === 15) spawnPopText(ev.elfX, ev.y - 34, "¡AUXILIO!", "#fbbf24");
+          if (ev.timer === 15) spawnPopText(ev.elfX, ev.y - 64, "¡AUXILIO!", "#fbbf24");
 
-          const hop1 = Math.abs(Math.sin(ev.timer * 0.4)) * 7;
-          const hop2 = Math.abs(Math.cos(ev.timer * 0.35)) * 5;
-          fxCtx.font = "28px sans-serif";
-          fxCtx.textAlign = "center";
-          fxCtx.fillText("🧝", ev.elfX, ev.y - hop1);
-          fxCtx.font = "30px sans-serif";
-          fxCtx.fillText("🎅", ev.santaX, ev.y - hop2);
-          drawGun(ev.santaX, ev.y - hop2, ev.dir, 2);
+          drawFullBodyElf(fxCtx, ev.elfX, ev.y, ev.dir, "run", ev.timer, "#16a34a", "#dc2626");
+          drawFullBodySanta(fxCtx, ev.santaX, ev.y, ev.dir, 2, ev.timer);
 
           if ((ev.dir === 1 && ev.santaX > fxW + 70) || (ev.dir === -1 && ev.santaX < -70)) {
             xmasEvent = null;
@@ -1922,7 +2361,13 @@
         }
       }
 
-      // 2. Actualizar balas láser
+      // Flash blanco del golpe
+      if (flashAlpha > 0) {
+        fxCtx.fillStyle = `rgba(255, 255, 255, ${flashAlpha})`;
+        fxCtx.fillRect(0, 0, fxW, fxH);
+        flashAlpha -= 0.08;
+      }
+
       for (let i = bullets.length - 1; i >= 0; i--) {
         const b = bullets[i];
         b.x += b.vx;
@@ -1943,17 +2388,13 @@
         }
       }
 
-      // 3. Actualizar partículas (chispas, polvo, fogonazos)
       for (let i = particles.length - 1; i >= 0; i--) {
         const p = particles[i];
         p.x += p.vx;
         p.y += p.vy;
         p.vy += 0.12;
         p.life -= p.decay;
-        if (p.life <= 0) {
-          particles.splice(i, 1);
-          continue;
-        }
+        if (p.life <= 0) { particles.splice(i, 1); continue; }
         fxCtx.globalAlpha = Math.max(0, p.life);
         fxCtx.fillStyle = p.color;
         fxCtx.beginPath();
@@ -1962,15 +2403,11 @@
         fxCtx.globalAlpha = 1;
       }
 
-      // 4. Textos cómicos flotantes (¡PAM!, ¡K.O.!, ¡RATATATA!)
       for (let i = popTexts.length - 1; i >= 0; i--) {
         const pt = popTexts[i];
         pt.y += pt.vy;
         pt.life -= 0.02;
-        if (pt.life <= 0) {
-          popTexts.splice(i, 1);
-          continue;
-        }
+        if (pt.life <= 0) { popTexts.splice(i, 1); continue; }
         fxCtx.save();
         fxCtx.globalAlpha = Math.max(0, pt.life);
         fxCtx.font = "900 14px Orbitron, sans-serif";
@@ -1985,9 +2422,7 @@
       requestAnimationFrame(updateAndDrawFX);
     }
 
-    // =========================================================================
     // TEMPORIZADOR NAVIDEÑO SILENCIOSO (ELIMINA TODO EL 31 DIC 12:00 AM)
-    // =========================================================================
     let snowAnimId = null;
 
     function initLights() {
@@ -2041,6 +2476,7 @@
       if (new Date() >= XMAS_END_DATE) {
         xmasChaosActive = false;
         xmasEvent = null;
+        screenCrack = null;
         clearTimeout(nextEventTimeout);
         document.body.classList.remove("xmas-active");
         const lights = document.getElementById("xmas-lights");
@@ -2058,7 +2494,7 @@
     if (checkChristmasSilent()) {
       initLights();
       startSnow();
-      scheduleNextXmasEvent(2200); // Primer evento a los 2.2 segundos para que lo veas de inmediato
+      scheduleNextXmasEvent(2000, true); // Sale el muñeco partiendo la pantalla a los 2 segundos
       setInterval(checkChristmasSilent, 30000);
     }
 
