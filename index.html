@@ -875,18 +875,19 @@
         deliveryType: "codm_login",
         deliveryLabel: "Acceso: Activision, Facebook o Google",
         deliveryTime: "⏱️ Entrega: 5 a 15 minutos",
-        logo: "",
-        itemImg: "",
+        logo: "https://i.postimg.cc/t4yCBvrg/image.jpg",
+        itemImg: "https://i.postimg.cc/SsXynBKg/images-(9)-(16).jpg",
         description: "Las recargas de <strong>Call of Duty: Mobile</strong> no se realizan por ID, ya que <strong>Venezuela es un país restringido y no está habilitado en Codashop</strong> (la página oficial de recargas por ID). Por este motivo, nuestro equipo ingresa de forma 100% segura a tu cuenta mediante <strong>correo y contraseña (Activision, Facebook o Google)</strong> para procesar tu recarga.<br><br>💡 <strong>¿Buscas alguna oferta especial dentro del juego?</strong> Consúltanos directamente por WhatsApp para cotizártela al instante.",
         getItems: () => {
           const d = isCod2XActive();
           return [
-            { title: d ? "80 + 80 CP (160 CP)" : "80 CP", price: 1.00 },
-            { title: d ? "400 + 400 CP (800 CP)" : "420 CP", price: 5.00 },
-            { title: d ? "800 + 800 CP (1600 CP)" : "880 CP", price: 10.00 },
-            { title: d ? "2000 + 2000 CP (4000 CP)" : "2400 CP", price: 24.00 },
-            { title: d ? "4000 + 4000 CP (8000 CP)" : "5000 CP", price: 48.00 },
-            { title: d ? "8000 + 8000 CP (16000 CP)" : "10800 CP", price: 95.00 }
+            { title: d ? "80 + 80 CP (160 CP)" : "80 CP", price: 1.30 },
+            { title: d ? "400 + 400 CP (800 CP)" : "420 CP", price: 6.00 },
+            { title: d ? "800 + 800 CP (1600 CP)" : "880 CP", price: 11.50 },
+            { title: d ? "2000 + 2000 CP (4000 CP)" : "2400 CP", price: 27.50 },
+            { title: d ? "4000 + 4000 CP (8000 CP)" : "5000 CP", price: 55.00 },
+            { title: d ? "8000 + 8000 CP (16000 CP)" : "10800 CP", price: 110.00 }
+            { title: d ? "Pase De Batalla" : "Pase De Batalla", price: 4.00 }
           ];
         }
       },
